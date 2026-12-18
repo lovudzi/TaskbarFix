@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '990c47296410ecd0180319fcc2af2162dc56a6a74f1ebceecc1c7a3255d95494'
+          $expected = 'd937935f997f60dd3296345c4ae53f1c289626ef3bdc4090378a03d65a29570b'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Configure Visual Studio 2022 x64
@@ -27,17 +27,17 @@ jobs:
         run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
       - name: Build UI and actual shader regression tests
         shell: pwsh
-        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests --parallel 2
+        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests --parallel 2
       - name: Verify UI controls and production HLSL rendered pixels
         shell: pwsh
-        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests)$"
+        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests)$"
       - name: Verify exact embedded application
         shell: pwsh
         run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_LiquidGlass_Appearance_Windows_x64
+          name: TaskbarFix_LiquidGlass_Shell_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
