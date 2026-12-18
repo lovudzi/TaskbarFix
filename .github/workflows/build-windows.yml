@@ -1,0 +1,39 @@
+name: Build Windows installer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify source package
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expected = '82a6d84d2663247bd475c8a888033d5a100d2d6748380421591219c5dcee2f8e'
+          if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
+          Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
+      - name: Configure Visual Studio 2022 x64
+        shell: pwsh
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=OFF
+      - name: Build native application and installer
+        shell: pwsh
+        run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
+      - name: Verify exact embedded application
+        shell: pwsh
+        run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
+      - name: Upload compiled installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: TaskbarFix_Windows_x64
+          path: |
+            build/Release/TaskbarFix_Setup_x64.exe
+            build/Release/TaskbarFix.exe
+          if-no-files-found: error
+          retention-days: 30
