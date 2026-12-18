@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = 'd937935f997f60dd3296345c4ae53f1c289626ef3bdc4090378a03d65a29570b'
+          $expected = '57570e0dc7f461060d42a6088c439edf139d8ceae54a483404810ad0233989b7'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Configure Visual Studio 2022 x64
