@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "updated": "2026-12-19T21:12:41.661227+00:00",
+  "title": "RGB Research — AORUS 16 BKF",
+  "device": {
+    "pid": "7A5B",
+    "interface": "MI_03 (со слов владельца)",
+    "firmware": "1A.08 (со слов владельца)",
+    "vid": "0414 или 1044 — оба допускаются кодом GCC",
+    "chip": "семейство ITE в коде; маркировка чипа неизвестна"
+  },
+  "archive": {
+    "name": "djnn.zip",
+    "sha256": "a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904",
+    "files": 86,
+    "bytes": 24663327
+  },
+  "libraries": [
+    {
+      "name": "RgbCommon.dll",
+      "bytes": 51880,
+      "sha256": "b63c2d2b11c17d8b3941c1fc48b499580eae91abd7e15bd5951759fa5a2e7d52",
+      "decoded_methods": 343
+    },
+    {
+      "name": "KeyboardDomainLogic2023.dll",
+      "bytes": 566016,
+      "sha256": "6377afd02ddb10ded0f0cf01580996b96eec0de2242a113000c6862183fae62d",
+      "decoded_methods": 314
+    },
+    {
+      "name": "KeyboardModel2023.dll",
+      "bytes": 80128,
+      "sha256": "101a16056878bd4da99a40f21f55c7204c9161864de87084cd191c0c20209b05",
+      "decoded_methods": 118
+    }
+  ],
+  "method": "Статический разбор CLR metadata и CIL тел методов dnfile/dncil; 775 декодированных тел, 0 ошибок декодирования. DLL не запускались. Не полная реконструкция C# и не физический тест.",
+  "facts": [
+    {
+      "id": "F01",
+      "title": "Связь PID с LightBar",
+      "state": "code",
+      "result": "Оба VID 1044 и 0414 для PID 7A5B проходят ветку с FeatureReportByteLength==9; сохраняются myPid2/myVid2 и _deviceHandle_2022_bar, isExistLightBar=true.",
+      "evidence": "KeyboardModel2023.dll: GenericKeyBoard.configKeyboard, token 06000002, IL 0x0DAD–0x0E42 (смещения относительно тела с заголовком)."
+    },
+    {
+      "id": "F02",
+      "title": "Формат эффекта",
+      "state": "code",
+      "result": "9 байт, нулевой Report ID, 0x08, synch, type, speed, brightnessLevel, color, direction, checksum.",
+      "evidence": "IteKeyBoard.SetLightEffect_LightBar, 06000062; IL 0x0021–0x00BC; имена параметров CLR."
+    },
+    {
+      "id": "F03",
+      "title": "Контрольная сумма",
+      "state": "code",
+      "result": "Байт 8 = (255 − sum(байты 1..7)) mod 256; не CRC.",
+      "evidence": "IteKeyBoard.SetLightEffect_LightBar, 06000062; IL 0x0064–0x009B."
+    },
+    {
+      "id": "F04",
+      "title": "Яркость и скорость",
+      "state": "code",
+      "result": "Обёртка _100 преобразует яркость 0–100 в целое 0–50, вне диапазона подставляет 50; скорость = 10−floor(speed/10), нулевой результат заменяется 1 (для нормального диапазона UI).",
+      "evidence": "KeyboardDomainLogic2023.dll FusionLightService.SetLightEffect_LightBar_100, 0600004E."
+    },
+    {
+      "id": "F05",
+      "title": "Частота штатной передачи",
+      "state": "code",
+      "result": "После SetFeature используется Sleep(65), теоретический максимум последовательных вызовов ~15,38 команд/с без накладных расходов. Это НЕ предел микросхемы, не FPS аппаратных эффектов и не PWM.",
+      "evidence": "KeyboardModel2023.dll 06000062, 06000073–75, 06000098, 0600009E."
+    },
+    {
+      "id": "F06",
+      "title": "Произвольные RGB",
+      "state": "candidate",
+      "result": "В IteKeyBoard есть команда 0x14 с тремя отдельными R,G,B и несколько вариантов с адресом areaIndex. Совместимость именно с 7A5B/1A.08 и режимами ленты не проверена.",
+      "evidence": "06000098, 0600009B, 0600009C, 0600009E."
+    },
+    {
+      "id": "F07",
+      "title": "Независимые зоны",
+      "state": "candidate",
+      "result": "SetZoneColorsLightBar2 кодирует zoneIndex плюс RGB и brightnessLevel. Число зон не следует из размера байта.",
+      "evidence": "06000075, параметры CLR и CIL."
+    },
+    {
+      "id": "F08",
+      "title": "Цветовая матрица",
+      "state": "candidate",
+      "result": "Метод обнуляет 960 байт PictureMatrixLightBar; SetPictureMatrix2DeviceLightBar делает 9-байтный SetFeature 0x12, Sleep(65), затем WriteFile 65 байт (64 данных матрицы плюс Report ID). Для 7A5B проверяется лишь FeatureReportByteLength=9, а пригодность Output Report 65 не установлена. 960 байт не означает 320 светодиодов.",
+      "evidence": "06000082, 06000084."
+    },
+    {
+      "id": "F09",
+      "title": "Запрос версии",
+      "state": "code",
+      "result": "Команда 0x80 отправляется через SetFeature 9 байт, затем Sleep(10), GetFeature 9 байт, Sleep(10). DomainLogic отдельно форматирует версию для PID 7A5B.",
+      "evidence": "KeyboardModel2023.dll 0600006F; KeyboardDomainLogic2023.dll FusionController.GetLightBarVersion 06000012, ветка 0x0184."
+    },
+    {
+      "id": "F10",
+      "title": "Идентификация микросхемы",
+      "state": "unknown",
+      "result": "Название класса IteKeyBoard не доказывает конкретную модель кремния. Маркировка и даташит отсутствуют.",
+      "evidence": "Нужны фото маркировки / документация производителя."
+    },
+    {
+      "id": "F11",
+      "title": "Число светодиодов и максимальная частота",
+      "state": "unknown",
+      "result": "Физические LED, адресуемые зоны, поддержка LampArray, реальный FPS и границы интерфейса MI_03 не определены.",
+      "evidence": "Нужны HID caps/descriptors, USB capture штатного GCC и физический тест."
+    },
+    {
+      "id": "F12",
+      "title": "Коррекция прошлой гипотезы чтения",
+      "state": "code",
+      "result": "В архиве конкретные методы GetLightBarEffect_strip и stripM18 используют 0x8B и 0x8C. Не считать 0x88 универсальным запросом для 7A5B.",
+      "evidence": "0600006B, 0600006C."
+    }
+  ],
+  "commands": [
+    {
+      "id": "C01",
+      "name": "Установить эффект",
+      "format": "00 08 SYNC TYPE SPEED BRI COLOR DIR CS",
+      "source": "06000062",
+      "notes": "9 байт; Sleep 65 мс. ID эффекта/цвета нуждаются в проверке."
+    },
+    {
+      "id": "C02",
+      "name": "Запрос версии",
+      "format": "00 80 00 00 00 00 00 00 7F",
+      "source": "0600006F",
+      "notes": "SetFeature → 10 мс → GetFeature → 10 мс."
+    },
+    {
+      "id": "C03",
+      "name": "Запрос strip",
+      "format": "00 8B 00 00 00 00 00 00 74",
+      "source": "0600006B",
+      "notes": "SetFeature / GetFeature; принадлежность точной прошивке не доказана."
+    },
+    {
+      "id": "C04",
+      "name": "Запрос strip M18",
+      "format": "00 8C 00 00 00 00 00 00 73",
+      "source": "0600006C",
+      "notes": "Вариант для M18."
+    },
+    {
+      "id": "C05",
+      "name": "Цвет RGB",
+      "format": "00 14 00 R G B 00 00 CS",
+      "source": "06000098",
+      "notes": "Кандидат; произвольные RGB."
+    },
+    {
+      "id": "C06",
+      "name": "Цвет M16/M18",
+      "format": "00 14 00 AREA R G B 00 CS",
+      "source": "0600009E / 0600009B",
+      "notes": "Кандидат; адрес области."
+    },
+    {
+      "id": "C07",
+      "name": "Цвет M18a",
+      "format": "00 14 AREA R G B 00 00 CS",
+      "source": "0600009C",
+      "notes": "Кандидат; другой формат."
+    },
+    {
+      "id": "C08",
+      "name": "Цвет зоны",
+      "format": "00 08 ZONE R G B BRI 00 CS",
+      "source": "06000075",
+      "notes": "Кандидат; зона, RGB, яркость."
+    },
+    {
+      "id": "C09",
+      "name": "Цвет зоны — вариант",
+      "format": "00 08 01 09 R G B 00 CS",
+      "source": "06000073",
+      "notes": "Кандидат."
+    },
+    {
+      "id": "C10",
+      "name": "Цвет зоны ноутбука",
+      "format": "00 08 03 34 R G B 00 CS",
+      "source": "06000074",
+      "notes": "Кандидат."
+    },
+    {
+      "id": "C11",
+      "name": "Матрица",
+      "format": "00 12 00 INDEX 08 00 00 00 CS → 00 + 64 bytes",
+      "source": "06000084",
+      "notes": "Кандидат; WriteFile 65 байт. Не отправлять без проверки caps и модели."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-20",
+      "text": "Первый доказательный статический аудит архивных DLL: 775 тел CIL, PID-ветка, форматы отчётов, checksum, задержки, кандидаты RGB и матрицы."
+    }
+  ],
+  "next": [
+    "Проверить цепочку выбора типа LightBar, таблицы enum и вызовы синхронизации, сопоставить с точным PID.",
+    "Получить HID caps всех MI и коллекций (VID, usage, report lengths, bInterval).",
+    "Снять USB-трафик штатного GCC при смене одного цвета, зоны и режима, без захвата клавиатурного ввода.",
+    "Проверить на физическом ноутбуке число зон, совместимость RGB и измерить частоту. Не отправлять неизвестные команды, не перепрошивать."
+  ]
+}
