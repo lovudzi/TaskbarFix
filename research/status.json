@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:46:33.008Z",
+  "updated": "2026-12-19T21:47:15.728Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -225,6 +225,20 @@
       "state": "candidate",
       "result": "gcc-rgb-fusion-warden сообщает аппаратную проверку 7A3F, 9-байтные feature reports и хранение custom per-key colors в RAM клавиатуры. 7A5B явно перечислен как lightbar/logo, но не протестирован. Не переносить утверждение о RAM на 7A5B без доказательств.",
       "evidence": "https://github.com/pete-roman/gcc-rgb-fusion-warden и https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md"
+    },
+    {
+      "id": "F28",
+      "title": "Независимый аналог потоковой матрицы ITE",
+      "state": "candidate",
+      "result": "mrSpyCC описывает потоковую передачу 512-байтной матрицы через feature 9 байт 0x12 и восемь WriteFile по 65 байт. Совпадает транспортный шаблон, но не доказана совместимость с 7A5B, формат его матрицы или отсутствие записи NVM.",
+      "evidence": "https://aegissoft.com.tr/en/blog/ite8291-hid-rgb-reverse-engineering-mrspycc"
+    },
+    {
+      "id": "F29",
+      "title": "Аппаратные различия поддержки 0x14",
+      "state": "candidate",
+      "result": "iteglow документирует произвольный RGB через 0x14 на lightbar 048D:7001; GigaMate сообщает игнорирование 0x14 на 0414:8105. Не переносить пакеты или свойства памяти на 7A5B.",
+      "evidence": "https://github.com/JeanElsner/iteglow/blob/main/docs/protocol.md ; https://github.com/goodeesh/GigaMate/blob/main/docs/RGB_PROTOCOL.md"
     }
   ],
   "commands": [
