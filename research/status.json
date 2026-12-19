@@ -274,6 +274,34 @@
       "state": "code",
       "result": "PE export table GvLedLib.dll действительно содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop и dllexp_GvSetRealTimeColor. Среди 27 CLR PE в архиве только KeyboardDomainLogic2023.dll содержит совпадающие MemberRef для исследуемых LightBar/PictureMatrix/RealTime/SaveToBios имён (24 ссылки, 40 прямых CIL call-site совпадений). Это ограниченный статический поиск; reflection, native dispatch, отсутствующие UI DLL не исключены. SaveToBios не подтвержден как экспорт GvLedLib этим поиском.",
       "evidence": "Разбор PE export table и CLR metadata всех 37 PE из 86 файлов; 27 managed, 10 native. Поиск по LightBar|PictureMatrix|RealTimeLed|RealTimeColor|SaveToBios|FusionLightbarMode|GetLightbarType."
+    },
+    {
+      "id": "F35",
+      "title": "Сохранение профилей LightBar на стороне ПК",
+      "state": "code",
+      "result": "Три специализированных метода Helpers сохраняют ProfileData.xml через XmlDocument.Save, без прямых HID/MCU вызовов. LoadProfileLightEffectZoneRgb_KbLightbar_Peripherals читает тот же XML и вызывает SetLightEffect_LightBar_Peripherals_100, который вызывает Model.SetLightEffect_LightBar. Подтверждено раздельное host-side сохранение и последующее применение; автоматическая NVM запись прошивкой не исключена.",
+      "evidence": "KeyboardDomainLogic2023.dll 060000CA IL_0174–0179, 060000CB IL_01F5–01FA, 060000CC IL_0195–019A; 060000D0 IL_004F–0054, 0300, 03F6; 06000050 IL_0052."
+    },
+    {
+      "id": "F36",
+      "title": "Отдельные маршруты SaveSettingToBios/MCU",
+      "state": "code",
+      "result": "LedLib2.SaveSettingToBios вызывает LPCBIOSDecode и InvkSMBCtrl.SaveToBios; SaveSettingToMcu выбирает IT8295 либо IT8297/IT5702. В таблицах имен Model и Domain не обнаружены ссылки SaveToBios/SaveSettingToMcu. Прямой маршрут от 7A5B к этим методам не установлен; не считать это доказательством RAM-only.",
+      "evidence": "LedLib2.dll 0600010D IL_0011, 006F; 0600010E IL_0003–002E; CLR metadata двух Keyboard сборок."
+    },
+    {
+      "id": "F37",
+      "title": "Общий статический буфер и риск гонки",
+      "state": "code",
+      "result": "40 тел методов IteKeyBoard обращаются к static byteArray 040002A6, включая клавиатуру, LightBar, чтение состояния и макросы. У SetLightEffect_LightBar, GetLightBarEffect_Peripherals, SetPictureMatrix2DeviceLightBar, SetLightbarCustomColor, SetLightEffect и SetMacroContentToFW отсутствует флаг MethodImpl Synchronized; в 40 телах нет прямых вызовов Monitor/Mutex. Внешняя сериализация не исключена. Не переиспользовать общий изменяемый буфер, сериализовать транзакции на уровне приложения.",
+      "evidence": "KeyboardModel2023.dll field 040002A6 flags 0x0011; methods 06000062, 6D, 84, 98, 5F, 89 ImplFlags=0; CIL references to 040002A6."
+    },
+    {
+      "id": "F38",
+      "title": "Отказ транспорта при установке эффекта скрывается",
+      "state": "code",
+      "result": "SetLightEffect_LightBar игнорирует bool HidD_SetFeature и выполняет Sleep(65), не возвращая аппаратного подтверждения. Требуется собственная проверка API, чтение состояния и отдельная визуальная проверка; даже успешный API не доказывает отсутствие NVM записи.",
+      "evidence": "KeyboardModel2023.dll 06000062 IL_00A3 call HidD_SetFeature, 00A8 pop, 00A9–00AB Sleep(65)."
     }
   ],
   "commands": [
@@ -411,9 +439,14 @@
     {
       "date": "2026-12-20",
       "text": "Повторный разбор CIL, PE exports и старого USBPcap HEX: найдена точная связь 0x99 с Peripherals; ускоряемая матрица оказалась клавиатурной; выявлено игнорирование результата LightBar wrapper. Без нового физического эксперимента."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "R03 safety: проверены host XML save/load, отдельные BIOS/MCU маршруты, общий статический буфер и игнорирование SetFeature. Новых аппаратных испытаний нет; NVM безопасность не установлена."
     }
   ],
   "next": [
+    "R03 safety gate: не разрешать streaming, пока не установлена семантика памяти именно 7A5B/прошивка. Пассивное сравнение штатного изменения/сохранения, идентификация аппаратной модели и документация или анализ законно доступной прошивки без ее изменения. Изолированные буферы, сериализация транзакций, отсутствие auto-retry при неизвестном исходе.",
     "Сначала повторить чтение 0x99 на 7A5B и собрать HID caps. Снять USB capture только при штатном редактировании отдельной зоны или пользовательского профиля, без клавиатурного ввода. Проверить направление байта 7; не считать save=0 доказательством RAM. Не отправлять экспериментальные кадры до проверки caps и маршрута.",
     "Приоритет: проследить вызовы 0x14, 0x08 RGB и 0x12 до выбора модели 7A5B; определить режим без встроенного эффекта, volatile/persistent запись и частоту обновления. Не исследовать заводские эффекты сверх необходимого.",
     "Проследить парсеры ProfileData.xml и ProfileMatrixData.xml до конкретного устройства: не смешивать 512-байтные профили, текстовые тройки и 64-байтную матрицу LightBar.",
