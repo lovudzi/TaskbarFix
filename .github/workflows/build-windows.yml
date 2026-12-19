@@ -1,7 +1,7 @@
-name: Taskbar Fix R6 - MSVC x64 verification
+name: Taskbar Fix R7 - MSVC x64 verification
 on:
   push:
-    branches: [taskbarfix-r6-layered-hid]
+    branches: [taskbarfix-r7-rgb-control]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '061d40c5986058300ca0d0902cf5e90e35ddd075a042b8a8a74adac8bee36b08'
+          $expected = '921a5c694eef72f0a3ee3224c6fe86bdfc864259f4c8583db1c0a94f24a35bdb'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Detect installed MSVC, SDK, FXC, RC and CMake
@@ -30,10 +30,10 @@ jobs:
         run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
       - name: Build UI and actual shader regression tests
         shell: pwsh
-        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests MouseDeviceMonitorTests MouseSettingsTests SetupWizardTests WindowsAppIdentityTests CompositeMaterialTests DirectRgbTests LayeredPresenterTests --parallel 2
+        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests MouseDeviceMonitorTests MouseSettingsTests SetupWizardTests WindowsAppIdentityTests CompositeMaterialTests DirectRgbTests LayeredPresenterTests RgbMenuTests RgbConfigMigrationTests RgbControlTests RgbCalibrationTests RgbDeliveryTests RgbProtocolTests RgbWaveTests --parallel 2
       - name: Verify UI controls and production HLSL rendered pixels
         shell: pwsh
-        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests|MouseDeviceMonitorTests|MouseSettingsTests|SetupWizardTests|WindowsAppIdentityTests|CompositeMaterialTests|DirectRgbTests|LayeredPresenterTests)$"
+        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests|MouseDeviceMonitorTests|MouseSettingsTests|SetupWizardTests|WindowsAppIdentityTests|CompositeMaterialTests|DirectRgbTests|LayeredPresenterTests|RgbMenuTests|RgbConfigMigrationTests|RgbControlTests|RgbCalibrationTests|RgbDeliveryTests|RgbProtocolTests|RgbWaveTests)$"
       - name: Verify exact embedded application
         shell: pwsh
         run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
@@ -49,7 +49,7 @@ jobs:
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_R6_Windows_x64
+          name: TaskbarFix_R7_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
