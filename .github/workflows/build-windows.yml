@@ -1,7 +1,7 @@
-name: Build and verify Windows Liquid Glass
+name: Taskbar Fix R4 - MSVC x64 verification
 on:
   push:
-    branches: [main]
+    branches: [taskbarfix-r4-msvc]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,9 +16,12 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '838be32c5b4934228cec391d88b9eb71f7b65c1db69c311c558f39c4fb53244e'
+          $expected = '00aa210c752b937c989927f7496f90538c50ddb18685b4d78e29d936219b2cd6'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
+      - name: Detect installed MSVC, SDK, FXC, RC and CMake
+        shell: powershell
+        run: ./scripts/Build_Setup.ps1 -CheckOnly
       - name: Configure Visual Studio 2022 x64
         shell: pwsh
         run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
@@ -27,55 +30,29 @@ jobs:
         run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
       - name: Build UI and actual shader regression tests
         shell: pwsh
-        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests --parallel 2
+        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests MouseDeviceMonitorTests MouseSettingsTests SetupWizardTests WindowsAppIdentityTests --parallel 2
       - name: Verify UI controls and production HLSL rendered pixels
         shell: pwsh
-        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests)$"
+        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests|MouseDeviceMonitorTests|MouseSettingsTests|SetupWizardTests|WindowsAppIdentityTests)$"
       - name: Verify exact embedded application
         shell: pwsh
         run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
-      - name: Create official update manifest
+      - name: Record both SHA256 digests
         shell: pwsh
         run: |
-          $definition = Get-Content src/update/UpdatePolicy.hpp -Raw
-          if ($definition -notmatch '(?m)^#define TASKBARFIX_VERSION "([0-9]+\.[0-9]+\.[0-9]+)"\s*$') { throw "Missing release version" }
-          $version = $Matches[1]
-          $hash = (Get-FileHash build/Release/TaskbarFix_Setup_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          [IO.File]::WriteAllText((Join-Path $PWD 'build/Release/TaskbarFix_Update.txt'), "TaskbarFixUpdate/1`n$version`n$hash`n", [Text.UTF8Encoding]::new($false))
-          Write-Host "Release version $version; verified installer SHA256 $hash"
+          $files = @('TaskbarFix.exe','TaskbarFix_Setup_x64.exe')
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash "build/Release/$file" -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $file"
+          }
+          $lines | Set-Content build/Release/SHA256SUMS.txt -Encoding ascii
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_2.2.0_Windows_x64
+          name: TaskbarFix_R4_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
-            build/Release/TaskbarFix_Update.txt
+            build/Release/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
-
-  publish:
-    needs: installer
-    if: github.ref == 'refs/heads/main'
-    runs-on: windows-2022
-    permissions:
-      contents: write
-    steps:
-      - name: Download verified files
-        uses: actions/download-artifact@v4
-        with:
-          name: TaskbarFix_2.2.0_Windows_x64
-          path: release
-      - name: Publish new immutable-version release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $lines = Get-Content release/TaskbarFix_Update.txt
-          if ($lines.Count -ne 3 -or $lines[0] -ne 'TaskbarFixUpdate/1' -or $lines[1] -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw "Invalid manifest" }
-          $tag = 'v' + $lines[1]
-          if ((Get-FileHash release/TaskbarFix_Setup_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne $lines[2]) { throw "Installer hash mismatch" }
-          gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName 2>$null
-          if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists; not overwriting its assets"; exit 0 }
-          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Taskbar Fix $($lines[1])" --notes "Verified Windows x64 build. Unified interactive controls, Start and taskbar glass, verified updater replacement and restart. Runtime behavior on physical Windows desktops requires user validation." --latest release/TaskbarFix_Setup_x64.exe release/TaskbarFix_Update.txt
-          if ($LASTEXITCODE -ne 0) { throw "Release publication failed" }
