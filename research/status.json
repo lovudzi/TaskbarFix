@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:40:06.259Z",
+  "updated": "2026-12-19T21:42:42.455Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -211,6 +211,13 @@
       "state": "candidate",
       "result": "SetPictureMatrix2DeviceSleepTime присутствует в Model и DomainLogic; SynchPictureMatrixColorSleepTime и ImportProfileLightEffectZoneRgb_Gen2_Lightbar_sync в DomainLogic; FusionLightbarMode в Model. GvLedLib.dll содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop и dllexp_GvSetRealTimeColor; связь с 7A5B не установлена.",
       "evidence": "Поиск ASCII идентификаторов во всех DLL/EXE djnn.zip; без декодирования тел."
+    },
+    {
+      "id": "F26",
+      "title": "Раздельные символы realtime и сохранения",
+      "state": "candidate",
+      "result": "GvLedLib.dll содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop, dllexp_GvSetRealTimeColor и dllexp_SaveToBios; LedLib2.dll содержит get_IsRealTimeControl и dllexp_SaveToBios. Это отдельные идентификаторы, не доказательство volatile записи или связи с 7A5B.",
+      "evidence": "Повторный SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; извлечение ASCII идентификаторов из DLL без запуска."
     }
   ],
   "commands": [
@@ -333,6 +340,10 @@
     {
       "date": "2026-12-20",
       "text": "Локализованы символы задержек, синхронизации и альтернативного realtime API; новых аппаратных доказательств нет."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Проверены отдельные символы realtime и SaveToBios; семантика памяти и связь с 7A5B остаются неизвестными."
     }
   ],
   "next": [
