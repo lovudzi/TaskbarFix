@@ -1,7 +1,7 @@
-name: Taskbar Fix R8 - MSVC x64 verification
+name: Taskbar Fix R9 - MSVC x64 verification
 on:
   push:
-    branches: [taskbarfix-r8-unified-interface]
+    branches: [taskbarfix-r9-linked-rgb]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = 'bd6ede26e07b273c6a94620233fe90944ec3579d73a73a7ba97e05e7287f6be7'
+          $expected = '1d6edfdf424a8c23b23ffbe622002d496260cb84fc8caeb84affc1fc5be5f5fb'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Detect installed MSVC, SDK, FXC, RC and CMake
@@ -49,7 +49,7 @@ jobs:
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_R8_Windows_x64
+          name: TaskbarFix_R9_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
