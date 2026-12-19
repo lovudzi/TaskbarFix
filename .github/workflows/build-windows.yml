@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '921a5c694eef72f0a3ee3224c6fe86bdfc864259f4c8583db1c0a94f24a35bdb'
+          $expected = '329591dc259c287746ae4a7080a4f1b8ef58b26384e68ba8affef7b22e975c7b'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Detect installed MSVC, SDK, FXC, RC and CMake
