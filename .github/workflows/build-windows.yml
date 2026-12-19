@@ -1,7 +1,7 @@
-name: Taskbar Fix R4 - MSVC x64 verification
+name: Taskbar Fix R5 - MSVC x64 verification
 on:
   push:
-    branches: [taskbarfix-r4-msvc]
+    branches: [taskbarfix-r5-stable-glass]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '00aa210c752b937c989927f7496f90538c50ddb18685b4d78e29d936219b2cd6'
+          $expected = '916b48b39f4cf5a805f403e3eb8e16b4127e41d22ee22dea268b921c06b8b00c'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Detect installed MSVC, SDK, FXC, RC and CMake
@@ -30,10 +30,10 @@ jobs:
         run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
       - name: Build UI and actual shader regression tests
         shell: pwsh
-        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests MouseDeviceMonitorTests MouseSettingsTests SetupWizardTests WindowsAppIdentityTests --parallel 2
+        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests MouseDeviceMonitorTests MouseSettingsTests SetupWizardTests WindowsAppIdentityTests CompositeMaterialTests DirectRgbTests --parallel 2
       - name: Verify UI controls and production HLSL rendered pixels
         shell: pwsh
-        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests|MouseDeviceMonitorTests|MouseSettingsTests|SetupWizardTests|WindowsAppIdentityTests)$"
+        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests|MouseDeviceMonitorTests|MouseSettingsTests|SetupWizardTests|WindowsAppIdentityTests|CompositeMaterialTests|DirectRgbTests)$"
       - name: Verify exact embedded application
         shell: pwsh
         run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
@@ -49,7 +49,7 @@ jobs:
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_R4_Windows_x64
+          name: TaskbarFix_R5_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
