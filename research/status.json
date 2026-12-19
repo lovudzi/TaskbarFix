@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:39:02.024Z",
+  "updated": "2026-12-19T21:40:06.259Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -204,6 +204,13 @@
       "state": "candidate",
       "result": "Владелец сообщает о переключении заложенных цветов и сценариев, общем и раздельном включении/выключении подсветки и смене цветов зон клавиатуры. Произвольный RGB и адресация задней панели отдельно не подтверждены.",
       "evidence": "Сообщения владельца; без USB capture, не независимый аппаратный тест."
+    },
+    {
+      "id": "F25",
+      "title": "Символы задержек и синхронизации прямого RGB",
+      "state": "candidate",
+      "result": "SetPictureMatrix2DeviceSleepTime присутствует в Model и DomainLogic; SynchPictureMatrixColorSleepTime и ImportProfileLightEffectZoneRgb_Gen2_Lightbar_sync в DomainLogic; FusionLightbarMode в Model. GvLedLib.dll содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop и dllexp_GvSetRealTimeColor; связь с 7A5B не установлена.",
+      "evidence": "Поиск ASCII идентификаторов во всех DLL/EXE djnn.zip; без декодирования тел."
     }
   ],
   "commands": [
@@ -322,6 +329,10 @@
     {
       "date": "2026-12-20",
       "text": "Повторная локализация RGB-символов и фиксация наблюдений владельца; приоритет прямого RGB. Новых декодированных тел и физических тестов нет."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Локализованы символы задержек, синхронизации и альтернативного realtime API; новых аппаратных доказательств нет."
     }
   ],
   "next": [
