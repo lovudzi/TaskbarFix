@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:42:42.455Z",
+  "updated": "2026-12-19T21:46:33.008Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -218,6 +218,13 @@
       "state": "candidate",
       "result": "GvLedLib.dll содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop, dllexp_GvSetRealTimeColor и dllexp_SaveToBios; LedLib2.dll содержит get_IsRealTimeControl и dllexp_SaveToBios. Это отдельные идентификаторы, не доказательство volatile записи или связи с 7A5B.",
       "evidence": "Повторный SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; извлечение ASCII идентификаторов из DLL без запуска."
+    },
+    {
+      "id": "F27",
+      "title": "Независимое исследование GCC HID",
+      "state": "candidate",
+      "result": "gcc-rgb-fusion-warden сообщает аппаратную проверку 7A3F, 9-байтные feature reports и хранение custom per-key colors в RAM клавиатуры. 7A5B явно перечислен как lightbar/logo, но не протестирован. Не переносить утверждение о RAM на 7A5B без доказательств.",
+      "evidence": "https://github.com/pete-roman/gcc-rgb-fusion-warden и https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md"
     }
   ],
   "commands": [
