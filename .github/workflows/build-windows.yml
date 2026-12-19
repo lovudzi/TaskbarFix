@@ -38,17 +38,7 @@ jobs:
         shell: pwsh
         run: |
           $definition = Get-Content src/update/UpdatePolicy.hpp -Raw
-          if ($definition -notmatch '(?m)^#define TASKBARFIX_VERSION "([0-9]+\.[0-9]+\.[0-9]+)"\s*
-        uses: actions/upload-artifact@v4
-        with:
-          name: TaskbarFix_LiveCursor_Updates_Windows_x64
-          path: |
-            build/Release/TaskbarFix_Setup_x64.exe
-            build/Release/TaskbarFix.exe
-            build/Release/TaskbarFix_Update.txt
-          if-no-files-found: error
-          retention-days: 30
-) { throw "Missing release version" }
+          if ($definition -notmatch '(?m)^#define TASKBARFIX_VERSION "([0-9]+\.[0-9]+\.[0-9]+)"\s*$') { throw "Missing release version" }
           $version = $Matches[1]
           $hash = (Get-FileHash build/Release/TaskbarFix_Setup_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           [IO.File]::WriteAllText((Join-Path $PWD 'build/Release/TaskbarFix_Update.txt'), "TaskbarFixUpdate/1`n$version`n$hash`n", [Text.UTF8Encoding]::new($false))
@@ -56,10 +46,11 @@ jobs:
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_StructuredDesign_Windows_x64
+          name: TaskbarFix_LiveCursor_Updates_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
+            build/Release/TaskbarFix_Update.txt
           if-no-files-found: error
           retention-days: 30
 
