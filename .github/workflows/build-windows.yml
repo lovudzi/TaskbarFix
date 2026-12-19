@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '045ee33a5daa86ec8e9df5a5af84968ff76dcb39a57595bca6e71d1b1e9bf296'
+          $expected = '838be32c5b4934228cec391d88b9eb71f7b65c1db69c311c558f39c4fb53244e'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Configure Visual Studio 2022 x64
@@ -27,10 +27,10 @@ jobs:
         run: cmake --build build --config Release --target TaskbarFix_Setup_x64 --parallel 2
       - name: Build UI and actual shader regression tests
         shell: pwsh
-        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests --parallel 2
+        run: cmake --build build --config Release --target MainVisualTests InterfacePolishTests WindowPresentationTests GlassInteractionTests UIFoundationTests UIInteractionTests GlassShaderTests TaskbarOpticsTests TaskbarSurfaceTests ShellSurfaceTests TaskbarRedesignTests UnifiedGlassTests DesignNavigationTests CursorAppearanceTests CursorShaderTests WindowToolsTests UpdatePolicyTests LiveOpticsTests NativePolicyTests SharedCaptureTests UpdateApplyTests LightingTests OpticalPanelsTests --parallel 2
       - name: Verify UI controls and production HLSL rendered pixels
         shell: pwsh
-        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests)$"
+        run: ctest --test-dir build -C Release --verbose --output-on-failure --timeout 120 -R "^(MainVisualTests|InterfacePolishTests|WindowPresentationTests|GlassInteractionTests|UIFoundationTests|UIInteractionTests|GlassShaderTests|TaskbarOpticsTests|TaskbarSurfaceTests|ShellSurfaceTests|TaskbarRedesignTests|UnifiedGlassTests|DesignNavigationTests|CursorAppearanceTests|CursorShaderTests|WindowToolsTests|UpdatePolicyTests|LiveOpticsTests|NativePolicyTests|SharedCaptureTests|UpdateApplyTests|LightingTests|OpticalPanelsTests)$"
       - name: Verify exact embedded application
         shell: pwsh
         run: ./scripts/VerifySetupPayload.ps1 -Application build/Release/TaskbarFix.exe -Installer build/Release/TaskbarFix_Setup_x64.exe
