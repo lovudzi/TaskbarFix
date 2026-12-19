@@ -1,7 +1,7 @@
-name: Taskbar Fix R12 - MSVC x64 verification
+name: Taskbar Fix R13 - MSVC x64 verification
 on:
   push:
-    branches: [taskbarfix-r12-strip-effects]
+    branches: [taskbarfix-r13-rgb-interface]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
         shell: pwsh
         run: |
           $actual = (Get-FileHash source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          $expected = '20f856951fb65ff914ba93dd106bd27cd93fc038565f225699bf71d22e6e681d'
+          $expected = '9a9cdb4bb97c5b8d3e364e9bc49102e33f33661d499f02c8d650912ee20c7e21'
           if ($actual -ne $expected) { throw "Source archive SHA256 mismatch: $actual" }
           Expand-Archive -LiteralPath source.zip -DestinationPath . -Force
       - name: Detect installed MSVC, SDK, FXC, RC and CMake
@@ -49,7 +49,7 @@ jobs:
       - name: Upload compiled installer
         uses: actions/upload-artifact@v4
         with:
-          name: TaskbarFix_R12_Windows_x64
+          name: TaskbarFix_R13_Windows_x64
           path: |
             build/Release/TaskbarFix_Setup_x64.exe
             build/Release/TaskbarFix.exe
