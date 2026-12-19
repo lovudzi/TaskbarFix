@@ -1,0 +1,1363 @@
+{
+  "schema": 1,
+  "updated": "2026-12-19T18:40:05+03:00",
+  "revision": "2.2.0 R8",
+  "commit": "1570d235fe6678c1bd05f06850b13c05266ec96e",
+  "branch": "taskbarfix-r8-unified-interface",
+  "repo": "lovudzi/TaskbarFix",
+  "groups": [
+    {
+      "id": "core",
+      "title": "Нативное ядро",
+      "desc": "Жизненный цикл, восстановление, IPC и логирование",
+      "depends": []
+    },
+    {
+      "id": "graphics",
+      "title": "Графические ядра",
+      "desc": "D3D11, HLSL, композиция и оптика",
+      "depends": [
+        "core"
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "Главное окно и дизайн",
+      "desc": "Общая геометрия, события и материалы",
+      "depends": [
+        "core",
+        "graphics"
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "Установщик и сборка",
+      "desc": "MSVC, упаковка, ярлыки и развёртывание",
+      "depends": [
+        "core",
+        "graphics",
+        "ui"
+      ]
+    },
+    {
+      "id": "cursor",
+      "title": "Курсор",
+      "desc": "15 форм, системный и живой режимы",
+      "depends": [
+        "core",
+        "graphics"
+      ]
+    },
+    {
+      "id": "shell",
+      "title": "Оболочка Windows",
+      "desc": "Панель задач, Пуск и остальные системные окна",
+      "depends": [
+        "core",
+        "graphics"
+      ]
+    },
+    {
+      "id": "mouse",
+      "title": "Мышь",
+      "desc": "PnP, параметры, HID и специальные функции",
+      "depends": [
+        "core"
+      ]
+    },
+    {
+      "id": "rgb",
+      "title": "RGB-подсветка",
+      "desc": "Gladius II, клавиатура и задняя лента",
+      "depends": [
+        "core",
+        "mouse"
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "Обновления",
+      "desc": "GitHub, установка и откат",
+      "depends": [
+        "core",
+        "setup"
+      ]
+    },
+    {
+      "id": "hardware",
+      "title": "Оборудование и питание",
+      "desc": "Датчики, зарядка и управление ноутбуком",
+      "depends": [
+        "core"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Безопасность и игровой режим",
+      "desc": "Защита, приоритеты, обслуживание",
+      "depends": [
+        "core",
+        "hardware"
+      ]
+    },
+    {
+      "id": "extensions",
+      "title": "Расширения",
+      "desc": "Проводник, запуск приложений и дополнительные оболочки",
+      "depends": [
+        "core",
+        "ui",
+        "shell"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "C01",
+      "group": "core",
+      "title": "Жизненный цикл, трей, автозапуск",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [],
+      "evidence": "src/Core.cpp; WorkerShutdownTests; WindowsAppIdentityTests",
+      "next": "Сон, пробуждение, выход Windows и перезапуск Explorer на реальном ПК."
+    },
+    {
+      "id": "C02",
+      "group": "core",
+      "title": "Конфигурация, миграция, резервная копия",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C01"
+      ],
+      "evidence": "src/Config.cpp; RgbConfigMigrationTests",
+      "next": "Миграция всех старых версий, отказ записи и одновременные процессы."
+    },
+    {
+      "id": "C03",
+      "group": "core",
+      "title": "Защита и восстановление системных изменений",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "C01"
+      ],
+      "evidence": "src/StateGuard.cpp; RecoveryIdentityTests; WorkerShutdownTests",
+      "next": "Убить процесс, проверить восстановление курсора, панели и watchdog."
+    },
+    {
+      "id": "C04",
+      "group": "core",
+      "title": "IPC и согласование ревизий окон",
+      "code": 2,
+      "connected": true,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "C02"
+      ],
+      "evidence": "src/IpcBridge.cpp; CONFLICTS.txt (TF-CONFLICT-003)",
+      "next": "Межпроцессные конфликты, повторная доставка и подтверждения."
+    },
+    {
+      "id": "C05",
+      "group": "core",
+      "title": "Диагностика, логирование и реальные статусы",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C01"
+      ],
+      "evidence": "src/Capabilities.cpp; src/Logger.cpp; src/Core.cpp; RgbDeliveryTests",
+      "next": "Отчёт на разных Windows, отсутствие ложных статусов."
+    },
+    {
+      "id": "C06",
+      "group": "core",
+      "title": "GPU resource pool и восстановление устройства",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "C01"
+      ],
+      "evidence": "src/ResourcePool.cpp; RecoveryIdentityTests; TF-CONFLICT-001",
+      "next": "Потеря GPU, два окна, отсутствие утечек."
+    },
+    {
+      "id": "G01",
+      "group": "graphics",
+      "title": "Истинная попиксельная композиция окна",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "C06"
+      ],
+      "evidence": "src/gfx/LayeredPresenter.hpp; LayeredPresenterTests",
+      "next": "Под окном видны другие окна в движении, без обоев вместо фона."
+    },
+    {
+      "id": "G02",
+      "group": "graphics",
+      "title": "Захват фона DXGI и локальное освещение",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G01"
+      ],
+      "evidence": "src/gfx/DesktopCapture.cpp; SharedCaptureTests; LiveOpticsTests",
+      "next": "Проверить WDA, сторонние окна, HDR и захват при переходе между экранами."
+    },
+    {
+      "id": "G03",
+      "group": "graphics",
+      "title": "Многомониторность, поворот, DPI и адаптеры",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G02"
+      ],
+      "evidence": "src/gfx/DesktopCapture.cpp; SetupCaptureCropTests; TF-N02/N03",
+      "next": "Поворот, разные GPU/DPI, окно на стыке экранов."
+    },
+    {
+      "id": "G04",
+      "group": "graphics",
+      "title": "HLSL: 8 материалов, форма и блики",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G01"
+      ],
+      "evidence": "shaders/glass_ps.hlsl; GlassShaderTests; CompositeMaterialTests",
+      "next": "Сверить утверждённые блики, контур и глубину на реальном фоне."
+    },
+    {
+      "id": "G05",
+      "group": "graphics",
+      "title": "Размытие, дисперсия, искажение и матовость",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G02",
+        "G04"
+      ],
+      "evidence": "shaders/glass_ps.hlsl; GlassOpticsTests; GlassShaderTests",
+      "next": "Виден реальный фон; без захвата только альфа, не имитация преломления."
+    },
+    {
+      "id": "G06",
+      "group": "graphics",
+      "title": "Оптическая динамика, линзы и давление",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G04"
+      ],
+      "evidence": "src/ui/GlassInteraction.hpp; OpticalMotionTests; OpticalPanelsTests",
+      "next": "Проверить движение, блики, отсутствие резких скачков."
+    },
+    {
+      "id": "G07",
+      "group": "graphics",
+      "title": "Адаптивные кадры до 240 Гц и отсутствие мерцания",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G01",
+        "C06"
+      ],
+      "evidence": "src/ui/MainWindow.cpp; src/setup/AdaptiveRate.hpp; LayeredPresenterTests; SetupAdaptiveRateTests",
+      "next": "Измерить frametime, на 60/144/240 Гц, resize, minimize, переключение страниц."
+    },
+    {
+      "id": "G08",
+      "group": "graphics",
+      "title": "Цветовая адаптация и контраст текста",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G02",
+        "G04"
+      ],
+      "evidence": "src/gfx/AmbientLight.hpp; AreaInkTests; PixelInkTests",
+      "next": "Светлый/тёмный фон и Wallpaper Engine; читаемость по всей площади."
+    },
+    {
+      "id": "U01",
+      "group": "ui",
+      "title": "Единая структура разделов R8",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G04"
+      ],
+      "evidence": "src/ui/UILayout.hpp; InterfaceCopy.hpp; UnifiedDesignR8Tests",
+      "next": "Согласовать все страницы с утверждённым стилем, отсутствие выделяющихся блоков."
+    },
+    {
+      "id": "U02",
+      "group": "ui",
+      "title": "Кнопки, тумблеры, ползунки и клавиатура",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G06",
+        "U01"
+      ],
+      "evidence": "src/ui/Controls.cpp; UIInteractionTests; GlassInteractionTests",
+      "next": "Перетаскивание, удержание клавиши, фокус, прокрутка, границы."
+    },
+    {
+      "id": "U03",
+      "group": "ui",
+      "title": "Темы и материалы окна независимо от курсора",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G04",
+        "U01"
+      ],
+      "evidence": "src/ui/MainWindow.cpp; R8_INTERFACE_RU.md; UnifiedDesignR8Tests",
+      "next": "Проверить все 8 материалов и режимы темы, реальное отличие."
+    },
+    {
+      "id": "U04",
+      "group": "ui",
+      "title": "Скругления, кнопки окна и изменение размера",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G01"
+      ],
+      "evidence": "src/ui/WindowChrome.hpp; WindowPresentationTests",
+      "next": "Без жёстких рамок, обрезания текста и лишних границ."
+    },
+    {
+      "id": "U05",
+      "group": "ui",
+      "title": "Обзор и системные показания CPU/заряда",
+      "code": 1,
+      "connected": true,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "C05"
+      ],
+      "evidence": "src/ui/MainWindow.cpp GetSystemTimes/GetSystemPowerStatus; TF-N18",
+      "next": "Добавить дисковую скорость, достоверность и обновление показаний."
+    },
+    {
+      "id": "S01",
+      "group": "setup",
+      "title": "MSVC x64, CMake, HLSL и статическая сборка",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": true,
+      "priority": "P1",
+      "depends": [],
+      "evidence": "CMakeLists.txt; GitHub Actions 50504978151",
+      "next": "Критерий текущего этапа: Release MSVC и FXC собраны. Регрессия каждую ревизию."
+    },
+    {
+      "id": "S02",
+      "group": "setup",
+      "title": "Однофайловый установщик и проверка payload",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": true,
+      "priority": "P1",
+      "depends": [
+        "S01"
+      ],
+      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI",
+      "next": "Критерий упаковки: встроенный EXE совпадает с собранным. Не означает проверку установки."
+    },
+    {
+      "id": "S03",
+      "group": "setup",
+      "title": "Прозрачный установщик, дизайн и переходы",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G01",
+        "G04",
+        "S02"
+      ],
+      "evidence": "src/setup/Setup.cpp; SetupVisualTests; SetupWizardTests",
+      "next": "Визуальная проверка инсталлятора на физическом Windows."
+    },
+    {
+      "id": "S04",
+      "group": "setup",
+      "title": "Ярлыки, иконка, папка установки и автозагрузка",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "S02"
+      ],
+      "evidence": "src/setup/Setup.cpp; src/assets/TaskbarFix.ico; WindowsAppIdentityTests",
+      "next": "Проверить путь с кириллицей, ярлыки, повторную установку."
+    },
+    {
+      "id": "S05",
+      "group": "setup",
+      "title": "Удаление приложения и полный откат",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C03",
+        "S04"
+      ],
+      "evidence": "R8: подтверждённого полного деинсталлятора с кнопкой в трее нет",
+      "next": "Удаление файлов, ярлыков, автозапуска и восстановление системы; не удалять чужие данные."
+    },
+    {
+      "id": "K01",
+      "group": "cursor",
+      "title": "Геометрия 15 ролей, Bezier/SDF",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G04"
+      ],
+      "evidence": "src/cursor/CursorGeometry.hpp; CursorGeometryTests; CursorRasterTests",
+      "next": "Утвердить формы и hotspot с 16–128 px, включая перо."
+    },
+    {
+      "id": "K02",
+      "group": "cursor",
+      "title": "Нативный CUR/ANI, SetSystemCursor",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "K01",
+        "C03"
+      ],
+      "evidence": "src/cursor/CursorManager.cpp; NativeCursorFactoryTests; CursorAniTests",
+      "next": "На рабочем столе все стандартные роли меняются; безопасный возврат."
+    },
+    {
+      "id": "K03",
+      "group": "cursor",
+      "title": "Живой GPU курсор, преломление и анимация",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "K01",
+        "G02",
+        "C03"
+      ],
+      "evidence": "src/cursor/DynamicPreview.cpp; CursorShaderTests; DynamicOpticsTests",
+      "next": "Проверить hotspot, отсутствие двойного указателя, исключение из кадра и игры."
+    },
+    {
+      "id": "K04",
+      "group": "cursor",
+      "title": "Выбор материала, размер, прозрачность, скорость",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "K02",
+        "U03"
+      ],
+      "evidence": "src/cursor/CursorSelection.hpp; CursorAppearanceTests; UnifiedDesignR8Tests",
+      "next": "Переключать настройки без перезапуска, убедиться в реальном изменении."
+    },
+    {
+      "id": "K05",
+      "group": "cursor",
+      "title": "Чужие кастомные курсоры и secure desktop",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "K03"
+      ],
+      "evidence": "src/cursor/NativePolicy.hpp; LivePointerPolicy.hpp; NativePolicyTests",
+      "next": "Не заменять без безопасной поддержки; проверить UAC и полноэкранные игры."
+    },
+    {
+      "id": "W01",
+      "group": "shell",
+      "title": "Панель поверх окон и защита от перекрытия",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "C03"
+      ],
+      "evidence": "src/shell/TaskbarGuard.hpp; TaskbarSurfaceTests; TaskbarRedesignTests",
+      "next": "Explorer restart, maximized, полноэкранные игры, hover."
+    },
+    {
+      "id": "W02",
+      "group": "shell",
+      "title": "Автоскрытие, трей, восстановление состояния",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "W01",
+        "C03"
+      ],
+      "evidence": "src/Core.cpp; src/shell/TaskbarPolicy.hpp; TaskbarSurfaceTests",
+      "next": "Автоскрытие и показ трея на Win11 без зависания."
+    },
+    {
+      "id": "W03",
+      "group": "shell",
+      "title": "Общий профиль стекла панели задач",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G04",
+        "W02"
+      ],
+      "evidence": "src/shell/TaskbarAppearance.hpp; TaskbarOpticsTests; UnifiedGlassTests",
+      "next": "Проверить прозрачность, матовость, системный возврат."
+    },
+    {
+      "id": "W04",
+      "group": "shell",
+      "title": "Полное преломление панели и эффекты значков",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "G02",
+        "W03"
+      ],
+      "evidence": "src/shell/TaskbarOpticalOverlay.hpp; TaskbarOpticsTests; TF-N01",
+      "next": "Пиксельное поле, вдавливание каждого значка, скругление и постоянные блики."
+    },
+    {
+      "id": "W05",
+      "group": "shell",
+      "title": "Стеклянный Пуск и поиск",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "G04",
+        "C03"
+      ],
+      "evidence": "src/shell/ShellAppearance.hpp; ShellSurfaceTests",
+      "next": "Открыть/закрыть Пуск, проверить возврат при 0% и совместимость сборок Windows."
+    },
+    {
+      "id": "W06",
+      "group": "shell",
+      "title": "Explorer, настройки, диалоги и уведомления",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "W05",
+        "G04"
+      ],
+      "evidence": "src/shell/ShellPopupOptics.hpp; ShellSurfaceTests; ShellSurfacePolicy.hpp",
+      "next": "Проверить реальные приложения. Полное переоформление внутренних контролов недоступно штатно."
+    },
+    {
+      "id": "M01",
+      "group": "mouse",
+      "title": "Автообнаружение подключения и уведомление",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C01"
+      ],
+      "evidence": "src/mouse/DeviceWatcher.hpp; MouseDeviceMonitorTests",
+      "next": "Физически переподключить USB, проверить одно уведомление, сон."
+    },
+    {
+      "id": "M02",
+      "group": "mouse",
+      "title": "Системная скорость, прокрутка и кнопки",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "M01"
+      ],
+      "evidence": "src/mouse/MouseSettings.hpp; MouseSettingsTests",
+      "next": "Реальный отклик Windows, совместимость и возврат."
+    },
+    {
+      "id": "M03",
+      "group": "mouse",
+      "title": "Обнаружение HID, профили и тест ввода",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "M01"
+      ],
+      "evidence": "src/mouse/HidInventory.hpp; RawMouseTest.hpp; MouseProfileTests; MouseInputTests",
+      "next": "Проверить правильное устройство и отсутствие перехвата чужого ввода."
+    },
+    {
+      "id": "M04",
+      "group": "mouse",
+      "title": "DPI Gladius II и фирменные настройки",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "M03"
+      ],
+      "evidence": "src/mouse/MouseProfiles.hpp; MouseProfileTests; ранее сообщалось об изменении DPI",
+      "next": "В R8 проверить все ступени, аппаратное сохранение и откат."
+    },
+    {
+      "id": "L01",
+      "group": "rgb",
+      "title": "Диспетчер RGB, живые яркость/скорость/цвет",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "C02"
+      ],
+      "evidence": "src/lighting/LightingEngine.cpp; RgbMenuTests; RgbConfigMigrationTests",
+      "next": "Новый цвет без смены страницы; 0% не включает свет; отмена drag."
+    },
+    {
+      "id": "L02",
+      "group": "rgb",
+      "title": "RGB мыши ROG Gladius II (3 зоны)",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "M03",
+        "L01"
+      ],
+      "evidence": "src/lighting/DirectRgb.hpp; DirectRgbTests; ранее мышь меняла цвет",
+      "next": "В R8 перепроверить logo/wheel/base, цвет/яркость и отключение."
+    },
+    {
+      "id": "L03",
+      "group": "rgb",
+      "title": "RGB клавиатуры AORUS",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "L01"
+      ],
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests",
+      "next": "На R7 CC/ITE цвет не менялся. Проверить встроенные слоты R8 и RGB, не только яркость."
+    },
+    {
+      "id": "L04",
+      "group": "rgb",
+      "title": "RGB задней ленты AORUS",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "L01"
+      ],
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests",
+      "next": "65-байтный поток; красный, зелёный, синий и выключение — физическая проверка."
+    },
+    {
+      "id": "L05",
+      "group": "rgb",
+      "title": "Общая синхронизация, волны, экранный цвет",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "L01",
+        "L02",
+        "L03",
+        "L04"
+      ],
+      "evidence": "src/lighting/ColorSync.hpp; RgbWaveTests; LightingTests",
+      "next": "Синхронно все три устройства; без искусственного подтверждения RGB AORUS."
+    },
+    {
+      "id": "L06",
+      "group": "rgb",
+      "title": "Калибровка, карта зон и измеренная коррекция",
+      "code": 1,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "L03",
+        "L04"
+      ],
+      "evidence": "src/lighting/RgbProtocol.hpp; RgbCalibrationTests; TF-N04/N05/N06",
+      "next": "Измерить реальные зоны и задержку; не угадывать соответствие слотов."
+    },
+    {
+      "id": "A01",
+      "group": "updates",
+      "title": "Проверка GitHub и статусы обновления",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C02"
+      ],
+      "evidence": "src/update/Updater.cpp; UpdatePolicyTests",
+      "next": "Проверка сети, ошибки, 24 ч и повтор 30 минут. R8 — отдельная ревизия, не новый semver-релиз."
+    },
+    {
+      "id": "A02",
+      "group": "updates",
+      "title": "SHA-256, замена EXE, watchdog и откат",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P0",
+      "depends": [
+        "A01",
+        "C03",
+        "S02"
+      ],
+      "evidence": "src/update/ApplyUpdate.hpp; UpdateApplyTests; VerifySetupPayload.ps1",
+      "next": "Проверить сеть, занятый exe, повреждённый архив и восстановление на ПК."
+    },
+    {
+      "id": "A03",
+      "group": "updates",
+      "title": "Автоустановка при простое и фоновый перезапуск",
+      "code": 2,
+      "connected": true,
+      "tested": true,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "A02"
+      ],
+      "evidence": "src/update/Updater.cpp; UpdatePolicyTests; UpdateApplyTests",
+      "next": "Проверить запуск через реальный новый официальный релиз, без потери настроек."
+    },
+    {
+      "id": "H01",
+      "group": "hardware",
+      "title": "Чтение ACPI/WMI и диагностика доступности",
+      "code": 1,
+      "connected": true,
+      "tested": false,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "C05"
+      ],
+      "evidence": "src/Capabilities.cpp; TF-N11",
+      "next": "Чтение точных OEM-методов и проверка модели/прав."
+    },
+    {
+      "id": "H02",
+      "group": "hardware",
+      "title": "CPU/GPU температура, NVIDIA NVML",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01"
+      ],
+      "evidence": "src/ui/InterfaceCopy.hpp future page; TF-N07",
+      "next": "Реальный NVML/CPU backend, датчики, корректные единицы."
+    },
+    {
+      "id": "H03",
+      "group": "hardware",
+      "title": "NVMe SMART, износ и скорость диска",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01"
+      ],
+      "evidence": "future page; TF-N08/N18",
+      "next": "IOCTL, SMART, PDH, тест дисков разных вендоров."
+    },
+    {
+      "id": "H04",
+      "group": "hardware",
+      "title": "Здоровье батареи, циклы, ёмкость",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01"
+      ],
+      "evidence": "future page; TF-N09",
+      "next": "Battery IOCTL, ёмкость и циклы; базовый процент есть в U05."
+    },
+    {
+      "id": "H05",
+      "group": "hardware",
+      "title": "Умная зарядка 20–80% и разовая 100%",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P1",
+      "depends": [
+        "H04",
+        "H01",
+        "C03"
+      ],
+      "evidence": "future page; TF-N10",
+      "next": "Подтверждённый OEM WMI; безопасная конечная машина, возврат."
+    },
+    {
+      "id": "H06",
+      "group": "hardware",
+      "title": "Вентиляторы и термопрофили",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01",
+        "H02"
+      ],
+      "evidence": "future page",
+      "next": "Чтение оборотов и разрешённые OEM-профили, безопасный откат."
+    },
+    {
+      "id": "H07",
+      "group": "hardware",
+      "title": "Яркость, питание, AI Boost",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01"
+      ],
+      "evidence": "future page",
+      "next": "WMI/DXVA2 и проверенные OEM-команды."
+    },
+    {
+      "id": "Q01",
+      "group": "security",
+      "title": "Ссылки на защиту Windows и брандмауэр",
+      "code": 2,
+      "connected": true,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "C05"
+      ],
+      "evidence": "src/Core.cpp actions 7/8/13; InterfaceCopy.hpp",
+      "next": "Проверить открытие системных страниц; не выдавать за собственный антивирус."
+    },
+    {
+      "id": "Q02",
+      "group": "security",
+      "title": "Диагностика реального состояния защиты",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "H01"
+      ],
+      "evidence": "TF-N13; future page",
+      "next": "Читать статусы Windows Security, не показывать ложное «защищено»."
+    },
+    {
+      "id": "Q03",
+      "group": "security",
+      "title": "Обнаружение угроз и карантин",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "Q02"
+      ],
+      "evidence": "future page; InterfaceCopy.hpp",
+      "next": "Безопасный движок или интеграция с Windows Security; тесты ложных срабатываний."
+    },
+    {
+      "id": "Q04",
+      "group": "security",
+      "title": "Мониторинг браузера и установщиков",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "Q02"
+      ],
+      "evidence": "future pages browser/installer",
+      "next": "Безопасный контроль рисков без сбора лишних данных."
+    },
+    {
+      "id": "Q05",
+      "group": "security",
+      "title": "Игровой режим, whitelist, восстановление",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "C03",
+        "H02"
+      ],
+      "evidence": "future page; TF-N12",
+      "next": "Обратимая политика приоритетов; не выключать критические службы."
+    },
+    {
+      "id": "Q06",
+      "group": "security",
+      "title": "Очистка и обслуживание, расписание",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P2",
+      "depends": [
+        "C02",
+        "H03"
+      ],
+      "evidence": "future page; TF-N14",
+      "next": "Сначала план безопасной очистки собственных кешей, подтверждение удаления."
+    },
+    {
+      "id": "X01",
+      "group": "extensions",
+      "title": "Собственный лаунчер и поиск приложений",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "U01",
+        "W05"
+      ],
+      "evidence": "TF-N15 (проектное задание)",
+      "next": "Модель поиска, безопасные ярлыки, UX."
+    },
+    {
+      "id": "X02",
+      "group": "extensions",
+      "title": "Собственное файловое окно",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "U01",
+        "W06"
+      ],
+      "evidence": "TF-N16 (проектное задание)",
+      "next": "Навигация, сортировка, права; не заменять Explorer без тестов."
+    },
+    {
+      "id": "X03",
+      "group": "extensions",
+      "title": "Связь с игровым лаунчером",
+      "code": 0,
+      "connected": false,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "C04",
+        "Q05"
+      ],
+      "evidence": "исходное ТЗ, подключённый модуль не найден в R8",
+      "next": "Согласовать контракт, верификация запуска, безопасная интеграция."
+    },
+    {
+      "id": "X04",
+      "group": "extensions",
+      "title": "Единое оформление всех приложений Windows",
+      "code": 1,
+      "connected": true,
+      "tested": false,
+      "accepted": false,
+      "priority": "P3",
+      "depends": [
+        "W06",
+        "U03"
+      ],
+      "evidence": "src/shell/ShellAppearance.hpp; ограничения DWM/Magnification",
+      "next": "Возможны отдельные материалы, но не полный контроль чужих внутренних окон."
+    }
+  ],
+  "bugs": [
+    {
+      "id": "B01",
+      "priority": "P0",
+      "status": "Открыт",
+      "features": [
+        "L03"
+      ],
+      "title": "Клавиатура не меняла RGB (R7), яркость менялась",
+      "detail": "R8 добавляет режимы, но физического подтверждения нет.",
+      "accept": "Красный → зелёный → синий без смены протокола; видео/отчёт."
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "status": "Открыт",
+      "features": [
+        "L04"
+      ],
+      "title": "Задняя лента не меняла RGB",
+      "detail": "Новый поток 65 байт не проверен на устройстве.",
+      "accept": "Три цвета, яркость, выключение; сохранить фактически рабочий профайл."
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "status": "Исправлено в коде",
+      "features": [
+        "L01"
+      ],
+      "title": "Цвет/яркость применялись только после смены раздела или протокола",
+      "detail": "Live preview, committed request и снятие latch по изменению; тесты.",
+      "accept": "Изменить цвет и ползунок в одном разделе, 0%, отмена, повтор; не менять протокол."
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "status": "Исправлено в коде",
+      "features": [
+        "G01",
+        "G07"
+      ],
+      "title": "Мерцание приложения и установщика",
+      "detail": "R6 layered presenter, атомарный кадр; R8 тесты. Визуальный дефект был сообщён раньше.",
+      "accept": "Запись 60/144/240 Гц: idle, drag, resize, страницы. Сравнить кадры, frametime."
+    },
+    {
+      "id": "B05",
+      "priority": "P0",
+      "status": "Исправлено в коде",
+      "features": [
+        "G01",
+        "G02"
+      ],
+      "title": "Вместо расположенного снизу приложения был виден рабочий стол",
+      "detail": "Альфа DWM без подмены обоев, optional verified capture.",
+      "accept": "Поставить за окном движущийся текст/видео. При отказе capture ничего не подменять."
+    },
+    {
+      "id": "B06",
+      "priority": "P0",
+      "status": "Исправлено в коде",
+      "features": [
+        "K02",
+        "K04"
+      ],
+      "title": "Материал курсора не менялся",
+      "detail": "Отдельная настройка и автоактивация нативного режима, Win32 factory тест.",
+      "accept": "Выбрать 8 материалов, проверить все роли и восстановление Windows."
+    },
+    {
+      "id": "B07",
+      "priority": "P0",
+      "status": "Проверить",
+      "features": [
+        "U01",
+        "U03",
+        "U04",
+        "G04"
+      ],
+      "title": "Жёсткая рамка, тема и оптика не соответствовали дизайну",
+      "detail": "R8 переработал оформление и материалы; физического сравнения нет.",
+      "accept": "Утвердить изображения окон, темы, эффекты, контроль без жёсткой рамки."
+    },
+    {
+      "id": "B08",
+      "priority": "P0",
+      "status": "Проверить",
+      "features": [
+        "W01",
+        "W02"
+      ],
+      "title": "Автоскрытие/перекрытие панели и трей",
+      "detail": "Политики восстановления собраны; Windows CI не воспроизводит все сценарии.",
+      "accept": "Граница экрана, наведение, игра, Explorer restart."
+    },
+    {
+      "id": "B09",
+      "priority": "P1",
+      "status": "Проверить",
+      "features": [
+        "W05"
+      ],
+      "title": "Пуск ранее принудительно выключался",
+      "detail": "Флаг и восстановление исправлены в 2.2.0; проверка WDA/DWM.",
+      "accept": "Открыть Пуск, Поиск, отключить материал и восстановить."
+    },
+    {
+      "id": "B10",
+      "priority": "P1",
+      "status": "Ограничение",
+      "features": [
+        "G02",
+        "G03",
+        "K03"
+      ],
+      "title": "Захват WDA/DXGI не гарантирован на всех конфигурациях",
+      "detail": "Альфа fallback; исключённое окно может отсутствовать в записи экрана.",
+      "accept": "HDR, поворот, два GPU, запись экрана; не заявлять преломление без захвата."
+    },
+    {
+      "id": "B11",
+      "priority": "P1",
+      "status": "Ограничение",
+      "features": [
+        "K05",
+        "W06"
+      ],
+      "title": "Системные приложения и кастомный курсор ограничены Windows",
+      "detail": "Win32/DWM не дают универсально менять внутренние элементы всех процессов.",
+      "accept": "Безопасный fallback, не обходить механизмы ОС."
+    },
+    {
+      "id": "B12",
+      "priority": "P0",
+      "status": "Проверить",
+      "features": [
+        "C03",
+        "C06"
+      ],
+      "title": "Восстановление GPU и системного состояния после сбоя",
+      "detail": "Исторические TF-CONFLICT-001/006; новые тесты не заменяют реальный crash.",
+      "accept": "Тест прерывания процесса/потери GPU и двух окон."
+    },
+    {
+      "id": "B13",
+      "priority": "P1",
+      "status": "Проверить",
+      "features": [
+        "M01"
+      ],
+      "title": "Повторные уведомления и горячее подключение мыши",
+      "detail": "Тесты модели, ограниченная проверка реального PnP.",
+      "accept": "Подключить/отключить дважды; одно уведомление, отсутствие ложных."
+    },
+    {
+      "id": "B14",
+      "priority": "P1",
+      "status": "Проверить",
+      "features": [
+        "A02",
+        "A03"
+      ],
+      "title": "Реальное обновление между опубликованными версиями",
+      "detail": "Тесты замены и rollback проходят; R8 не опубликован как новый semver.",
+      "accept": "Выпуск с новым semver; автообновление, возврат при отказе."
+    },
+    {
+      "id": "B15",
+      "priority": "P2",
+      "status": "Технический долг",
+      "features": [
+        "C04"
+      ],
+      "title": "Межпроцессная синхронизация конфигурации",
+      "detail": "Исторический TF-CONFLICT-002/003, подтверждение всех клиентов неполное.",
+      "accept": "Параллельная запись, конфликт и восстановление."
+    }
+  ],
+  "tests": {
+    "portable": {
+      "passed": 65,
+      "total": 65,
+      "source": "portable_run_R8_latest.log (локальный запуск GCC)"
+    },
+    "windows": {
+      "passed": 39,
+      "total": 39,
+      "run": 50504978151,
+      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50504978151",
+      "note": "Выбранные Windows-регрессии (не все зарегистрированные тесты); наборы перекрываются."
+    },
+    "physical": {
+      "status": "Ожидает",
+      "note": "R8 не проверен на физическом Windows. Известно, что мышь работала в предыдущих версиях, AORUS RGB — нет."
+    },
+    "installer": {
+      "size": 2342912,
+      "sha256": "9e21fe1d8762b00310eaf5cb52aeb3cb80adcb93a061ff557cf7951960b0a8a8",
+      "source_sha256": "bd6ede26e07b273c6a94620233fe90944ec3579d73a73a7ba97e05e7287f6be7",
+      "source_files": 415
+    }
+  },
+  "history": [
+    {
+      "revision": "R8",
+      "date": "2026-12-19",
+      "summary": "Единый интерфейс, независимые материалы окна/курсора, явные RGB-профили и живое применение, 0%; MSVC и 39/39 Windows, 65/65 переносимых."
+    },
+    {
+      "revision": "R7",
+      "date": "2026-12-19",
+      "summary": "Раздельное управление клавиатурой/лентой, ITE/CC, цвет и диагностика; пользователь сообщил, что оба ITE и CC не меняют цвет."
+    },
+    {
+      "revision": "R6",
+      "date": "2026-12-19",
+      "summary": "Layered HWND, исправления композиции; прямой HID AORUS, диагностика."
+    },
+    {
+      "revision": "R5",
+      "date": "2026-12-19",
+      "summary": "Переработка рендера и стабильности, подготовка стеклянных окон."
+    },
+    {
+      "revision": "R4",
+      "date": "2026-12-19",
+      "summary": "Подготовка MSVC, проверка сборки на Windows."
+    },
+    {
+      "revision": "R3",
+      "date": "2026-12-19",
+      "summary": "Ярлыки, иконки и автоматическое обнаружение мыши."
+    },
+    {
+      "revision": "R2",
+      "date": "2026-12-19",
+      "summary": "Графические ядра, восстановление GPU, захват рабочего стола и безопасность курсора."
+    }
+  ],
+  "observed_refs": {
+    "taskbarfix-r8-unified-interface": "1570d235fe6678c1bd05f06850b13c05266ec96e"
+  }
+}
