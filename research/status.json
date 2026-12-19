@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:47:15.728Z",
+  "updated": "2026-12-20",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -239,6 +239,41 @@
       "state": "candidate",
       "result": "iteglow документирует произвольный RGB через 0x14 на lightbar 048D:7001; GigaMate сообщает игнорирование 0x14 на 0414:8105. Не переносить пакеты или свойства памяти на 7A5B.",
       "evidence": "https://github.com/JeanElsner/iteglow/blob/main/docs/protocol.md ; https://github.com/goodeesh/GigaMate/blob/main/docs/RGB_PROTOCOL.md"
+    },
+    {
+      "id": "F30",
+      "title": "0x99 точно соответствует GetLightBarEffect_Peripherals",
+      "state": "code",
+      "result": "Повторный независимый разбор CLR/CIL: Model 0600006D формирует 00 99 00 00 00 00 00 00 66, вызывает SetFeature/GetFeature на myLightBarHandle. Domain 06000068 вызывает этот метод, читает байты 3..7 в typePeripherals, speed, brightness, color, direction. Это объясняет ранее наблюдавшийся запрос 0x99; не доказывает поддержку матрицы.",
+      "evidence": "KeyboardModel2023.dll 0600006D IL_001B, 0062, 0074, 0090, 00A2; KeyboardDomainLogic2023.dll 06000068 IL_000C, 0021–0066. Смещения от начала инструкций, без заголовка."
+    },
+    {
+      "id": "F31",
+      "title": "Исторический USB-дамп и реакция владельца",
+      "state": "candidate",
+      "result": "В HEX из истории разобрано 40 USBPcap записей, у USB address 6 только 6 control-записей: SET_REPORT 08 00 08 01 32 01 00 BB, SET_REPORT 99 00 00 00 00 00 00 66, GET_REPORT ответ 99 00 08 01 32 01 00 00. В отдельном запуске strip_rgb.exe проверка 0x99 прошла на 0414:7A5B MI_03, ok=1; владелец подтвердил работу strip_show. Это свидетельство пользовательской временной последовательности пресетов, не покадровой адресации. HEX 1993 байта против указанного в логе размера 1645; оригинал PCAP не получен, PID не присутствует в этом фрагменте дескрипторов.",
+      "evidence": "Исторический журнал владельца, строка 878 (разбор PCAP/USBPcap), 331–332, 610; без публикации оригинального лога."
+    },
+    {
+      "id": "F32",
+      "title": "Регулируемая задержка относится к клавиатуре, не LightBar",
+      "state": "code",
+      "result": "SynchPictureMatrixColorSleepTime заполняет 128 записей клавиатуры через modifySingleBtnColor и вызывает SetPictureMatrix2DeviceSleepTime; последний использует myKeyboardHandle, PictureMatrix и 8 WriteFile. Этот путь не является доказательством быстрого потока 7A5B.",
+      "evidence": "Domain 0600007B IL_0014, 001E, 0031; Model 06000087 IL_007F, 00CB, 00F0–034D. Смещения от начала IL."
+    },
+    {
+      "id": "F33",
+      "title": "Обёртка скрывает отказ передачи матрицы",
+      "state": "code",
+      "result": "FusionLightService.SetPictureMatrix2DeviceLightBar отбрасывает результат вызова Model и возвращает true. Успех на уровне этой обёртки не доказывает даже успешный WriteFile. Model 06000084 возвращает результат WriteFile как bool, но не сравнивает written с 65 и игнорирует результат SetFeature.",
+      "evidence": "Domain 06000073 IL_0006–000D; Model 06000084 IL_0091–0096, 00F1–00FB."
+    },
+    {
+      "id": "F34",
+      "title": "Границы связи альтернативного realtime API",
+      "state": "code",
+      "result": "PE export table GvLedLib.dll действительно содержит dllexp_GvKKBRealTimeLedMapping/Start/Stop и dllexp_GvSetRealTimeColor. Среди 27 CLR PE в архиве только KeyboardDomainLogic2023.dll содержит совпадающие MemberRef для исследуемых LightBar/PictureMatrix/RealTime/SaveToBios имён (24 ссылки, 40 прямых CIL call-site совпадений). Это ограниченный статический поиск; reflection, native dispatch, отсутствующие UI DLL не исключены. SaveToBios не подтвержден как экспорт GvLedLib этим поиском.",
+      "evidence": "Разбор PE export table и CLR metadata всех 37 PE из 86 файлов; 27 managed, 10 native. Поиск по LightBar|PictureMatrix|RealTimeLed|RealTimeColor|SaveToBios|FusionLightbarMode|GetLightbarType."
     }
   ],
   "commands": [
@@ -339,6 +374,13 @@
       "format": "00 88 00 00 00 00 00 00 77",
       "source": "0600006A",
       "notes": "Отдельный вариант запроса; не путать со strip 0x8B/0x8C."
+    },
+    {
+      "id": "C15",
+      "name": "Чтение Peripherals (приоритет 7A5B)",
+      "format": "00 99 00 00 00 00 00 00 66",
+      "source": "0600006D / Domain 06000068",
+      "notes": "Исторический ответ подтверждён в hex; не путать с 0x88/0x8B/0x8C. Последний байт ответа может быть 00; поле 7 в GCC интерпретируется как direction, не доказанный save."
     }
   ],
   "history": [
@@ -365,9 +407,14 @@
     {
       "date": "2026-12-20",
       "text": "Проверены отдельные символы realtime и SaveToBios; семантика памяти и связь с 7A5B остаются неизвестными."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Повторный разбор CIL, PE exports и старого USBPcap HEX: найдена точная связь 0x99 с Peripherals; ускоряемая матрица оказалась клавиатурной; выявлено игнорирование результата LightBar wrapper. Без нового физического эксперимента."
     }
   ],
   "next": [
+    "Сначала повторить чтение 0x99 на 7A5B и собрать HID caps. Снять USB capture только при штатном редактировании отдельной зоны или пользовательского профиля, без клавиатурного ввода. Проверить направление байта 7; не считать save=0 доказательством RAM. Не отправлять экспериментальные кадры до проверки caps и маршрута.",
     "Приоритет: проследить вызовы 0x14, 0x08 RGB и 0x12 до выбора модели 7A5B; определить режим без встроенного эффекта, volatile/persistent запись и частоту обновления. Не исследовать заводские эффекты сверх необходимого.",
     "Проследить парсеры ProfileData.xml и ProfileMatrixData.xml до конкретного устройства: не смешивать 512-байтные профили, текстовые тройки и 64-байтную матрицу LightBar.",
     "Найти сборку UI ноутбука, выбирающую GetLightBarEffect, strip или stripM18, и связывающую 7A5B с типом ленты / кастомными зонами; проанализировать список конфигураций и вызовы синхронизации.",
