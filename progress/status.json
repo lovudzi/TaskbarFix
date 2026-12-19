@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T15:56:53.642Z",
-  "revision": "2.2.0 R8",
-  "commit": "1570d235fe6678c1bd05f06850b13c05266ec96e",
-  "branch": "taskbarfix-r8-unified-interface",
+  "updated": "2026-12-19T16:03:07.003Z",
+  "revision": "2.2.0 R9",
+  "commit": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb",
+  "branch": "taskbarfix-r9-linked-rgb",
   "repo": "lovudzi/TaskbarFix",
   "groups": [
     {
@@ -410,7 +410,7 @@
       "accepted": true,
       "priority": "P1",
       "depends": [],
-      "evidence": "CMakeLists.txt; GitHub Actions 50504978151",
+      "evidence": "CMakeLists.txt; GitHub Actions 50504978151; R9 Windows CI 50507854277",
       "next": "Критерий текущего этапа: Release MSVC и FXC собраны. Регрессия каждую ревизию."
     },
     {
@@ -425,7 +425,7 @@
       "depends": [
         "S01"
       ],
-      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI",
+      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI; R9 Windows CI 50507854277",
       "next": "Критерий упаковки: встроенный EXE совпадает с собранным. Не означает проверку установки."
     },
     {
@@ -722,7 +722,7 @@
       "depends": [
         "C02"
       ],
-      "evidence": "src/lighting/LightingEngine.cpp; RgbMenuTests; RgbConfigMigrationTests; R8: пользователь сообщает, что яркость, тумблеры и другие разделы не действуют",
+      "evidence": "src/lighting/LightingEngine.cpp; RgbMenuTests; RgbConfigMigrationTests; R8: пользователь сообщает, что яркость, тумблеры и другие разделы не действуют; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277",
       "next": "R9: проверить немедленное применение, 0%, переключатели, навигацию и отмену."
     },
     {
@@ -738,7 +738,7 @@
         "M03",
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgb.hpp; DirectRgbTests; ранее мышь меняла цвет",
+      "evidence": "src/lighting/DirectRgb.hpp; DirectRgbTests; ранее мышь меняла цвет; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277",
       "next": "Регрессия R8: подсветка мыши не меняется. R9: точный HID auto-detect; физическая проверка."
     },
     {
@@ -753,7 +753,7 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно)",
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно); R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277",
       "next": "Проверить яркость и выключение ITE; произвольные RGB пока не подтверждены."
     },
     {
@@ -768,7 +768,7 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE",
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277",
       "next": "Проверить общий режим R9; независимое управление лентой не подтверждено."
     },
     {
@@ -1143,12 +1143,12 @@
     {
       "id": "B03",
       "priority": "P0",
-      "status": "Открыт",
+      "status": "Исправлено в коде",
       "features": [
         "L01"
       ],
       "title": "Цвет/яркость применялись только после смены раздела или протокола",
-      "detail": "R8: яркость, тумблеры и другие RGB-разделы не действуют по сообщению пользователя; R9 исправляет маршрутизацию и явное выключение.",
+      "detail": "R8: яркость, тумблеры и другие RGB-разделы не действуют по сообщению пользователя; R9 исправляет маршрутизацию и явное выключение. Сборка R9 и тесты успешны; физическая проверка не выполнена.",
       "accept": "Изменить цвет и ползунок в одном разделе, 0%, отмена, повтор; не менять протокол."
     },
     {
@@ -1298,13 +1298,13 @@
     {
       "id": "B16",
       "priority": "P0",
-      "status": "Открыт",
+      "status": "Исправлено в коде",
       "features": [
         "L02",
         "L01"
       ],
       "title": "Регрессия подсветки мыши в R8",
-      "detail": "Пользователь не наблюдает изменения цвета мыши; R9 выбирает только точную известную HID-коллекцию.",
+      "detail": "Пользователь не наблюдает изменения цвета мыши; R9 выбирает только точную известную HID-коллекцию. Сборка R9 и тесты успешны; физическая проверка не выполнена.",
       "accept": "Фиксированные цвета, яркость 100/50/0, выключение и переподключение R9."
     }
   ],
@@ -1312,27 +1312,32 @@
     "portable": {
       "passed": 65,
       "total": 65,
-      "source": "portable_run_R8_latest.log (локальный запуск GCC)"
+      "source": "portable_run_R9.log (GCC)"
     },
     "windows": {
       "passed": 39,
       "total": 39,
-      "run": 50504978151,
-      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50504978151",
-      "note": "Выбранные Windows-регрессии (не все зарегистрированные тесты); наборы перекрываются."
+      "run": 50507854277,
+      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50507854277",
+      "note": "Выбранные Windows-регрессии; наборы перекрываются."
     },
     "physical": {
       "status": "Ожидает",
-      "note": "R8 не проверен на физическом Windows. Известно, что мышь работала в предыдущих версиях, AORUS RGB — нет."
+      "note": "R8: ITE встроенный цвет физически меняет клавиатуру и ленту одновременно. R9: яркость, выключение, мышь и независимость произвольного RGB ещё не проверены."
     },
     "installer": {
-      "size": 2342912,
-      "sha256": "9e21fe1d8762b00310eaf5cb52aeb3cb80adcb93a061ff557cf7951960b0a8a8",
-      "source_sha256": "bd6ede26e07b273c6a94620233fe90944ec3579d73a73a7ba97e05e7287f6be7",
-      "source_files": 415
+      "size": 2354688,
+      "sha256": "8e12ee1b0e7ceb73a19e67d3ad79057c0a3657c2aa19a54522f73953e293c2ed",
+      "source_sha256": "1d6edfdf424a8c23b23ffbe622002d496260cb84fc8caeb84affc1fc5be5f5fb",
+      "source_files": 416
     }
   },
   "history": [
+    {
+      "revision": "R9",
+      "date": "2026-12-19",
+      "summary": "Связанный ITE-маршрут, отдельный Gladius, явное выключение действующего маршрута, меню RGB; 65/65 переносимых и 39/39 Windows, MSVC x64, проверка SHA256. Аппаратное подтверждение R9 ожидается."
+    },
     {
       "revision": "R8",
       "date": "2026-12-19",
@@ -1375,6 +1380,7 @@
     }
   ],
   "observed_refs": {
-    "taskbarfix-r8-unified-interface": "1570d235fe6678c1bd05f06850b13c05266ec96e"
+    "taskbarfix-r8-unified-interface": "1570d235fe6678c1bd05f06850b13c05266ec96e",
+    "taskbarfix-r9-linked-rgb": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb"
   }
 }
