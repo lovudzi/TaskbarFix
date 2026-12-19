@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T17:40:27.584Z",
-  "revision": "2.2.0 R9",
-  "commit": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb",
-  "branch": "taskbarfix-r9-linked-rgb",
+  "updated": "2026-12-19T17:49:07.726Z",
+  "revision": "2.2.0 R10",
+  "commit": "e3b8b10585b771b33f0a04112a4a45837d18dc74",
+  "branch": "taskbarfix-r10-real-background",
   "repo": "lovudzi/TaskbarFix",
   "groups": [
     {
@@ -212,8 +212,8 @@
       "depends": [
         "C06"
       ],
-      "evidence": "src/gfx/LayeredPresenter.hpp; LayeredPresenterTests",
-      "next": "Под окном видны другие окна в движении, без обоев вместо фона."
+      "evidence": "src/gfx/LayeredPresenter.hpp; LayeredPresenterTests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "G02",
@@ -227,8 +227,8 @@
       "depends": [
         "G01"
       ],
-      "evidence": "src/gfx/DesktopCapture.cpp; SharedCaptureTests; LiveOpticsTests",
-      "next": "Проверить WDA, сторонние окна, HDR и захват при переходе между экранами."
+      "evidence": "src/gfx/DesktopCapture.cpp; SharedCaptureTests; LiveOpticsTests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "G03",
@@ -273,8 +273,8 @@
         "G02",
         "G04"
       ],
-      "evidence": "shaders/glass_ps.hlsl; GlassOpticsTests; GlassShaderTests",
-      "next": "Виден реальный фон; без захвата только альфа, не имитация преломления."
+      "evidence": "shaders/glass_ps.hlsl; GlassOpticsTests; GlassShaderTests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "G06",
@@ -410,7 +410,7 @@
       "accepted": true,
       "priority": "P1",
       "depends": [],
-      "evidence": "CMakeLists.txt; GitHub Actions 50504978151; R9 Windows CI 50507854277",
+      "evidence": "CMakeLists.txt; GitHub Actions 50504978151; R9 Windows CI 50507854277; R10 MSVC CI 50519044556",
       "next": "Критерий текущего этапа: Release MSVC и FXC собраны. Регрессия каждую ревизию."
     },
     {
@@ -425,7 +425,7 @@
       "depends": [
         "S01"
       ],
-      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI; R9 Windows CI 50507854277",
+      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI; R9 Windows CI 50507854277; R10 MSVC CI 50519044556",
       "next": "Критерий упаковки: встроенный EXE совпадает с собранным. Не означает проверку установки."
     },
     {
@@ -442,8 +442,8 @@
         "G04",
         "S02"
       ],
-      "evidence": "src/setup/Setup.cpp; SetupVisualTests; SetupWizardTests",
-      "next": "Визуальная проверка инсталлятора на физическом Windows."
+      "evidence": "src/setup/Setup.cpp; SetupVisualTests; SetupWizardTests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "S04",
@@ -521,8 +521,8 @@
         "G02",
         "C03"
       ],
-      "evidence": "src/cursor/DynamicPreview.cpp; CursorShaderTests; DynamicOpticsTests",
-      "next": "Проверить hotspot, отсутствие двойного указателя, исключение из кадра и игры."
+      "evidence": "src/cursor/DynamicPreview.cpp; CursorShaderTests; DynamicOpticsTests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "K04",
@@ -537,8 +537,8 @@
         "K02",
         "U03"
       ],
-      "evidence": "src/cursor/CursorSelection.hpp; CursorAppearanceTests; UnifiedDesignR8Tests",
-      "next": "Переключать настройки без перезапуска, убедиться в реальном изменении."
+      "evidence": "src/cursor/CursorSelection.hpp; CursorAppearanceTests; UnifiedDesignR8Tests; R10 REAL_BACKGROUND_R10_RU.md; GlassShaderTests/CursorShaderTests, CI 50519044556",
+      "next": "Физическая проверка: окно с движущимся видео/текстом под компонентом, GPU-захват и альфа при недоступном захвате, перемещение между мониторами."
     },
     {
       "id": "K05",
@@ -753,7 +753,7 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно); R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.",
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно); R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
       "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
     },
     {
@@ -768,7 +768,7 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.",
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
       "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
     },
     {
@@ -802,7 +802,7 @@
         "L03",
         "L04"
       ],
-      "evidence": "src/lighting/RgbProtocol.hpp; RgbCalibrationTests; TF-N04/N05/N06; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.",
+      "evidence": "src/lighting/RgbProtocol.hpp; RgbCalibrationTests; TF-N04/N05/N06; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
       "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
     },
     {
@@ -1172,7 +1172,7 @@
         "G02"
       ],
       "title": "Вместо расположенного снизу приложения был виден рабочий стол",
-      "detail": "Альфа DWM без подмены обоев, optional verified capture.",
+      "detail": "R10: исключена подстановка обоев, реальная композиция, кадр после проверки WDA, альфа при отказе и перекрытии исключённых окон.",
       "accept": "Поставить за окном движущийся текст/видео. При отказе capture ничего не подменять."
     },
     {
@@ -1184,7 +1184,7 @@
         "K04"
       ],
       "title": "Материал курсора не менялся",
-      "detail": "Отдельная настройка и автоактивация нативного режима, Win32 factory тест.",
+      "detail": "R10: выбор стеклянного материала запрашивает живой курсор; нативная альфа при невозможности безопасного захвата.",
       "accept": "Выбрать 8 материалов, проверить все роли и восстановление Windows."
     },
     {
@@ -1312,27 +1312,32 @@
     "portable": {
       "passed": 65,
       "total": 65,
-      "source": "portable_run_R9.log (GCC)"
+      "source": "portable_run_R10.log (GCC), обновлённый UnifiedDesignR8Tests повторно прошёл"
     },
     "windows": {
       "passed": 39,
       "total": 39,
-      "run": 50507854277,
-      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50507854277",
-      "note": "Выбранные Windows-регрессии; наборы перекрываются."
+      "run": 50519044556,
+      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50519044556",
+      "note": "Выбранные Windows-регрессии, скомпилированные HLSL + WARP; не физическое испытание."
     },
     "physical": {
       "status": "Ожидает",
       "note": "Отчёт пользователя подтвердил ITE 0x08, семь фиксированных цветов, индекс 8, уровень 50 (0x32), отдельные зоны при отдельных b2 и блоковое вкл/выкл ленты. R10 проверка визуальных модулей ожидается."
     },
     "installer": {
-      "size": 2354688,
-      "sha256": "8e12ee1b0e7ceb73a19e67d3ad79057c0a3657c2aa19a54522f73953e293c2ed",
-      "source_sha256": "1d6edfdf424a8c23b23ffbe622002d496260cb84fc8caeb84affc1fc5be5f5fb",
-      "source_files": 416
+      "size": 2347008,
+      "sha256": "85b1f3195abe186b2db5acbcd466fcfcc10c7e3e6836e3bc8773a0d5bf5d38e3",
+      "source_sha256": "a7f45b7a96b933a0d1d2aef397b09c4a839bf93443e8d322d4d717976a510ae8",
+      "source_files": 417
     }
   },
   "history": [
+    {
+      "revision": "R10",
+      "date": "2026-12-19",
+      "summary": "Единая реальная альфа-композиция окна, установщика, образца и курсора; оптическая поправка только по проверенному свежему кадру, отказ от подстановки обоев, ITE палитра и raw 50. 65/65 GCC, 39/39 MSVC/Windows, SHA256 и payload проверены."
+    },
     {
       "revision": "Аппаратный отчёт",
       "date": "2026-12-19",
@@ -1386,6 +1391,7 @@
   ],
   "observed_refs": {
     "taskbarfix-r8-unified-interface": "1570d235fe6678c1bd05f06850b13c05266ec96e",
-    "taskbarfix-r9-linked-rgb": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb"
+    "taskbarfix-r9-linked-rgb": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb",
+    "taskbarfix-r10-real-background": "e3b8b10585b771b33f0a04112a4a45837d18dc74"
   }
 }
