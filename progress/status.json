@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T17:49:07.726Z",
-  "revision": "2.2.0 R10",
-  "commit": "e3b8b10585b771b33f0a04112a4a45837d18dc74",
-  "branch": "taskbarfix-r10-real-background",
+  "updated": "2026-12-19T18:55:27.867Z",
+  "revision": "2.2.0 R11",
+  "commit": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
+  "branch": "taskbarfix-r11-strip-protocol",
   "repo": "lovudzi/TaskbarFix",
   "groups": [
     {
@@ -410,7 +410,7 @@
       "accepted": true,
       "priority": "P1",
       "depends": [],
-      "evidence": "CMakeLists.txt; GitHub Actions 50504978151; R9 Windows CI 50507854277; R10 MSVC CI 50519044556",
+      "evidence": "CMakeLists.txt; GitHub Actions 50504978151; R9 Windows CI 50507854277; R10 MSVC CI 50519044556; R11 MSVC CI 50525984476",
       "next": "Критерий текущего этапа: Release MSVC и FXC собраны. Регрессия каждую ревизию."
     },
     {
@@ -425,7 +425,7 @@
       "depends": [
         "S01"
       ],
-      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI; R9 Windows CI 50507854277; R10 MSVC CI 50519044556",
+      "evidence": "scripts/VerifySetupPayload.ps1; SHA256; Windows CI; R9 Windows CI 50507854277; R10 MSVC CI 50519044556; R11 MSVC CI 50525984476",
       "next": "Критерий упаковки: встроенный EXE совпадает с собранным. Не означает проверку установки."
     },
     {
@@ -722,8 +722,8 @@
       "depends": [
         "C02"
       ],
-      "evidence": "src/lighting/LightingEngine.cpp; RgbMenuTests; RgbConfigMigrationTests; R8: пользователь сообщает, что яркость, тумблеры и другие разделы не действуют; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277",
-      "next": "R9: проверить немедленное применение, 0%, переключатели, навигацию и отмену."
+      "evidence": "src/lighting/LightingEngine.cpp; RgbMenuTests; RgbConfigMigrationTests; R8: пользователь сообщает, что яркость, тумблеры и другие разделы не действуют; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; R11 RGB_STRIP_R11_RU.md: USBPcap 94 кадра, 31/31 контрольных сумм; 0x08/0x00, запрос 0x99; DirectRgbTests, RgbMenuTests, CI 50525984476",
+      "next": "Проверить независимую палитру ленты, нулевую яркость, переключатели и навигацию на AORUS."
     },
     {
       "id": "L02",
@@ -753,8 +753,8 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно); R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
-      "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждена встроенная ITE-палитра (клавиатура + лента одновременно); R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests; R11 RGB_STRIP_R11_RU.md: USBPcap 94 кадра, 31/31 контрольных сумм; 0x08/0x00, запрос 0x99; DirectRgbTests, RgbMenuTests, CI 50525984476",
+      "next": "Проверить работу клавиатуры совместно с новым отдельным протоколом ленты; произвольный RGB и зоны не подтверждены."
     },
     {
       "id": "L04",
@@ -768,8 +768,8 @@
       "depends": [
         "L01"
       ],
-      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
-      "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
+      "evidence": "src/lighting/DirectRgbProtocol.hpp; R8_INTERFACE_RU.md; DirectRgbTests; R8 физически подтверждено изменение цвета одновременно с клавиатурой через ITE; R9 RGB_R9_RU.md, RgbMenuTests, Windows CI 50507854277; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests; R11 RGB_STRIP_R11_RU.md: USBPcap 94 кадра, 31/31 контрольных сумм; 0x08/0x00, запрос 0x99; DirectRgbTests, RgbMenuTests, CI 50525984476",
+      "next": "Физически проверить независимый цвет, яркость, выключение, ответ 0x99; принадлежность USB-адреса 6 к PID и нестатические эффекты не подтверждены."
     },
     {
       "id": "L05",
@@ -802,8 +802,8 @@
         "L03",
         "L04"
       ],
-      "evidence": "src/lighting/RgbProtocol.hpp; RgbCalibrationTests; TF-N04/N05/N06; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests",
-      "next": "Проверить отдельные зоны b2=03..05, изолировать точную команду ленты (без перебора), яркость и произвольный RGB."
+      "evidence": "src/lighting/RgbProtocol.hpp; RgbCalibrationTests; TF-N04/N05/N06; отчёт пользователя: ITE 1A.0A/1A.08; 7 фиксированных цветов + индекс 8, 0x14 не меняет палитру; 0x12/65 байт не подтверждён.; R10 названия палитры и яркость 50 -> 0x32; DirectRgbTests; R11 RGB_STRIP_R11_RU.md: USBPcap 94 кадра, 31/31 контрольных сумм; 0x08/0x00, запрос 0x99; DirectRgbTests, RgbMenuTests, CI 50525984476",
+      "next": "Проверить независимую палитру ленты, нулевую яркость, переключатели и навигацию на AORUS."
     },
     {
       "id": "A01",
@@ -1132,12 +1132,12 @@
     {
       "id": "B02",
       "priority": "P0",
-      "status": "Открыт",
+      "status": "Исправлено в коде",
       "features": [
         "L04"
       ],
       "title": "Задняя лента не меняла RGB",
-      "detail": "Отчёт: независимое включение/выключение в блоках 7A5B наблюдалось, точная команда не идентифицирована. Независимый произвольный цвет не подтверждён.",
+      "detail": "R11: точные пакеты зоны 0 с контрольной суммой, 7 цветов, 0–50, 0x99; отдельный протокол подключён. Физическая проверка приложения ещё не выполнена; произвольный RGB не подтверждён.",
       "accept": "Три цвета, яркость, выключение; сохранить фактически рабочий профайл."
     },
     {
@@ -1312,27 +1312,32 @@
     "portable": {
       "passed": 65,
       "total": 65,
-      "source": "portable_run_R10.log (GCC), обновлённый UnifiedDesignR8Tests повторно прошёл"
+      "source": "portable_run_R11.log (GCC)"
     },
     "windows": {
       "passed": 39,
       "total": 39,
-      "run": 50519044556,
-      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50519044556",
-      "note": "Выбранные Windows-регрессии, скомпилированные HLSL + WARP; не физическое испытание."
+      "run": 50525984476,
+      "url": "https://github.com/lovudzi/TaskbarFix/actions/runs/50525984476",
+      "note": "MSVC x64, HLSL + WARP, проверка payload; не физическое испытание."
     },
     "physical": {
       "status": "Ожидает",
-      "note": "Отчёт пользователя подтвердил ITE 0x08, семь фиксированных цветов, индекс 8, уровень 50 (0x32), отдельные зоны при отдельных b2 и блоковое вкл/выкл ленты. R10 проверка визуальных модулей ожидается."
+      "note": "Отчёт пользователя подтвердил ITE 0x08, семь фиксированных цветов, индекс 8, уровень 50 (0x32), отдельные зоны при отдельных b2 и блоковое вкл/выкл ленты. R10 проверка визуальных модулей ожидается. Новый дамп ленты подтверждает 30 команд изменения и один запрос состояния; R11 приложение требует физического теста."
     },
     "installer": {
-      "size": 2347008,
-      "sha256": "85b1f3195abe186b2db5acbcd466fcfcc10c7e3e6836e3bc8773a0d5bf5d38e3",
-      "source_sha256": "a7f45b7a96b933a0d1d2aef397b09c4a839bf93443e8d322d4d717976a510ae8",
-      "source_files": 417
+      "size": 2350592,
+      "sha256": "fd1de32e36654547fb3b3d4f5ced0fc4921dfdb45e93a500ac4220376d6f17c7",
+      "source_sha256": "c3c9fd438f46aeed32b7518c979e822b7ce229e66daa624b0f3dfb5f66c7dbc9",
+      "source_files": 418
     }
   },
   "history": [
+    {
+      "revision": "R11",
+      "date": "2026-12-19",
+      "summary": "Разобран USBPcap 4765 байт: 94 кадра, 31/31 checksums. Отдельный ITE протокол ленты 0x08/0x00 и чтение 0x99; семь цветов, яркость, off, независимое меню. 65/65 GCC, 39/39 Windows, MSVC x64."
+    },
     {
       "revision": "R10",
       "date": "2026-12-19",
@@ -1392,6 +1397,7 @@
   "observed_refs": {
     "taskbarfix-r8-unified-interface": "1570d235fe6678c1bd05f06850b13c05266ec96e",
     "taskbarfix-r9-linked-rgb": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb",
-    "taskbarfix-r10-real-background": "e3b8b10585b771b33f0a04112a4a45837d18dc74"
+    "taskbarfix-r10-real-background": "e3b8b10585b771b33f0a04112a4a45837d18dc74",
+    "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83"
   }
 }
