@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:12:41.661227+00:00",
+  "updated": "2026-12-19T21:18:19.253Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -120,6 +120,55 @@
       "state": "code",
       "result": "В архиве конкретные методы GetLightBarEffect_strip и stripM18 используют 0x8B и 0x8C. Не считать 0x88 универсальным запросом для 7A5B.",
       "evidence": "0600006B, 0600006C."
+    },
+    {
+      "id": "F13",
+      "title": "Связь LightBar handle с PID",
+      "state": "code",
+      "result": "IteKeyBoard.configKeyboard вызывает GenericKeyBoard.configKeyboard, затем getLightBar, присваивая myLightBarHandle; getLightBar возвращает _deviceHandle_2022_bar, который устанавливается веткой 7A5B. Команды IteKeyBoard работают с этим handle. Это подтверждает маршрут на уровне кода, но не поддержку каждой команды прошивкой.",
+      "evidence": "KeyboardModel2023.dll tokens 06000002, 06000003, 06000055; IL 0x0001–0x0024 в 06000055."
+    },
+    {
+      "id": "F14",
+      "title": "Структура цветовой матрицы",
+      "state": "code",
+      "result": "modifySingleBtnColorLightBar записывает четыре байта на индекс: 00 R G B; rgbKeyIndex0*4. Буфер 960 байт имеет место под 240 записей, но SetPictureMatrix2DeviceLightBar копирует только первые 64 байта (16 записей), без смещения по index. Это НЕ число физических светодиодов.",
+      "evidence": "KeyboardModel2023.dll 06000086 (CLR-имена параметров), 060000A1 (выделение массива), 06000084 (цикл 64 байт)."
+    },
+    {
+      "id": "F15",
+      "title": "Пять пользовательских профилей",
+      "state": "code",
+      "result": "Enum FusionLightbarEffect и FusionLightbarPeripheralsEffect: Custom1..Custom5 = 51..55 (0x33..0x37). LoadLightBarPictureMatrixValue использует index−51 в запросе 0x92. Это подтверждает программный механизм пяти пользовательских слотов, но не произвольную последовательность кадров в прошивке.",
+      "evidence": "KeyboardModel2023.dll CLR Field/Constant tables, 06000080 IL 0x002B–0x004A."
+    },
+    {
+      "id": "F16",
+      "title": "Чтение цветовой матрицы",
+      "state": "candidate",
+      "result": "LoadLightBarPictureMatrixValue формирует 9-байтный SetFeature 0x92 с index−51; затем GetFeature, ожидание 25 мс, ReadFile 65 байт, копирует 64 байта в PictureMatrixLightBar, ещё 25 мс. Поддержка 7A5B требует входного 65-байтного репорта и физического подтверждения.",
+      "evidence": "KeyboardModel2023.dll 06000080, IL 0x002B–0x018A."
+    },
+    {
+      "id": "F17",
+      "title": "Чтение RGB по зоне",
+      "state": "candidate",
+      "result": "GetRgbCustomColorsInfoLightbar(zoneIndex) запрашивает 0x94 с zoneIndex в байте 3; SetFeature 9, Sleep 10, GetFeature 9, Sleep 10. Пока неизвестен допустимый диапазон зон и содержание ответа этой прошивки.",
+      "evidence": "KeyboardModel2023.dll 060000A0; KeyboardDomainLogic2023.dll 06000086."
+    },
+    {
+      "id": "F18",
+      "title": "Перечень эффектов",
+      "state": "code",
+      "result": "FusionLightbarEffect: Static=1, Breathing=2, Wave=3, Fadeonkeypress=4, Marquee=5, Ripple=6, Flashonkeypress=7, Neon=8, Rainbowmarquee=9, Raindrop=10, Circlemarquee=11, Hedge=12, Rotate=13, Custom1..5=51..55, Curtain=64, Comet=65, Crash=66, Chase=67. Отдельный enum Peripherals использует другие IDs; нельзя смешивать таблицы.",
+      "evidence": "KeyboardModel2023.dll CLR TypeDef/Field/Constant tables; наличие enum не доказывает аппаратную реализацию каждого эффекта."
+    },
+    {
+      "id": "F19",
+      "title": "Запрос 0x88",
+      "state": "code",
+      "result": "IteKeyBoard.GetLightBarEffect действительно использует 0x88; 0x8B и 0x8C предназначены для strip и stripM18. Какой вызов выбирает UI для 7A5B, пока не установлен.",
+      "evidence": "KeyboardModel2023.dll 0600006A, 0600006B, 0600006C."
     }
   ],
   "commands": [
@@ -199,16 +248,41 @@
       "format": "00 12 00 INDEX 08 00 00 00 CS → 00 + 64 bytes",
       "source": "06000084",
       "notes": "Кандидат; WriteFile 65 байт. Не отправлять без проверки caps и модели."
+    },
+    {
+      "id": "C12",
+      "name": "Чтение матрицы",
+      "format": "00 92 00 (PROFILE−51) 00 00 00 00 CS → GetFeature → ReadFile 65",
+      "source": "06000080",
+      "notes": "Кандидат; профиль 51..55 в enum. Нужен валидный 65-байтный input report."
+    },
+    {
+      "id": "C13",
+      "name": "Чтение RGB области",
+      "format": "00 94 00 ZONE 00 00 00 00 CS",
+      "source": "060000A0",
+      "notes": "Кандидат; SetFeature/GetFeature; зона не проверена."
+    },
+    {
+      "id": "C14",
+      "name": "Чтение эффекта LightBar",
+      "format": "00 88 00 00 00 00 00 00 77",
+      "source": "0600006A",
+      "notes": "Отдельный вариант запроса; не путать со strip 0x8B/0x8C."
     }
   ],
   "history": [
     {
       "date": "2026-12-20",
       "text": "Первый доказательный статический аудит архивных DLL: 775 тел CIL, PID-ветка, форматы отчётов, checksum, задержки, кандидаты RGB и матрицы."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Установлена цепочка handle 7A5B → IteKeyBoard, структура 00 RGB (16 записей на 64 байта), пять пользовательских слотов, запросы 0x92/0x94/0x88 и значения enum эффектов. Физических тестов нет."
     }
   ],
   "next": [
-    "Проверить цепочку выбора типа LightBar, таблицы enum и вызовы синхронизации, сопоставить с точным PID.",
+    "Найти сборку UI ноутбука, выбирающую GetLightBarEffect, strip или stripM18, и связывающую 7A5B с типом ленты / кастомными зонами; проанализировать список конфигураций и вызовы синхронизации.",
     "Получить HID caps всех MI и коллекций (VID, usage, report lengths, bInterval).",
     "Снять USB-трафик штатного GCC при смене одного цвета, зоны и режима, без захвата клавиатурного ввода.",
     "Проверить на физическом ноутбуке число зон, совместимость RGB и измерить частоту. Не отправлять неизвестные команды, не перепрошивать."
