@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T19:55:57.908Z",
+  "updated": "2026-12-19T20:22:19Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "R13 — ожидает аудита",
+      "date": "2026-12-19",
+      "summary": "Новая ветка taskbarfix-r13-rgb-interface, commit f92cdb49dbd8497af38802a2c70e41a5153e8aa7. Diff подтверждает замену source.zip, изменение workflow и удаление отдельных README.md и tools/RgbCheck.cpp из дерева репозитория; наличие этих файлов внутри архива не проверено. CI 50535230079: проверка архива и конфигурация MSVC успешны, сборка выполняется, тесты и payload ожидают. Исходники внутри ZIP не доступны для текстового аудита; оценки и тесты R12 остаются привязаны к R12. Физическая проверка R13 отсутствует. GitHub issues: 0; опубликованный релиз v2.2.0 от 2026-12-19 предшествует R13."
+    },
+    {
       "revision": "R12",
       "date": "2026-12-19",
       "summary": "Ядро 16 аппаратных пресетов и 4 программных сценариев, отдельные скорость/яркость, расширенное меню, точный 7A5B без fallback на клавиатуру; 65/65 GCC, 39/39 Windows, MSVC x64."
@@ -1404,6 +1409,7 @@
     "taskbarfix-r9-linked-rgb": "fa264ab6bfd1a286e99e5d9483f57698bdda17bb",
     "taskbarfix-r10-real-background": "e3b8b10585b771b33f0a04112a4a45837d18dc74",
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
-    "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb"
+    "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
+    "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7"
   }
 }
