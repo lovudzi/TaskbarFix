@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T20:22:19Z",
+  "updated": "2026-12-19T21:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1333,6 +1333,11 @@
     }
   },
   "history": [
+    {
+      "revision": "R13 — CI пройден, ожидает аудита",
+      "date": "2026-12-19",
+      "summary": "GitHub Actions 50535230079 для f92cdb49dbd8497af38802a2c70e41a5153e8aa7 завершён успешно 19.12.2026 в 20:24 UTC: MSVC x64, 39/39 Windows-тестов (0 ошибок), включая RgbMenuTests, RgbConfigMigrationTests, GlassShaderTests и NativeCursorFactoryTests. Проверен точный embedded application SHA256 fd96476a13ce64240d730a74fb9f394c57ed534d60c20b75bbcb77999c6ac8ac. Артефакт 17328746986, ZIP 1939968 байт, SHA256 76c6c6085e4291c921907f54aafe5d08ff26854176e5a26fbbf9b534e295eb39. https://github.com/lovudzi/TaskbarFix/actions/runs/50535230079. Исходники R13 внутри ZIP не аудированы; перенос оценок R12 запрещён, физическая проверка отсутствует. Релиз v2.2.0 без изменений, issues 0."
+    },
     {
       "revision": "R13 — ожидает аудита",
       "date": "2026-12-19",
