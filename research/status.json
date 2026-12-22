@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T18:36:14.028Z",
+  "updated": "2026-12-22T19:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -323,6 +323,13 @@
       "state": "code",
       "result": "Во всех трех потоках найдены 10 валидных MZ/PE заголовков; шесть DLL идентифицированы по UTF-16LE OriginalFilename/именам. Размеры взяты из 4 байт перед MZ. GBT_RGB_Sync_Control.dll меняется во всех трех версиях; RGB_Sync_Pattern.dll и GHidApi.dll имеют одинаковые SHA-256 префиксы во всех трех. RgbCommon.dll в 26.10.14.01 имеет 51880 байт и SHA-256 префикс b63c2d2b11c17d8b, совпадающий с архивной библиотекой; две ранние версии 33384 байт, b2ad23efa14331b3. В трех UI PE не найдены точные ASCII/UTF-16LE строки GetLightbarType, GetLightBarEffect_Peripherals, SetLightbarCustomColor, KeyboardDomainLogic2023, 7A5B, LightBar, SynchPictureMatrixColor. Это не исключает косвенные вызовы или числовые PID.",
       "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Смещения MZ в распакованных потоках (25.04 / 25.08 / 26.10): GBT_RGB_Sync_Control.dll 0x1470F во всех, размеры 963696/963752/979624; RGB_Sync_Pattern.dll 0xFFB83/0xFFBBB/0x1039BB, 24680 байт, SHA256 prefix 4ced67fdb374d0ba; GHidApi.dll 0x3C96AE/0x3C4892/0x3D1E3E, 2529392 байт, prefix e5e81573ac6685cf; RgbCommon.dll 0x63834B/0x63352F/0x640B13. CLR directory присутствует в UI, Pattern, RGBFI, RgbCommon. dnfile недоступен; CIL не разобран."
+    },
+    {
+      "id": "F42",
+      "title": "Локализованы CLR-символы маршрута синхронизации UI",
+      "state": "code",
+      "result": "В архивной GBT_RGB_Sync_Control.dll обнаружены в CLR #Strings Set_to_Device, SyncDevice, Device_Sync_Info, Device_Capability_Desp, Start_Pattern и SendMessageAsync; в RGB_Sync_Pattern.dll — Sync_Fun и Pattern_Sync_Color. Это метаданные, не доказательство цепочки вызовов, передачи кадров или выбора PID 7A5B.",
+      "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Статический PE/CLR разбор: GBT_RGB_Sync_Control.dll 979624 байт, metadata file offset 0x3C3C, #Strings offsets 0x9E4, 0x9F2, 0x19F3, 0x1A43, 0x19BC, 0x46A соответственно; RGB_Sync_Pattern.dll 24680 байт, metadata file offset 0xFF0, #Strings offsets 0xAB9 и 0xB76. Не токены методов и не IL offsets. dnfile/dncil отсутствуют."
     }
   ],
   "commands": [
@@ -476,6 +483,10 @@
     {
       "date": "2026-12-22",
       "text": "F41: статически выделены PE из трех NSIS потоков, сопоставлены имена, размеры, хеш-префиксы и CLR directory; прямые текстовые ссылки UI на исследуемые LightBar методы не найдены. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "F42: статически разобраны PE/CLR stream headers и #Strings двух архивных RGB Sync DLL; локализованы символы выбора устройства, возможностей и синхронизации. CIL и физические тесты не выполнены."
     }
   ],
   "next": [
@@ -487,6 +498,7 @@
     "Получить HID caps всех MI и коллекций (VID, usage, report lengths, bInterval).",
     "Снять USB-трафик штатного GCC при смене одного цвета, зоны и режима, без захвата клавиатурного ввода.",
     "Проверить на физическом ноутбуке число зон, совместимость RGB и измерить частоту. Не отправлять неизвестные команды, не перепрошивать.",
-    "F41: разобрать CLR metadata/CIL извлеченных GBT_RGB_Sync_Control.dll и RGB_Sync_Pattern.dll, искать числовые PID, AssemblyRef/MemberRef и косвенный dispatch; отсутствие текстовых совпадений не доказывает отсутствие маршрута."
+    "F41: разобрать CLR metadata/CIL извлеченных GBT_RGB_Sync_Control.dll и RGB_Sync_Pattern.dll, искать числовые PID, AssemblyRef/MemberRef и косвенный dispatch; отсутствие текстовых совпадений не доказывает отсутствие маршрута.",
+    "F42: разрешить #Strings offsets в MethodDef/MemberRef, исследовать тела Set_to_Device, SyncDevice, Sync_Fun и Pattern_Sync_Color, проверить транспорт и выбор PID."
   ]
 }
