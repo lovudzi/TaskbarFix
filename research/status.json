@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T20:35:35Z",
+  "updated": "2026-12-22T21:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -337,6 +337,13 @@
       "state": "code",
       "result": "В GBT_RGB_Sync_Control.dll четыре символа F42 являются MethodDef с ненулевыми RVA: SendMessageAsync, SyncDevice, Set_to_Device, Start_Pattern. В RGB_Sync_Pattern.dll найдены Sync_Fun и <Sync_Fun>b__25_0. Это определения методов, не доказательство вызовов или привязки к PID. Pattern_Sync_Color не найден среди MethodDef с точным именем.",
       "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Собственный статический разбор PE CLR #~ MethodDef и #Strings: GBT_RGB_Sync_Control.dll 0600002E RVA 0x281C, 0600003F RVA 0x2B18, 06000048 RVA 0x30C4, 06000053 RVA 0x3A18; RGB_Sync_Pattern.dll 06000010 RVA 0x2753, 06000022 RVA 0x2DC4. RVA не IL offsets. 151 и 51 MethodDef соответственно. dnfile/dncil недоступны; тела не декодированы."
+    },
+    {
+      "id": "F44",
+      "title": "Первичные CIL тела RGB Sync: косвенный dispatch",
+      "state": "code",
+      "result": "SendMessageAsync содержит вызов MethodSpec 2B000005 и обращения к полям 04000066–69; Start_Pattern создает объект через 06000091 и делегат с ldftn 06000092. В RGB_Sync_Pattern.dll тело <Sync_Fun>b__25_0 состоит из ldc.i4.0; ret, то есть не передает RGB само. Эти наблюдения уточняют направление анализа, но не разрешают конечный транспорт или PID.",
+      "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Собственный статический PE RVA→file offset и CIL header разбор, смещения от начала инструкций без заголовка: GBT_RGB_Sync_Control.dll 0600002E IL_002D call 2B000005 (63 байта тела); 06000053 IL_0000 newobj 06000091, IL_002D ldftn 06000092 (62 байта); RGB_Sync_Pattern.dll 06000022 IL_0000 ldc.i4.0, IL_0001 ret (2 байта). dnfile/dncil отсутствуют; полное разрешение токенов не выполнено."
     }
   ],
   "commands": [
@@ -498,6 +505,10 @@
     {
       "date": "2026-12-22",
       "text": "F43: разрешены шесть MethodDef токенов и RVA в двух RGB Sync DLL. Физических тестов и декодирования CIL нет."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "F44: проверены отдельные CIL инструкции RGB Sync, локализованы MethodSpec и делегат Start_Pattern; физической проверки нет."
     }
   ],
   "next": [
@@ -511,6 +522,7 @@
     "Проверить на физическом ноутбуке число зон, совместимость RGB и измерить частоту. Не отправлять неизвестные команды, не перепрошивать.",
     "F41: разобрать CLR metadata/CIL извлеченных GBT_RGB_Sync_Control.dll и RGB_Sync_Pattern.dll, искать числовые PID, AssemblyRef/MemberRef и косвенный dispatch; отсутствие текстовых совпадений не доказывает отсутствие маршрута.",
     "F42: разрешить #Strings offsets в MethodDef/MemberRef, исследовать тела Set_to_Device, SyncDevice, Sync_Fun и Pattern_Sync_Color, проверить транспорт и выбор PID.",
-    "F43: декодировать CIL по установленным RVA, разрешить MemberRef/MethodSpec, проверить асинхронные state machine и фактический транспорт."
+    "F43: декодировать CIL по установленным RVA, разрешить MemberRef/MethodSpec, проверить асинхронные state machine и фактический транспорт.",
+    "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB."
   ]
 }
