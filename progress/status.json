@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T10:22:18Z",
+  "updated": "2026-12-22T14:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal Native R7 — отдельная сборка, ожидает аудита",
+      "date": "2026-12-22",
+      "summary": "Ветка crystal-native-ci-r4: f747593668c48528e85b9e95e5136ec4caeeacf1 (CI 51070757047, 13:41 UTC), 74bf2bb827285d3171936a3454e7ef3660e3ba46 (CI 51074406268, 13:59 UTC), 209bccd22c11bb9468595b21657157d94fb79e6a (CI 51076984094, 14:10 UTC). Все три CI успешны. Diff относительно R4 изменяет workflow; прочитан актуальный workflow: квалификация образов KB5143579 для 26300.10251, R6/R7 патчи, тест SCM на несовпадающей ОС с ожидаемым кодом 1150 и остановленной службой, R7 запускает CrystalMaterialTest.exe с D3D11 WARP для Blur.PS_BlurV.hlsl и Blur.PS_BlurV_Vista.hlsl. Соответствующие шаги CI успешны; число отдельных тестов не установлено. Артефакт 17555102039 Crystal-R7-26300.10251-RAY-RENDER-AUDITED-UNVERIFIED, 12432351 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51076984094. Содержимое ZIP и отчётов артефакта не аудировано; работа DWM на целевой ОС, установка, физическая оптика и интеграция R13/R14 не подтверждены. main и R4–R14 без новых SHA, релизы прежние, issues 0. Оценки и tests R12 сохранены."
+    },
+    {
       "revision": "Crystal Native R4 — отдельная сборка, ожидает аудита",
       "date": "2026-12-22",
       "summary": "Ветка crystal-native-ci-r4, commit 09795ed1c944b57a456df3e32427bcad432123c1, ответвлена от main ab9f82b1a4fe02e569ffdb16f9536c0a3461e75c. Diff: добавлены Crystal-CI-Source.zip и .github/workflows/crystal-windows.yml, удалены source.zip и прежний workflow в этой ветке. CI 50997424482 завершён успешно 22.12.2026 07:16 UTC: Ubuntu build.sh/test.sh меню и Windows x64 проверка патча, восстановление зависимостей, сборка компонентов. Артефакт Crystal-native-Windows-build-UNVERIFIED 17520858856, 12493294 байт; меню 17521850193. https://github.com/lovudzi/TaskbarFix/actions/runs/50997424482. Содержимое ZIP и количество тестов не аудированы; интеграция с Taskbar Fix R13/R14, установка и физическая работа не подтверждены. Оценки R12 не изменены."
@@ -1421,6 +1426,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "09795ed1c944b57a456df3e32427bcad432123c1"
+    "crystal-native-ci-r4": "209bccd22c11bb9468595b21657157d94fb79e6a"
   }
 }
