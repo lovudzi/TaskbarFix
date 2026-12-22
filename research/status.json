@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T21:35:35Z",
+  "updated": "2026-12-22T22:36:32.446Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -344,6 +344,13 @@
       "state": "code",
       "result": "SendMessageAsync содержит вызов MethodSpec 2B000005 и обращения к полям 04000066–69; Start_Pattern создает объект через 06000091 и делегат с ldftn 06000092. В RGB_Sync_Pattern.dll тело <Sync_Fun>b__25_0 состоит из ldc.i4.0; ret, то есть не передает RGB само. Эти наблюдения уточняют направление анализа, но не разрешают конечный транспорт или PID.",
       "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Собственный статический PE RVA→file offset и CIL header разбор, смещения от начала инструкций без заголовка: GBT_RGB_Sync_Control.dll 0600002E IL_002D call 2B000005 (63 байта тела); 06000053 IL_0000 newobj 06000091, IL_002D ldftn 06000092 (62 байта); RGB_Sync_Pattern.dll 06000022 IL_0000 ldc.i4.0, IL_0001 ret (2 байта). dnfile/dncil отсутствуют; полное разрешение токенов не выполнено."
+    },
+    {
+      "id": "F45",
+      "title": "Транспорт RGB Sync UI: WebSocket, не прямой HID",
+      "state": "code",
+      "result": "SendMessageAsync принадлежит WebSocketClientManager; MethodSpec 2B000005 разрешается в MemberRef Start 0A000042. State machine <SendMessageAsync>d__24.MoveNext кодирует строку UTF-8 и вызывает System.Net.WebSockets.WebSocket.SendAsync. <Send_Cmd_To_Server>d__59.MoveNext вызывает Get_Json_String и SendMessageAsync. Это подтверждает промежуточный сетевой транспорт UI, но не конечный обработчик, адрес сервера, HID-команду или поддержку 7A5B.",
+      "evidence": "22.12.2026 UTC; djnn.zip SHA-256 совпал с archive.sha256. GBT_RGB_Sync_Control.dll: MethodDef 0600002E IL_002D call 2B000005; MethodSpec row 5 MethodDefOrRef=0x85; 06000088 RVA 0x4C48 IL_004E call 0A0000F9 Encoding.get_UTF8, IL_0059 callvirt 0A0000FA GetBytes, IL_0078 callvirt 0A0000FC WebSocket.SendAsync (TypeRef row 125); 06000096 RVA 0x5918 IL_004F call 0A000123 Get_Json_String, IL_0071 call 0600002E. Собственный статический PE/CLR разбор, IL offsets без заголовка; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -509,6 +516,10 @@
     {
       "date": "2026-12-22",
       "text": "F44: проверены отдельные CIL инструкции RGB Sync, локализованы MethodSpec и делегат Start_Pattern; физической проверки нет."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "F45: разрешен промежуточный WebSocket транспорт RGB Sync UI и асинхронный маршрут JSON; конечный HID обработчик и физическая совместимость не установлены."
     }
   ],
   "next": [
@@ -523,6 +534,7 @@
     "F41: разобрать CLR metadata/CIL извлеченных GBT_RGB_Sync_Control.dll и RGB_Sync_Pattern.dll, искать числовые PID, AssemblyRef/MemberRef и косвенный dispatch; отсутствие текстовых совпадений не доказывает отсутствие маршрута.",
     "F42: разрешить #Strings offsets в MethodDef/MemberRef, исследовать тела Set_to_Device, SyncDevice, Sync_Fun и Pattern_Sync_Color, проверить транспорт и выбор PID.",
     "F43: декодировать CIL по установленным RVA, разрешить MemberRef/MethodSpec, проверить асинхронные state machine и фактический транспорт.",
-    "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB."
+    "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB.",
+    "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи."
   ]
 }
