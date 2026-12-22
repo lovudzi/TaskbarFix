@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T22:36:32.446Z",
+  "updated": "2026-12-22T23:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -351,6 +351,13 @@
       "state": "code",
       "result": "SendMessageAsync принадлежит WebSocketClientManager; MethodSpec 2B000005 разрешается в MemberRef Start 0A000042. State machine <SendMessageAsync>d__24.MoveNext кодирует строку UTF-8 и вызывает System.Net.WebSockets.WebSocket.SendAsync. <Send_Cmd_To_Server>d__59.MoveNext вызывает Get_Json_String и SendMessageAsync. Это подтверждает промежуточный сетевой транспорт UI, но не конечный обработчик, адрес сервера, HID-команду или поддержку 7A5B.",
       "evidence": "22.12.2026 UTC; djnn.zip SHA-256 совпал с archive.sha256. GBT_RGB_Sync_Control.dll: MethodDef 0600002E IL_002D call 2B000005; MethodSpec row 5 MethodDefOrRef=0x85; 06000088 RVA 0x4C48 IL_004E call 0A0000F9 Encoding.get_UTF8, IL_0059 callvirt 0A0000FA GetBytes, IL_0078 callvirt 0A0000FC WebSocket.SendAsync (TypeRef row 125); 06000096 RVA 0x5918 IL_004F call 0A000123 Get_Json_String, IL_0071 call 0600002E. Собственный статический PE/CLR разбор, IL offsets без заголовка; dnfile/dncil недоступны."
+    },
+    {
+      "id": "F46",
+      "title": "Локальный URI RGB Sync формируется из порта реестра",
+      "state": "code",
+      "result": "GBT_RGB_Sync_Control.dll: LoadPortFromRegistry формирует ServerUrl из литерала ws://localhost:, значения локальной переменной и /ws/. Это локальный WebSocket маршрут, не прямой HID. Конкретный порт, серверный обработчик и связь с 7A5B не установлены.",
+      "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. MethodDef 0600002B RVA 0x26B0, тело 186 байт: IL_004E ldstr 70000296 (ws://localhost:), IL_0053 ldloc.s 4, IL_0055 ldstr 700002B6 (/ws/), IL_005A call 0A00002E, IL_005F stfld 04000019; get_ServerUrl 06000028 IL_0001 ldfld 04000019. Собственный PE/CLR разбор, смещения без заголовка; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -520,6 +527,10 @@
     {
       "date": "2026-12-22",
       "text": "F45: разрешен промежуточный WebSocket транспорт RGB Sync UI и асинхронный маршрут JSON; конечный HID обработчик и физическая совместимость не установлены."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "F46: установлен шаблон локального WebSocket URI из LoadPortFromRegistry; серверный обработчик и физическая совместимость неизвестны."
     }
   ],
   "next": [
@@ -535,6 +546,7 @@
     "F42: разрешить #Strings offsets в MethodDef/MemberRef, исследовать тела Set_to_Device, SyncDevice, Sync_Fun и Pattern_Sync_Color, проверить транспорт и выбор PID.",
     "F43: декодировать CIL по установленным RVA, разрешить MemberRef/MethodSpec, проверить асинхронные state machine и фактический транспорт.",
     "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB.",
-    "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи."
+    "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи.",
+    "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar."
   ]
 }
