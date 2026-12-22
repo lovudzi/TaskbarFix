@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19T21:22:18Z",
+  "updated": "2026-12-22T10:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal Native R4 — отдельная сборка, ожидает аудита",
+      "date": "2026-12-22",
+      "summary": "Ветка crystal-native-ci-r4, commit 09795ed1c944b57a456df3e32427bcad432123c1, ответвлена от main ab9f82b1a4fe02e569ffdb16f9536c0a3461e75c. Diff: добавлены Crystal-CI-Source.zip и .github/workflows/crystal-windows.yml, удалены source.zip и прежний workflow в этой ветке. CI 50997424482 завершён успешно 22.12.2026 07:16 UTC: Ubuntu build.sh/test.sh меню и Windows x64 проверка патча, восстановление зависимостей, сборка компонентов. Артефакт Crystal-native-Windows-build-UNVERIFIED 17520858856, 12493294 байт; меню 17521850193. https://github.com/lovudzi/TaskbarFix/actions/runs/50997424482. Содержимое ZIP и количество тестов не аудированы; интеграция с Taskbar Fix R13/R14, установка и физическая работа не подтверждены. Оценки R12 не изменены."
+    },
+    {
       "revision": "R13 — CI пройден, ожидает аудита",
       "date": "2026-12-19",
       "summary": "GitHub Actions 50535230079 для f92cdb49dbd8497af38802a2c70e41a5153e8aa7 завершён успешно 19.12.2026 в 20:24 UTC: MSVC x64, 39/39 Windows-тестов (0 ошибок), включая RgbMenuTests, RgbConfigMigrationTests, GlassShaderTests и NativeCursorFactoryTests. Проверен точный embedded application SHA256 fd96476a13ce64240d730a74fb9f394c57ed534d60c20b75bbcb77999c6ac8ac. Артефакт 17328746986, ZIP 1939968 байт, SHA256 76c6c6085e4291c921907f54aafe5d08ff26854176e5a26fbbf9b534e295eb39. https://github.com/lovudzi/TaskbarFix/actions/runs/50535230079. Исходники R13 внутри ZIP не аудированы; перенос оценок R12 запрещён, физическая проверка отсутствует. Релиз v2.2.0 без изменений, issues 0."
@@ -1415,6 +1420,7 @@
     "taskbarfix-r10-real-background": "e3b8b10585b771b33f0a04112a4a45837d18dc74",
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
-    "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7"
+    "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
+    "crystal-native-ci-r4": "09795ed1c944b57a456df3e32427bcad432123c1"
   }
 }
