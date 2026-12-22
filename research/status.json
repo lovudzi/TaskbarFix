@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T17:35:34Z",
+  "updated": "2026-12-22T18:36:14.028Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -316,6 +316,13 @@
       "state": "code",
       "result": "Все три контейнера F39 успешно декодированы как raw LZMA1 до EOF: 6555059, 6535063 и 6608315 байт соответственно. В первых 24000 байтах каждого распакованного потока найдены UTF-16LE имена GBT_RGB_Sync_Control.dll, RGB_Sync_Pattern.dll, SMBCtrl.dll, GHidApi.dll, RGBFI.dll и RgbCommon.dll. Это имена в данных установщика, не доказательство вызовов или поддержки 7A5B; отдельные PE пока не извлечены.",
       "evidence": "22.12.2026 UTC; djnn.zip SHA-256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; NSIS header 0xE000, LZMA properties 0xE01C: 5D 00 00 80 00; raw stream 0xE021, lc=3 lp=0 pb=2, dict=8388608; Python lzma EOF=true во всех трех версиях."
+    },
+    {
+      "id": "F41",
+      "title": "Извлечены PE из трех потоков RGB Sync",
+      "state": "code",
+      "result": "Во всех трех потоках найдены 10 валидных MZ/PE заголовков; шесть DLL идентифицированы по UTF-16LE OriginalFilename/именам. Размеры взяты из 4 байт перед MZ. GBT_RGB_Sync_Control.dll меняется во всех трех версиях; RGB_Sync_Pattern.dll и GHidApi.dll имеют одинаковые SHA-256 префиксы во всех трех. RgbCommon.dll в 26.10.14.01 имеет 51880 байт и SHA-256 префикс b63c2d2b11c17d8b, совпадающий с архивной библиотекой; две ранние версии 33384 байт, b2ad23efa14331b3. В трех UI PE не найдены точные ASCII/UTF-16LE строки GetLightbarType, GetLightBarEffect_Peripherals, SetLightbarCustomColor, KeyboardDomainLogic2023, 7A5B, LightBar, SynchPictureMatrixColor. Это не исключает косвенные вызовы или числовые PID.",
+      "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. Смещения MZ в распакованных потоках (25.04 / 25.08 / 26.10): GBT_RGB_Sync_Control.dll 0x1470F во всех, размеры 963696/963752/979624; RGB_Sync_Pattern.dll 0xFFB83/0xFFBBB/0x1039BB, 24680 байт, SHA256 prefix 4ced67fdb374d0ba; GHidApi.dll 0x3C96AE/0x3C4892/0x3D1E3E, 2529392 байт, prefix e5e81573ac6685cf; RgbCommon.dll 0x63834B/0x63352F/0x640B13. CLR directory присутствует в UI, Pattern, RGBFI, RgbCommon. dnfile недоступен; CIL не разобран."
     }
   ],
   "commands": [
@@ -465,6 +472,10 @@
     {
       "date": "2026-12-22",
       "text": "Статически декодированы три NSIS LZMA потока, локализованы имена шести DLL; отдельные PE и CIL еще не разобраны. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "F41: статически выделены PE из трех NSIS потоков, сопоставлены имена, размеры, хеш-префиксы и CLR directory; прямые текстовые ссылки UI на исследуемые LightBar методы не найдены. Физических тестов нет."
     }
   ],
   "next": [
@@ -476,6 +487,6 @@
     "Получить HID caps всех MI и коллекций (VID, usage, report lengths, bInterval).",
     "Снять USB-трафик штатного GCC при смене одного цвета, зоны и режима, без захвата клавиатурного ввода.",
     "Проверить на физическом ноутбуке число зон, совместимость RGB и измерить частоту. Не отправлять неизвестные команды, не перепрошивать.",
-    "Разобрать границы файлов в декодированных NSIS потоках F40, извлечь PE статически, сравнить хеши и CLR ссылки UI между версиями; привязка к 7A5B не установлена."
+    "F41: разобрать CLR metadata/CIL извлеченных GBT_RGB_Sync_Control.dll и RGB_Sync_Pattern.dll, искать числовые PID, AssemblyRef/MemberRef и косвенный dispatch; отсутствие текстовых совпадений не доказывает отсутствие маршрута."
   ]
 }
