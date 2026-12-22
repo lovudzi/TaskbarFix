@@ -1,0 +1,97 @@
+name: Crystal Windows x64 compile
+on:
+  push:
+    branches: [crystal-native-ci-r4]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crystal-native-ci-r4
+  cancel-in-progress: true
+jobs:
+  menu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test native Crystal menu
+        run: |
+          unzip -q Crystal-CI-Source.zip
+          python -m pip install numpy scipy pillow
+          cd cursor
+          bash build.sh
+          bash test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crystal-menu-x64
+          path: cursor/LiquidCursor.exe
+          if-no-files-found: error
+          retention-days: 5
+  windows:
+    needs: menu
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Crystal-menu-x64
+          path: menu-build
+      - uses: microsoft/setup-msbuild@v2
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore pinned sources and verify source patch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive Crystal-CI-Source.zip -DestinationPath . -Force
+          Invoke-WebRequest 'https://codeload.github.com/DreY85/OpenFluidGlass/zip/f57977fb6efeae37298d210db9af8fc03b868552' -OutFile upstream.zip
+          Expand-Archive upstream.zip -DestinationPath . -Force
+          $root = Get-ChildItem -Directory -Filter 'OpenFluidGlass-*' | Select-Object -First 1
+          Push-Location $root.FullName
+          git apply --whitespace=nowarn --check ../Crystal-DWM.patch
+          if($LASTEXITCODE){throw 'Patch check failed'}
+          git apply --whitespace=nowarn ../Crystal-DWM.patch
+          if($LASTEXITCODE){throw 'Patch failed'}
+          # Only the DLL and host are built, not the upstream wxWidgets GUI.
+          $manifest = Get-Content vcpkg.json -Raw | ConvertFrom-Json
+          $manifest.dependencies = @($manifest.dependencies | Where-Object { $_ -ne 'wxwidgets' })
+          $manifest | ConvertTo-Json -Depth 20 | Set-Content vcpkg.json
+          Pop-Location
+      - name: Restore native build dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Get-ChildItem -Directory -Filter 'OpenFluidGlass-*' | Select-Object -First 1
+          $vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT 'vcpkg.exe'
+          & $vcpkg integrate install
+          if($LASTEXITCODE){throw 'vcpkg integration failed'}
+          Push-Location $root.FullName
+          foreach($p in @('OpenGlass/packages.config','OpenGlassHost/packages.config')){
+            nuget restore $p -PackagesDirectory packages -NonInteractive
+            if($LASTEXITCODE){throw 'NuGet restore failed'}
+          }
+          Pop-Location
+      - name: Build all native x64 components
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./Build-Windows-x64.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crystal-native-Windows-build-UNVERIFIED
+          path: |
+            stage-x64/OpenGlass.dll
+            stage-x64/OpenGlassHost.exe
+            stage-x64/CrystalShellTap.dll
+            stage-x64/LiquidCursor.exe
+            stage-x64/SHA256.txt
+          if-no-files-found: error
+          retention-days: 5
