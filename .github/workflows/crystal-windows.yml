@@ -1,4 +1,4 @@
-name: Crystal 26300.10251 exact-image audit and build
+name: Crystal R6 26300.10251 service fix and safe SCM test
 on:
   push:
     branches: [crystal-native-ci-r4]
@@ -75,6 +75,9 @@ jobs:
           python -c "import base64;open('audit_target.py','wb').write(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBzeXMsIG9zLCBoYXNobGliLCB1cmxsaWIucmVxdWVzdCwganNvbiwgYXJncGFyc2UKYmFzZT1QYXRoKHN5cy5hcmd2WzFdKS5yZXNvbHZlKCkKcm9vdD1uZXh0KGJhc2UuZ2xvYigiT3BlbkZsdWlkR2xhc3MtKiIpKQpzeXMucGF0aC5pbnNlcnQoMCxzdHIocm9vdC8iU2NyaXB0cyIpKQppbXBvcnQgYXVkaXRfc3ltYm9sX3Jlc29sdXRpb24gYXMgYXVkCmltcG9ydCBtYWludGFpbl9zeW1ib2xfY2F0YWxvZyBhcyBjYXQKIyBBbGwgUEUgaGFzaGVzIGFyZSBmcm9tIE1pY3Jvc29mdCdzIEtCNTE0MzU3OSB4NjQgZmlsZSBtYW5pZmVzdC4gUERCIGhhc2hlcyBhbmQgR1VJRC9hZ2UgY2hlY2tlZCBhZ2FpbnN0IHRob3NlIGV4YWN0IGZpbGVzLgpmaWxlcz17CiAidWR3bSI6ICgidURXTS5kbGwiLCJEMzhENjU5NzE1MDAwMCIsIjI5ZDE1ZmJkNjZiYTgyNzFkNzQzNGFkYmZlZWMwZTM2NjgxZDUwMTAxNDEyYWI0YTY0N2VhOTc5ZTAyZDU4NGUiLCJ1RFdNLnBkYiIsIjQ0M0UyNkZCODQ3QzhFMTA4MjNEMTBEMTdEQTk5Mjg5MSIsImYwMGFjMDBmYTk2NTdhMTY3YzgwZDBlMDgwYTQwNTBhOGYxMDI2NmRkMmQzNWI1YjM5OTlkNGFlYTg5YzhjYTgiKSwKICJkd21jb3JlIjogKCJkd21jb3JlLmRsbCIsIkMxOUFGMjc2NDg2MDAwIiwiYzgwMDQ3NWU1MTk5YWJjZjlhZGFmMWUyNzg5MGQwODZhZWQ5ZGRkNDY0MThlZDA2Y2M2MzMxYjA4YmE4ODFlMCIsImR3bWNvcmUucGRiIiwiQUI2QTJDNTQ1NzY0NDE2REMwQjBCM0NGRTIyNjU1NUExIiwiNmFkYmNlYzY3MTYzYmRmYzkyMmYwNzZjNjMzZWQ2ZjI1MTk2NGY3ODk2MTg3NDczOGI3MjA2MmNjZDFjYTE5ZiIpCn0KZGVmIHNoYShwKTpyZXR1cm4gaGFzaGxpYi5zaGEyNTYocC5yZWFkX2J5dGVzKCkpLmhleGRpZ2VzdCgpCmRlZiBnZXQobmFtZSwga2V5LCBleHBlY3RlZCwgcGF0aCk6CiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4oZiJodHRwczovL21zZGwubWljcm9zb2Z0LmNvbS9kb3dubG9hZC9zeW1ib2xzL3tuYW1lfS97a2V5fS97bmFtZX0iLHRpbWVvdXQ9MTIwKSBhcyByOgogICAgICAgIGRhdGE9ci5yZWFkKDMyKjEwMjQqMTAyNCsxKQogICAgaWYgbGVuKGRhdGEpPjMyKjEwMjQqMTAyNCBvciBoYXNobGliLnNoYTI1NihkYXRhKS5oZXhkaWdlc3QoKSE9ZXhwZWN0ZWQ6cmFpc2UgUnVudGltZUVycm9yKGYiTWljcm9zb2Z0IGZpbGUgbWlzbWF0Y2gge25hbWV9IikKICAgIHBhdGgud3JpdGVfYnl0ZXMoZGF0YSkKb3V0PWJhc2UvInRhcmdldC1ldmlkZW5jZSIKb3V0Lm1rZGlyKGV4aXN0X29rPVRydWUpCnNjaGVtYXM9Y2F0LmxvYWRfc2NoZW1hcyhyb290LCJsZWdhY3kiKQppbmRleD1yb290LyJPcGVuR2xhc3MvU3ltYm9sQ2F0YWxvZ3MvbGVnYWN5L2luZGV4Lmpzb24iCmlkeD1qc29uLmxvYWRzKGluZGV4LnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKcmVwb3J0cz17fTsgcmVjb3Jkcz17fQpkYmc9UGF0aChvcy5lbnZpcm9uWyJQcm9ncmFtRmlsZXMoeDg2KSJdKS8iV2luZG93cyBLaXRzLzEwL0RlYnVnZ2Vycy94NjQvZGJnaGVscC5kbGwiCmlmIG5vdCBkYmcuaXNfZmlsZSgpOiBkYmc9Tm9uZQpmb3IgbW9kLChpbWFnZSxpa2V5LGloYXNoLHBkYixwa2V5LHBoYXNoKSBpbiBmaWxlcy5pdGVtcygpOgogICAgaXA9b3V0L2ltYWdlOyBwcD1vdXQvcGRiCiAgICBnZXQoaW1hZ2UsaWtleSxpaGFzaCxpcCk7IGdldChwZGIscGtleSxwaGFzaCxwcCkKICAgIHJlcG9ydD1hdWQuaW5zcGVjdChhcmdwYXJzZS5OYW1lc3BhY2UocmVwbz1yb290LGFyY2hpdGVjdHVyZT0ibGVnYWN5Iixtb2R1bGU9bW9kLHZlcnNpb249IjI2MTAwLjEwMjQ4IixpbWFnZT1pcCxzeW1ib2xfcGF0aD1wcCxkYmdoZWxwPWRiZyxjb25maWd1cmF0aW9uPSJyZWxlYXNlIixzdGFibGVfaWQ9Tm9uZSkpCiAgICByZWNvcmQ9Y2F0Lm5vcm1hbGl6ZV9hdWRpdChyZXBvcnQsImxlZ2FjeSIsc2NoZW1hcykKICAgIGlmIHJlY29yZFsiaW1hZ2UiXVsic2hhMjU2Il0hPWloYXNoIG9yIHJlY29yZFsicGRiIl1bInNoYTI1NiJdIT1waGFzaDpyYWlzZSBWYWx1ZUVycm9yKCJldmlkZW5jZSBjaGFuZ2VkIikKICAgIHJlcG9ydHNbbW9kXT1yZXBvcnQ7IHJlY29yZHNbbW9kXT1yZWNvcmQKICAgIHByaW50KG1vZCwidmVyaWZpZWQgcmVxdWlyZWQgc3ltYm9scyIsc3VtKHhbInJlcXVpcmVtZW50Il09PSJyZXF1aXJlZCIgYW5kIHhbInN0YXR1cyJdPT0idW5pcXVlIiBmb3IgeCBpbiByZXBvcnRbImRlc2NyaXB0b3JzIl0pKQojIFRoaXMgaXNvbGF0ZWQgcGFja2FnZSB1c2VzIG9ubHkgdGhlIG5ld2x5IGF1ZGl0ZWQgaW1hZ2VzLCBub3Qgb2xkZXIgY2F0YWxvZyBldmlkZW5jZS4KZm9yIGVudHJ5IGluIGlkeFsic291cmNlcyJdOgogICAgcD1pbmRleC5wYXJlbnQvZW50cnkKICAgIG1vZD1QYXRoKGVudHJ5KS5wYXJ0c1swXQogICAgcC53cml0ZV90ZXh0KGpzb24uZHVtcHMoeyJzY2hlbWFfdmVyc2lvbiI6MSwicmVjb3JkcyI6W3JlY29yZHNbbW9kXV0gaWYgUGF0aChlbnRyeSkuc3RlbT09IjI2MTAwIiBlbHNlIFtdfSxpbmRlbnQ9MikrIlxuIixlbmNvZGluZz0idXRmLTgiKQpydj1yZXBvcnRzWyJ1ZHdtIl1bImRiZ2hlbHAiXQp2PXJ2WyJ2ZXJzaW9uIl0KaWR4WyJyZXNvbHZlciJdPXsiZGJnaGVscCI6eyJ2ZXJzaW9uIjpmInt2WydidWlsZCddfS57dlsncmV2aXNpb24nXX0iLCJzaGEyNTYiOnJ2WyJzaGEyNTYiXX19CmluZGV4LndyaXRlX3RleHQoanNvbi5kdW1wcyhpZHgsaW5kZW50PTIpKyJcbiIsZW5jb2Rpbmc9InV0Zi04IikKKGJhc2UvInRhcmdldC1hdWRpdC5qc29uIikud3JpdGVfdGV4dChqc29uLmR1bXBzKHJlcG9ydHMsaW5kZW50PTIsZW5zdXJlX2FzY2lpPUZhbHNlKSxlbmNvZGluZz0idXRmLTgiKQojIENvZGUgZ2VuZXJhdGlvbiB2YWxpZGF0aW9uIG11c3Qgc3VjY2VlZCBiZWZvcmUgdGhlIGJ1aWxkLiBObyBEV00gcHJvY2VzcyBpcyBzdGFydGVkIG9yIGhvb2tlZCBoZXJlLgppbXBvcnQgcHJvamVjdGlvbl9jb2RlZ2VuCnByb2plY3Rpb25fY29kZWdlbi5nZW5lcmF0ZShyb290LCJsZWdhY3kiKQo='))"
           python adapt.py . windows
           if($LASTEXITCODE){throw 'Target patch failed'}
+          python -c "import base64;open('r6_native.py','wb').write(base64.b64decode('ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBzeXMKYmFzZT1QYXRoKHN5cy5hcmd2WzFdKS5yZXNvbHZlKCk7IHJvb3Q9bmV4dChiYXNlLmdsb2IoIk9wZW5GbHVpZEdsYXNzLSoiKSkKZGVmIGVkaXQoZmlsZSxvbGQsbmV3LGNvdW50PTEpOgogcD1yb290L2ZpbGUKIHM9cC5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikKIGlmIHMuY291bnQob2xkKSE9Y291bnQ6IHJhaXNlIFZhbHVlRXJyb3IoZiJ7ZmlsZX06IGV4cGVjdGVkIHtjb3VudH0sIGdvdCB7cy5jb3VudChvbGQpfSIpCiBwLndyaXRlX3RleHQocy5yZXBsYWNlKG9sZCxuZXcpLGVuY29kaW5nPSJ1dGYtOCIpCmVkaXQoIk9wZW5HbGFzcy9PU0hlbHBlci5ocHAiLCJcdGlubGluZSBjb25zdCBOVF9QUk9EVUNUX1RZUEUgcHJvZHVjdFR5cGV7IEdldEtlcm5lbFNoYXJlZEluZm8oKS0+TnRQcm9kdWN0VHlwZSB9OyIsIiIiXHRpbmxpbmUgY29uc3QgTlRfUFJPRFVDVF9UWVBFIHByb2R1Y3RUeXBleyBHZXRLZXJuZWxTaGFyZWRJbmZvKCktPk50UHJvZHVjdFR5cGUgfTsKCiAvLyBFbmFibGVtZW50LXBhY2thZ2UgdmVyc2lvbnMgc2hhcmUgdGhlIDI2MTAwIGtlcm5lbC4gVXNlIHRoZSBzYW1lCiAvLyBxdWFsaWZpZWQgcHJvZHVjdCBidWlsZCBhbmQgVUJSIGFzIHNldHVwOyB0aGUgZXhhY3QgbG9hZGVkIERXTQogLy8gaW1hZ2UgYW5kIHN5bWJvbCBjaGVja3MgaW4gU3RhcnR1cCByZW1haW4gbWFuZGF0b3J5LgogaW5saW5lIGJvb2wgSXNDcnlzdGFsVGFyZ2V0T3MoKSBub2V4Y2VwdAogewogIHN0YXRpYyBjb25zdCBib29sIHF1YWxpZmllZD1bXSgpIG5vZXhjZXB0IHsKICAgY29uc3RleHByIFBDV1NUUiBrZXk9TCJTT0ZUV0FSRVxcXFxNaWNyb3NvZnRcXFxcV2luZG93cyBOVFxcXFxDdXJyZW50VmVyc2lvbiI7CiAgIFdDSEFSIGJ1aWxkWzMyXXt9OyBEV09SRCBzaXple3NpemVvZihidWlsZCl9LHVicnt9LHViU2l6ZXtzaXplb2YodWJyKX07CiAgIHJldHVybiBSZWdHZXRWYWx1ZVcoSEtFWV9MT0NBTF9NQUNISU5FLGtleSxMIkN1cnJlbnRCdWlsZE51bWJlciIsUlJGX1JUX1JFR19TWixudWxscHRyLGJ1aWxkLCZzaXplKT09RVJST1JfU1VDQ0VTUwogICAgJiYgQ29tcGFyZVN0cmluZ09yZGluYWwoYnVpbGQsLTEsTCIyNjMwMCIsLTEsRkFMU0UpPT1DU1RSX0VRVUFMCiAgICAmJiBSZWdHZXRWYWx1ZVcoSEtFWV9MT0NBTF9NQUNISU5FLGtleSxMIlVCUiIsUlJGX1JUX1JFR19EV09SRCxudWxscHRyLCZ1YnIsJnViU2l6ZSk9PUVSUk9SX1NVQ0NFU1MKICAgICYmIHVicj09MTAyNTE7CiAgfSgpOwogIHJldHVybiBxdWFsaWZpZWQ7CiB9IiIiKQplZGl0KCJPcGVuR2xhc3MvQXJjaGl0ZWN0dXJlL0xlZ2FjeS9PcGVuR2xhc3MuY3BwIiwnJydpZiAob3M6OmJ1aWxkTnVtYmVyICE9IG9zOjpidWlsZF93MTFfMjZoMikgcmV0dXJuOwogRFdPUkQgdWJye30sIHNpemV7c2l6ZW9mKHVicil9OwogaWYoUmVnR2V0VmFsdWVXKEhLRVlfTE9DQUxfTUFDSElORSxMIlNPRlRXQVJFXFxcXE1pY3Jvc29mdFxcXFxXaW5kb3dzIE5UXFxcXEN1cnJlbnRWZXJzaW9uIixMIlVCUiIsUlJGX1JUX1JFR19EV09SRCxudWxscHRyLCZ1YnIsJnNpemUpIT1FUlJPUl9TVUNDRVNTfHx1YnIhPTEwMjUxKSByZXR1cm47JycnLCdpZiAoIW9zOjpJc0NyeXN0YWxUYXJnZXRPcygpKSByZXR1cm47JykKZWRpdCgiT3BlbkdsYXNzL0FyY2hpdGVjdHVyZS9MZWdhY3kvR2xhc3NFbmdpbmUuY3BwIiwib3M6OmJ1aWxkTnVtYmVyICE9IG9zOjpidWlsZF93MTFfMjZoMiIsIiFvczo6SXNDcnlzdGFsVGFyZ2V0T3MoKSIsMykKZWRpdCgiT3BlbkdsYXNzL0dsYXNzU2VydmljZS5jcHAiLCcnJyBEV09SRCB1YnJ7fSwgc2l6ZXtzaXplb2YodWJyKX07CiBSRVRVUk5fSFJfSUYoSFJFU1VMVF9GUk9NX1dJTjMyKEVSUk9SX05PVF9TVVBQT1JURUQpLAogICAgb3M6OmJ1aWxkTnVtYmVyIT1vczo6YnVpbGRfdzExXzI2aDJ8fAogICAgUmVnR2V0VmFsdWVXKEhLRVlfTE9DQUxfTUFDSElORSxMIlNPRlRXQVJFXFxcXE1pY3Jvc29mdFxcXFxXaW5kb3dzIE5UXFxcXEN1cnJlbnRWZXJzaW9uIixMIlVCUiIsUlJGX1JUX1JFR19EV09SRCxudWxscHRyLCZ1YnIsJnNpemUpIT1FUlJPUl9TVUNDRVNTfHwKICAgIHViciE9MTAyNTF8fAogICAgR2V0U3lzdGVtRmlsZVZlcnNpb24oTCJ1RFdNLmRsbCIpIT1MIjEwLjAuMjYxMDAuMTAyNDgifHwKICAgIEdldFN5c3RlbUZpbGVWZXJzaW9uKEwiZHdtY29yZS5kbGwiKSE9TCIxMC4wLjI2MTAwLjEwMjQ4Iik7JycnLCcnJyBSRVRVUk5fSFJfSUYoSFJFU1VMVF9GUk9NX1dJTjMyKEVSUk9SX09MRF9XSU5fVkVSU0lPTiksICFvczo6SXNDcnlzdGFsVGFyZ2V0T3MoKSk7CiBSRVRVUk5fSFJfSUYoSFJFU1VMVF9GUk9NX1dJTjMyKEVSUk9SX1JFVklTSU9OX01JU01BVENIKSwKICAgIEdldFN5c3RlbUZpbGVWZXJzaW9uKEwidURXTS5kbGwiKSE9TCIxMC4wLjI2MTAwLjEwMjQ4Inx8CiAgICBHZXRTeXN0ZW1GaWxlVmVyc2lvbihMImR3bWNvcmUuZGxsIikhPUwiMTAuMC4yNjEwMC4xMDI0OCIpOycnJykKIyBUaGUgU0NNIHdhaXQgaGludCBpcyBpbiBtaWxsaXNlY29uZHMuIDEwIG1lYW50IDEwbXMsIG5vdCBzZWNvbmRzLgplZGl0KCJPcGVuR2xhc3MvU2VydmljZUhhbmRsZXIuY3BwIiwiU0VSVklDRV9TVEFSVF9QRU5ESU5HLCBOT19FUlJPUiwgMTApOyIsIlNFUlZJQ0VfU1RBUlRfUEVORElORywgTk9fRVJST1IsIDMwMDAwKTsiKQplZGl0KCJPcGVuR2xhc3MvU2VydmljZUhhbmRsZXIuY3BwIiwiU0VSVklDRV9TVE9QX1BFTkRJTkcsIE5PX0VSUk9SLCAxMCk7IiwiU0VSVklDRV9TVE9QX1BFTkRJTkcsIE5PX0VSUk9SLCAzMDAwMCk7Iiw0KQo='))"
+          python r6_native.py .
+          if($LASTEXITCODE){throw 'R6 native service patch failed'}
           python audit_target.py .
           if($LASTEXITCODE){throw 'Exact-image audit failed; no installer build'}
       - name: Restore native build dependencies
@@ -100,9 +103,42 @@ jobs:
           $root=Get-ChildItem -Directory -Filter 'OpenFluidGlass-*' | Select-Object -First 1
           Copy-Item (Join-Path $root.FullName 'OpenGlass/SymbolCatalogs/legacy/udwm/26100.json') stage-x64/target-udwm.json
           Copy-Item (Join-Path $root.FullName 'OpenGlass/SymbolCatalogs/legacy/dwmcore/26100.json') stage-x64/target-dwmcore.json
+      - name: Test real SCM start and fail-closed on mismatched runner OS
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v=Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+          if ($v.CurrentBuildNumber -eq '26300' -and $v.UBR -eq 10251) { throw 'Refusing to start a compositor test on the target build' }
+          $name='CrystalNativeGlassHost'
+          if (Get-Service -Name $name -ErrorAction SilentlyContinue) { throw 'Existing service, not touching it' }
+          $dir=Join-Path $env:ProgramFiles ('CrystalCI_R6_'+$env:GITHUB_RUN_ID)
+          if (Test-Path $dir) { throw 'Existing CI folder' }
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $created=$false
+          try {
+            Copy-Item stage-x64/OpenGlassHost.exe,stage-x64/OpenGlass.dll -Destination $dir
+            $image=Join-Path $dir 'OpenGlassHost.exe'
+            New-Service -Name $name -BinaryPathName ('"'+$image+'"') -StartupType Manual | Out-Null
+            $created=$true
+            $PSNativeCommandUseErrorActionPreference = $false
+            & sc.exe start $name | Out-Host
+            $startCode=$LASTEXITCODE
+            Start-Sleep -Seconds 2
+            $svc=Get-CimInstance Win32_Service -Filter "Name='$name'"
+            & sc.exe queryex $name | Out-Host
+            if ($svc.State -ne 'Stopped' -or $svc.ExitCode -ne 1150) { throw "Expected unsupported OS rejection 1150, got state $($svc.State) code $($svc.ExitCode) start $startCode" }
+            "Actual SCM returned 1150 on non-target Windows: no DWM activation." | Set-Content stage-x64/SCM_test.txt
+          } finally {
+            if ($created) { 
+              $svc=Get-Service -Name $name -ErrorAction SilentlyContinue
+              if ($svc -and $svc.Status -ne 'Stopped') { Stop-Service -Name $name -ErrorAction SilentlyContinue; $svc.WaitForStatus('Stopped',[TimeSpan]::FromSeconds(15)) }
+              & sc.exe delete $name | Out-Host
+            }
+            Remove-Item -LiteralPath $dir -Recurse -Force
+          }
       - uses: actions/upload-artifact@v4
         with:
-          name: Crystal-native-26300.10251-EXACT-IMAGE-AUDITED-UNVERIFIED
+          name: Crystal-R6-26300.10251-EXACT-IMAGE-AUDITED-UNVERIFIED
           path: |
             stage-x64/OpenGlass.dll
             stage-x64/OpenGlassHost.exe
@@ -112,5 +148,6 @@ jobs:
             stage-x64/target-audit.json
             stage-x64/target-udwm.json
             stage-x64/target-dwmcore.json
+            stage-x64/SCM_test.txt
           if-no-files-found: error
           retention-days: 5
