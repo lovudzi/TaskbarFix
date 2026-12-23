@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T11:35:37Z",
+  "updated": "2026-12-23T12:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -421,6 +421,13 @@
       "state": "code",
       "result": "RgbCommon.RgbOperation содержит литерал ApplyButNotSave = 2 (Int32), рядом AsSetting, SetAllZonesSeparate, SetRgbPwrSaving и ResetZoneRgb. InvkGHidApi.WriteDataToDevice и ReadDataFromDevice являются P/Invoke без CIL тела, с одинаковой сигнатурой static Int32(Byte, Byte, UInt32, Byte[], Byte), направлены в соответствующие native exports. Значение enum 2 не является доказанным HID селектором или командой 7A5B; потребители enum и семантика памяти не установлены.",
       "evidence": "23.12.2026 UTC; SHA256 djnn.zip и RgbCommon.dll совпали с archive/libraries. Статический разбор CLR #~/#Strings/#Blob: TypeDef 0200000A RgbOperation, Field 040000EB flags 0x8056, Constant 0B0000E5 type 08, blob 0x187 = 04 02 00 00 00; TypeDef 0200002D InvkGHidApi, MethodDef 06000155/156 RVA=0, flags 0x2096, signature blob 0x76D = 09 00 05 08 07 07 05 1D 05 05; ImplMap 1C000004/005, flags 0x0201, ModuleRef 1. dnfile/dncil недоступны; DLL не запускались."
+    },
+    {
+      "id": "F56",
+      "title": "Дополнительные сборки с идентификаторами GHidApi",
+      "state": "candidate",
+      "result": "В 34 отдельных DLL/EXE архива точные ASCII имена InvkGHidApi обнаружены в RgbCommon.dll, LedLib2.dll и LedUsbDongle.dll; последние две также содержат GHidApi.dll и dllexp_WriteDataToDevice. RgbOperation и ApplyButNotSave найдены только в RgbCommon.dll. Это не исключает числовые константы, косвенные вызовы или другие сборки; потребители enum и связь с 7A5B не установлены.",
+      "evidence": "23.12.2026 UTC; SHA256 djnn.zip совпал. LedLib2.dll: file offsets 0x8F845, 0x90060, 0x8C5D6 соответственно; LedUsbDongle.dll: 0xF37F, 0xF520, 0xE646. Обе имеют PE CLR directory RVA 0x2008 size 72. Смещения строк, не IL. dnfile/dncil недоступны; установка не удалась. DLL не запускались."
     }
   ],
   "commands": [
@@ -630,6 +637,10 @@
     {
       "date": "2026-12-23",
       "text": "F55: разрешены владелец и значение ApplyButNotSave, сигнатуры и ImplMap HID P/Invoke; физической проверки нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F56: локализованы дополнительные сборки с идентификаторами GHidApi; потребители enum и физическая совместимость не установлены."
     }
   ],
   "next": [
@@ -655,6 +666,7 @@
     "F52: статически проследить native export WriteDataToDevice RVA 0x44B0 и ReadDataFromDevice 0x4630 до HID imports; разрешить ApplyButNotSave в CLR, не считать импорт доказательством volatile записи.",
     "F53: разрешить таблицу переходов диспетчера RVA 0x38E0 и CLR вызывающие методы InvkGHidApi/ApplyButNotSave; установить селекторы и привязку к 7A5B без экспериментальных записей.",
     "F54: проследить CLR InvkGHidApi до передачи селектора и длины; установить владельца ApplyButNotSave и привязку к 7A5B, не считать транспорт доказательством volatile записи.",
-    "F55: найти потребителей RgbOperation.ApplyButNotSave (enum 2, возможен ldc.i4.2 вместо ссылки на поле), проследить передачу аргументов P/Invoke и связь с 7A5B; не отождествлять enum с native selector."
+    "F55: найти потребителей RgbOperation.ApplyButNotSave (enum 2, возможен ldc.i4.2 вместо ссылки на поле), проследить передачу аргументов P/Invoke и связь с 7A5B; не отождествлять enum с native selector.",
+    "F56: разрешить TypeRef/MemberRef/ImplMap в LedLib2.dll и LedUsbDongle.dll, проверить числовые потребители RgbOperation и маршрут к 7A5B."
   ]
 }
