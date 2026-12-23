@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T05:35:34Z",
+  "updated": "2026-12-23T06:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -393,6 +393,13 @@
       "state": "candidate",
       "result": "RgbCommon.dll содержит имена InvkGHidApi, GHidApi.dll, dllexp_ConnectDevice, dllexp_ReadDataFromDevice, dllexp_WriteDataToDevice, FeatureLength, InputReportLength и OutputReportLength. Также присутствует ApplyButNotSave, но его семантика и связь с 7A5B не установлены. GHidApi.dll и SMBCtrl.dll отсутствуют как отдельные файлы архива, но ранее локализованы в NSIS (F40/F41). Это кандидаты транспорта, не доказательство вызовов или RAM-only.",
       "evidence": "23.12.2026 UTC; SHA-256 архива и RgbCommon.dll совпали с зарегистрированными. ASCII file offsets RgbCommon.dll: ReadDataFromDevice 0x7786, WriteDataToDevice 0x77AC, ConnectDevice 0x77C5, ApplyButNotSave 0x7DB9, FeatureLength 0x8079, InputReportLength 0x8087, OutputReportLength 0x8099, InvkGHidApi 0x80C2, GHidApi.dll 0x81C6, SMBCtrl.dll 0x81D2. Смещения строк, не IL; dnfile/dncil недоступны."
+    },
+    {
+      "id": "F52",
+      "title": "Нативный HID транспорт GHidApi: экспорт и импорт",
+      "state": "code",
+      "result": "Из NSIS 26.10.14.01 выделен PE с внутренним экспортным именем GHidApi.dll и пятью экспортами ConnectDevice, DisconnectDevice, GetConnectedList, ReadDataFromDevice, WriteDataToDevice (префикс dllexp_). Импортирует HID.DLL: HidD_SetOutputReport, HidD_GetInputReport, HidD_SetFeature, HidD_GetFeature, HidP_GetCaps; также ReadFile/WriteFile. Наличие импортов не устанавливает маршрут конкретного экспорта, PID или семантику памяти.",
+      "evidence": "23.12.2026 UTC; SHA256 djnn.zip совпал. GBT_RGB_Sync_Control_26.10.14.01.exe: raw LZMA 0xE021, eof=true, 6608315 байт; PE offset 0x3D1E3E, 2519040 байт, SHA256 0905d982877fd1a1bdc2acab927be6388696c492699dd0104e95a70871cd8c03 (срез по секциям). objdump -p: export RVAs 0x3CE0, 0x4140, 0x42A0, 0x4630, 0x44B0 соответственно; IAT HidD_SetOutputReport 0x1B9370, GetInputReport 0x1B9378, SetFeature 0x1B9380, GetFeature 0x1B9388, HidP_GetCaps 0x1B93A8. Без выполнения PE; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -586,6 +593,10 @@
     {
       "date": "2026-12-23",
       "text": "F51: локализованы идентификаторы транспорта и ApplyButNotSave в RgbCommon.dll; вызовы и семантика памяти не доказаны. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F52: подтверждены PE exports/imports GHidApi.dll из NSIS; связь экспортов с конкретным HID маршрутом и 7A5B не установлена."
     }
   ],
   "next": [
@@ -607,6 +618,7 @@
     "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера.",
     "F49: проследить MemberRef к GBT_Comm_Fun и RgbCommon, проверить наличие соответствующих сборок и серверного dispatch; не считать AssemblyRef доказательством вызова.",
     "F50: разобрать MemberRef и тела методов доступной RgbCommon.dll; проверить внешнюю зависимость GBT_Comm_Fun без предположения о ее наличии.",
-    "F51: разрешить ImplMap/MethodDef RgbCommon для InvkGHidApi, извлечь GHidApi.dll из NSIS и проверить PE exports и вызывающие методы; установить владельца ApplyButNotSave и его использование."
+    "F51: разрешить ImplMap/MethodDef RgbCommon для InvkGHidApi, извлечь GHidApi.dll из NSIS и проверить PE exports и вызывающие методы; установить владельца ApplyButNotSave и его использование.",
+    "F52: статически проследить native export WriteDataToDevice RVA 0x44B0 и ReadDataFromDevice 0x4630 до HID imports; разрешить ApplyButNotSave в CLR, не считать импорт доказательством volatile записи."
   ]
 }
