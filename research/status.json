@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T04:35:35Z",
+  "updated": "2026-12-23T05:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -386,6 +386,13 @@
       "state": "code",
       "result": "RgbCommon.dll присутствует отдельным файлом архива и его имя найдено во всех трех распакованных установочных потоках. Отдельного GBT_Comm_Fun.dll в архиве нет; точное имя GBT_Comm_Fun.dll отсутствует в ASCII и UTF-16LE во всех трех потоках. Это ограничивает локальное трассирование, но не исключает сборку под другим именем или внешнюю зависимость.",
       "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control_25.04.22.01.exe, 25.08.20.01.exe, 26.10.14.01.exe: LZMA raw offset 0xE021, eof=true; RgbCommon.dll ASCII offsets 6538553, 6518557, 6589681 соответственно, UTF-16LE offset 19644 во всех трех. GBT_RGB_Sync_Control.dll: ASCII GBT_Comm_Fun file offset 0x79EF. Поиск имен, не MemberRef или CIL; dnfile недоступен."
+    },
+    {
+      "id": "F51",
+      "title": "Идентификаторы аппаратного транспорта RgbCommon",
+      "state": "candidate",
+      "result": "RgbCommon.dll содержит имена InvkGHidApi, GHidApi.dll, dllexp_ConnectDevice, dllexp_ReadDataFromDevice, dllexp_WriteDataToDevice, FeatureLength, InputReportLength и OutputReportLength. Также присутствует ApplyButNotSave, но его семантика и связь с 7A5B не установлены. GHidApi.dll и SMBCtrl.dll отсутствуют как отдельные файлы архива, но ранее локализованы в NSIS (F40/F41). Это кандидаты транспорта, не доказательство вызовов или RAM-only.",
+      "evidence": "23.12.2026 UTC; SHA-256 архива и RgbCommon.dll совпали с зарегистрированными. ASCII file offsets RgbCommon.dll: ReadDataFromDevice 0x7786, WriteDataToDevice 0x77AC, ConnectDevice 0x77C5, ApplyButNotSave 0x7DB9, FeatureLength 0x8079, InputReportLength 0x8087, OutputReportLength 0x8099, InvkGHidApi 0x80C2, GHidApi.dll 0x81C6, SMBCtrl.dll 0x81D2. Смещения строк, не IL; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -575,6 +582,10 @@
     {
       "date": "2026-12-23",
       "text": "F50: проверена доступность зависимостей RGB Sync в архиве и трех распакованных потоках; GBT_Comm_Fun.dll по точному имени не локализована. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F51: локализованы идентификаторы транспорта и ApplyButNotSave в RgbCommon.dll; вызовы и семантика памяти не доказаны. Физических тестов нет."
     }
   ],
   "next": [
@@ -595,6 +606,7 @@
     "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию.",
     "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера.",
     "F49: проследить MemberRef к GBT_Comm_Fun и RgbCommon, проверить наличие соответствующих сборок и серверного dispatch; не считать AssemblyRef доказательством вызова.",
-    "F50: разобрать MemberRef и тела методов доступной RgbCommon.dll; проверить внешнюю зависимость GBT_Comm_Fun без предположения о ее наличии."
+    "F50: разобрать MemberRef и тела методов доступной RgbCommon.dll; проверить внешнюю зависимость GBT_Comm_Fun без предположения о ее наличии.",
+    "F51: разрешить ImplMap/MethodDef RgbCommon для InvkGHidApi, извлечь GHidApi.dll из NSIS и проверить PE exports и вызывающие методы; установить владельца ApplyButNotSave и его использование."
   ]
 }
