@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T07:35:34Z",
+  "updated": "2026-12-23T08:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -407,6 +407,13 @@
       "state": "code",
       "result": "GHidApi.dll: WriteDataToDevice вызывает общий диспетчер RVA 0x38E0; ReadDataFromDevice также вызывает его, причем на одной ветке выполняет два вызова с DL=1 и DL=0, второй после ненулевого результата первого. Диспетчер содержит таблицу переходов с проверкой селектора <=5 и реальные вызовы всех шести HID/Win32 операций. Это транспортный слой, не доказательство выбора режима конкретным PID или volatile записи.",
       "evidence": "23.12.2026 UTC; SHA256 djnn.zip и извлеченного PE совпали с F52. objdump -d, RVA: Write call 0x45EC; Read calls 0x47AB, 0x47EF; selector compare 0x395A, indirect jump 0x3976; GetFeature 0x3982, SetFeature 0x39F2, GetInputReport 0x3A62, SetOutputReport 0x3AD2, ReadFile 0x3B4B, WriteFile 0x3BCA (IAT подтверждена objdump -p). Не IL; PE не запускался."
+    },
+    {
+      "id": "F54",
+      "title": "Точное соответствие селекторов нативного HID диспетчера",
+      "state": "code",
+      "result": "GHidApi.dll: селектор — unsigned byte DL (R15D), длина — unsigned byte R9B (R14D). 0=GetFeature, 1=SetFeature, 2=GetInputReport, 3=SetOutputReport, 4=ReadFile, 5=WriteFile. Значения выше 5 переходят за пределы switch к общему выходу. Это ABI внутреннего диспетчера, не команды прошивки; не доказывает выбор 7A5B или RAM.",
+      "evidence": "23.12.2026 UTC; SHA256 архива и PE совпали с F52. objdump -d: RVA 0x3901, 0x3908, 0x395A–0x3976; objdump -s: таблица RVA 0x3CC4, шесть little-endian DWORD 0x3979, 0x39E9, 0x3A59, 0x3AC9, 0x3B39, 0x3BB8; вызовы API по F53. dnfile недоступен; PE не запускался."
     }
   ],
   "commands": [
@@ -608,6 +615,10 @@
     {
       "date": "2026-12-23",
       "text": "F53: прослежены нативные экспорты до общего HID диспетчера и шести фактических API-вызовов; аппаратных тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F54: разрешены все шесть селекторов нативного диспетчера и байтовая ширина длины; физических тестов нет."
     }
   ],
   "next": [
@@ -631,6 +642,7 @@
     "F50: разобрать MemberRef и тела методов доступной RgbCommon.dll; проверить внешнюю зависимость GBT_Comm_Fun без предположения о ее наличии.",
     "F51: разрешить ImplMap/MethodDef RgbCommon для InvkGHidApi, извлечь GHidApi.dll из NSIS и проверить PE exports и вызывающие методы; установить владельца ApplyButNotSave и его использование.",
     "F52: статически проследить native export WriteDataToDevice RVA 0x44B0 и ReadDataFromDevice 0x4630 до HID imports; разрешить ApplyButNotSave в CLR, не считать импорт доказательством volatile записи.",
-    "F53: разрешить таблицу переходов диспетчера RVA 0x38E0 и CLR вызывающие методы InvkGHidApi/ApplyButNotSave; установить селекторы и привязку к 7A5B без экспериментальных записей."
+    "F53: разрешить таблицу переходов диспетчера RVA 0x38E0 и CLR вызывающие методы InvkGHidApi/ApplyButNotSave; установить селекторы и привязку к 7A5B без экспериментальных записей.",
+    "F54: проследить CLR InvkGHidApi до передачи селектора и длины; установить владельца ApplyButNotSave и привязку к 7A5B, не считать транспорт доказательством volatile записи."
   ]
 }
