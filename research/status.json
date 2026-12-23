@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T02:35:34Z",
+  "updated": "2026-12-23T04:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -379,6 +379,13 @@
       "state": "code",
       "result": "GBT_RGB_Sync_Control.dll имеет 17 AssemblyRef и четыре ImplMap, направленные только в kernel32.dll, Wtsapi32.dll и advapi32.dll (WTSGetActiveConsoleSessionId, WTSQueryUserToken, DuplicateToken). RGB_Sync_Pattern.dll имеет шесть AssemblyRef и не имеет ImplMap. Прямой P/Invoke HID в этих двух сборках не обнаружен; косвенный вызов через зависимости не исключен. GBT_Comm_Fun и RgbCommon — кандидаты для дальнейшего трассирования, не доказанный сервер.",
       "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control.dll: AssemblyRef 23000006 GBT_Comm_Fun, 23000007 RGB_Sync_Pattern, 2300000D RgbCommon; ModuleRef 1A000001–03; ImplMap 1C000001–04 (MethodDef 06000004, 05, 06, 08). RGB_Sync_Pattern.dll: AssemblyRef 23000006 RgbCommon; таблица ImplMap отсутствует. Статический разбор #~ и #Strings, без запуска; dnfile недоступен."
+    },
+    {
+      "id": "F50",
+      "title": "Границы доступности зависимостей RGB Sync",
+      "state": "code",
+      "result": "RgbCommon.dll присутствует отдельным файлом архива и его имя найдено во всех трех распакованных установочных потоках. Отдельного GBT_Comm_Fun.dll в архиве нет; точное имя GBT_Comm_Fun.dll отсутствует в ASCII и UTF-16LE во всех трех потоках. Это ограничивает локальное трассирование, но не исключает сборку под другим именем или внешнюю зависимость.",
+      "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control_25.04.22.01.exe, 25.08.20.01.exe, 26.10.14.01.exe: LZMA raw offset 0xE021, eof=true; RgbCommon.dll ASCII offsets 6538553, 6518557, 6589681 соответственно, UTF-16LE offset 19644 во всех трех. GBT_RGB_Sync_Control.dll: ASCII GBT_Comm_Fun file offset 0x79EF. Поиск имен, не MemberRef или CIL; dnfile недоступен."
     }
   ],
   "commands": [
@@ -564,6 +571,10 @@
     {
       "date": "2026-12-23",
       "text": "F49: разобраны AssemblyRef, ModuleRef и ImplMap двух RGB Sync DLL; прямой P/Invoke HID не найден, выделены зависимости для трассирования. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F50: проверена доступность зависимостей RGB Sync в архиве и трех распакованных потоках; GBT_Comm_Fun.dll по точному имени не локализована. Физических тестов нет."
     }
   ],
   "next": [
@@ -583,6 +594,7 @@
     "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar.",
     "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию.",
     "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера.",
-    "F49: проследить MemberRef к GBT_Comm_Fun и RgbCommon, проверить наличие соответствующих сборок и серверного dispatch; не считать AssemblyRef доказательством вызова."
+    "F49: проследить MemberRef к GBT_Comm_Fun и RgbCommon, проверить наличие соответствующих сборок и серверного dispatch; не считать AssemblyRef доказательством вызова.",
+    "F50: разобрать MemberRef и тела методов доступной RgbCommon.dll; проверить внешнюю зависимость GBT_Comm_Fun без предположения о ее наличии."
   ]
 }
