@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T08:35:35Z",
+  "updated": "2026-12-23T11:35:37Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -414,6 +414,13 @@
       "state": "code",
       "result": "GHidApi.dll: селектор — unsigned byte DL (R15D), длина — unsigned byte R9B (R14D). 0=GetFeature, 1=SetFeature, 2=GetInputReport, 3=SetOutputReport, 4=ReadFile, 5=WriteFile. Значения выше 5 переходят за пределы switch к общему выходу. Это ABI внутреннего диспетчера, не команды прошивки; не доказывает выбор 7A5B или RAM.",
       "evidence": "23.12.2026 UTC; SHA256 архива и PE совпали с F52. objdump -d: RVA 0x3901, 0x3908, 0x395A–0x3976; objdump -s: таблица RVA 0x3CC4, шесть little-endian DWORD 0x3979, 0x39E9, 0x3A59, 0x3AC9, 0x3B39, 0x3BB8; вызовы API по F53. dnfile недоступен; PE не запускался."
+    },
+    {
+      "id": "F55",
+      "title": "ApplyButNotSave — enum, а не метод; управляемый HID ABI",
+      "state": "code",
+      "result": "RgbCommon.RgbOperation содержит литерал ApplyButNotSave = 2 (Int32), рядом AsSetting, SetAllZonesSeparate, SetRgbPwrSaving и ResetZoneRgb. InvkGHidApi.WriteDataToDevice и ReadDataFromDevice являются P/Invoke без CIL тела, с одинаковой сигнатурой static Int32(Byte, Byte, UInt32, Byte[], Byte), направлены в соответствующие native exports. Значение enum 2 не является доказанным HID селектором или командой 7A5B; потребители enum и семантика памяти не установлены.",
+      "evidence": "23.12.2026 UTC; SHA256 djnn.zip и RgbCommon.dll совпали с archive/libraries. Статический разбор CLR #~/#Strings/#Blob: TypeDef 0200000A RgbOperation, Field 040000EB flags 0x8056, Constant 0B0000E5 type 08, blob 0x187 = 04 02 00 00 00; TypeDef 0200002D InvkGHidApi, MethodDef 06000155/156 RVA=0, flags 0x2096, signature blob 0x76D = 09 00 05 08 07 07 05 1D 05 05; ImplMap 1C000004/005, flags 0x0201, ModuleRef 1. dnfile/dncil недоступны; DLL не запускались."
     }
   ],
   "commands": [
@@ -619,6 +626,10 @@
     {
       "date": "2026-12-23",
       "text": "F54: разрешены все шесть селекторов нативного диспетчера и байтовая ширина длины; физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F55: разрешены владелец и значение ApplyButNotSave, сигнатуры и ImplMap HID P/Invoke; физической проверки нет."
     }
   ],
   "next": [
@@ -643,6 +654,7 @@
     "F51: разрешить ImplMap/MethodDef RgbCommon для InvkGHidApi, извлечь GHidApi.dll из NSIS и проверить PE exports и вызывающие методы; установить владельца ApplyButNotSave и его использование.",
     "F52: статически проследить native export WriteDataToDevice RVA 0x44B0 и ReadDataFromDevice 0x4630 до HID imports; разрешить ApplyButNotSave в CLR, не считать импорт доказательством volatile записи.",
     "F53: разрешить таблицу переходов диспетчера RVA 0x38E0 и CLR вызывающие методы InvkGHidApi/ApplyButNotSave; установить селекторы и привязку к 7A5B без экспериментальных записей.",
-    "F54: проследить CLR InvkGHidApi до передачи селектора и длины; установить владельца ApplyButNotSave и привязку к 7A5B, не считать транспорт доказательством volatile записи."
+    "F54: проследить CLR InvkGHidApi до передачи селектора и длины; установить владельца ApplyButNotSave и привязку к 7A5B, не считать транспорт доказательством volatile записи.",
+    "F55: найти потребителей RgbOperation.ApplyButNotSave (enum 2, возможен ldc.i4.2 вместо ссылки на поле), проследить передачу аргументов P/Invoke и связь с 7A5B; не отождествлять enum с native selector."
   ]
 }
