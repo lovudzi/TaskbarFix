@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T01:35:34Z",
+  "updated": "2026-12-23T02:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -372,6 +372,13 @@
       "state": "code",
       "result": "Все три установочных контейнера RGB Sync Control статически декодированы до конца LZMA потока. Ни в одном не найдены точные ASCII/UTF-16LE строки HttpListener, AcceptWebSocketAsync, WebSocketServer, HttpListenerContext, WebSocketSharp, Kestrel. Только поток 26.10.14.01 содержит /ws/, LoadPortFromRegistry и System.Net.WebSockets. Сервер не локализован; отрицательный поиск не исключает иной реализации или внешней зависимости.",
       "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control_25.04.22.01.exe, 25.08.20.01.exe, 26.10.14.01.exe: LZMA1 raw после properties по file offset 0xE01C, dict 8388608, lc=3 lp=0 pb=2; eof=true, размеры потоков 6555059, 6535063, 6608315. Последний поток: /ws/ UTF-16LE offset 0x1CFD2, LoadPortFromRegistry ASCII 0x1CC63, System.Net.WebSockets ASCII 0x1C83D. Смещения распакованного потока, не IL. Без запуска PE; dnfile/dncil недоступны."
+    },
+    {
+      "id": "F49",
+      "title": "CLR зависимости и P/Invoke RGB Sync",
+      "state": "code",
+      "result": "GBT_RGB_Sync_Control.dll имеет 17 AssemblyRef и четыре ImplMap, направленные только в kernel32.dll, Wtsapi32.dll и advapi32.dll (WTSGetActiveConsoleSessionId, WTSQueryUserToken, DuplicateToken). RGB_Sync_Pattern.dll имеет шесть AssemblyRef и не имеет ImplMap. Прямой P/Invoke HID в этих двух сборках не обнаружен; косвенный вызов через зависимости не исключен. GBT_Comm_Fun и RgbCommon — кандидаты для дальнейшего трассирования, не доказанный сервер.",
+      "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control.dll: AssemblyRef 23000006 GBT_Comm_Fun, 23000007 RGB_Sync_Pattern, 2300000D RgbCommon; ModuleRef 1A000001–03; ImplMap 1C000001–04 (MethodDef 06000004, 05, 06, 08). RGB_Sync_Pattern.dll: AssemblyRef 23000006 RgbCommon; таблица ImplMap отсутствует. Статический разбор #~ и #Strings, без запуска; dnfile недоступен."
     }
   ],
   "commands": [
@@ -553,6 +560,10 @@
     {
       "date": "2026-12-23",
       "text": "F48: проверены три полных распакованных LZMA потока NSIS на признаки WebSocket сервера; сервер не локализован. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F49: разобраны AssemblyRef, ModuleRef и ImplMap двух RGB Sync DLL; прямой P/Invoke HID не найден, выделены зависимости для трассирования. Физических тестов нет."
     }
   ],
   "next": [
@@ -571,6 +582,7 @@
     "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи.",
     "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar.",
     "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию.",
-    "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера."
+    "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера.",
+    "F49: проследить MemberRef к GBT_Comm_Fun и RgbCommon, проверить наличие соответствующих сборок и серверного dispatch; не считать AssemblyRef доказательством вызова."
   ]
 }
