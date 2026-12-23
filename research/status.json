@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T23:35:34Z",
+  "updated": "2026-12-23T00:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -358,6 +358,13 @@
       "state": "code",
       "result": "GBT_RGB_Sync_Control.dll: LoadPortFromRegistry формирует ServerUrl из литерала ws://localhost:, значения локальной переменной и /ws/. Это локальный WebSocket маршрут, не прямой HID. Конкретный порт, серверный обработчик и связь с 7A5B не установлены.",
       "evidence": "22.12.2026 UTC; SHA-256 djnn.zip совпал. MethodDef 0600002B RVA 0x26B0, тело 186 байт: IL_004E ldstr 70000296 (ws://localhost:), IL_0053 ldloc.s 4, IL_0055 ldstr 700002B6 (/ws/), IL_005A call 0A00002E, IL_005F stfld 04000019; get_ServerUrl 06000028 IL_0001 ldfld 04000019. Собственный PE/CLR разбор, смещения без заголовка; dnfile/dncil недоступны."
+    },
+    {
+      "id": "F47",
+      "title": "Границы поиска серверного обработчика WebSocket",
+      "state": "code",
+      "result": "В 34 отдельных DLL/EXE архива (без трех установочных контейнеров) точные строки HttpListener, AcceptWebSocketAsync, WebSocketServer, HttpListenerContext не обнаружены ни ASCII, ни UTF-16LE. /ws/ и LoadPortFromRegistry обнаружены только в GBT_RGB_Sync_Control.dll. Это ограниченный отрицательный результат поиска, не доказательство отсутствия сервера или его реализации.",
+      "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал с archive.sha256; поиск bytes.find в 34 отдельных PE-файлах. GBT_RGB_Sync_Control.dll: /ws/ UTF-16LE file offset 0x88C3, LoadPortFromRegistry ASCII file offset 0x8554. Смещения файла, не IL. dnfile недоступен."
     }
   ],
   "commands": [
@@ -531,6 +538,10 @@
     {
       "date": "2026-12-22",
       "text": "F46: установлен шаблон локального WebSocket URI из LoadPortFromRegistry; серверный обработчик и физическая совместимость неизвестны."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F47: проверены строковые признаки серверного WebSocket обработчика в 34 отдельных DLL/EXE; сервер не локализован. Физических тестов нет."
     }
   ],
   "next": [
@@ -547,6 +558,7 @@
     "F43: декодировать CIL по установленным RVA, разрешить MemberRef/MethodSpec, проверить асинхронные state machine и фактический транспорт.",
     "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB.",
     "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи.",
-    "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar."
+    "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar.",
+    "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию."
   ]
 }
