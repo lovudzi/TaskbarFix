@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22T21:22:17Z",
+  "updated": "2026-12-23T11:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.8.2 — отдельная сборка, ожидает аудита",
+      "date": "2026-12-23",
+      "summary": "Два новых коммита crystal-native-ci-r4: e6ba5a21f2d1ff737703fd7d190c10c28b68dc25 (CI 51275499387, success, 07:30:56 UTC, артефакт 17638199610 Crystal-R881-Activation, 492676 байт) и 9484af0ff0ef16913067b78d9bb3df6dbd2cfb7f (CI 51286854032, success, 08:35:42 UTC, артефакт 17643801555 Crystal-R882-Activation, 494174 байт). Diff относительно 88c2202f791de24a40999f9f654aff3e7db8d4f9: только .github/workflows/crystal-windows.yml (+5/-51). Актуальный workflow компилирует CrystalShellTap_R882.dll, запускает CrystalTaskbarScopeTest, CrystalButtonLayoutTest, CrystalAccentSnapshotTest, собирает OpenGlass.dll x64 и запускает CrystalMaterialTest для двух HLSL через WARP; все соответствующие шаги CI успешны. https://github.com/lovudzi/TaskbarFix/actions/runs/51286854032. Встроенный ZIP и отчёты артефактов не аудированы, количество отдельных проверок неизвестно. Физическая активация, DWM, визуал, мерцание и интеграция с R13/R14 не подтверждены. main и R4–R14 без новых ревизий; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
+    },
+    {
       "revision": "Crystal R8.8.0 — отдельная сборка, ожидает аудита",
       "date": "2026-12-22",
       "summary": "Ветка crystal-native-ci-r4, 88c2202f791de24a40999f9f654aff3e7db8d4f9. Сравнение с 209bccd22c11bb9468595b21657157d94fb79e6a: 24 коммита, изменён только .github/workflows/crystal-windows.yml (+99/-123). CI 51160897670 завершён успешно 22.12.2026 20:30:48 UTC. Прочитан workflow: компиляция CrystalShellTap_R880.dll, запуск CrystalTaskbarScopeTest, CrystalButtonLayoutTest, CrystalAccentSnapshotTest, сборка OpenGlass.dll x64, CrystalMaterialTest для двух HLSL через WARP; соответствующие шаги успешны. Артефакт 17592100051 Crystal-R880-Buttons, 492636 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51160897670. Предшествующие CI 51160414647 и 51158023864 завершились failure; причины не аудированы. Встроенный ZIP и содержимое отчётов не аудированы, число отдельных проверок неизвестно. Физические оптика, контраст, мерцание, работа DWM и интеграция R13/R14 не подтверждены. main и R4–R14 без новых ревизий относительно ранее известных; R14 совпадает с R13. Релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
@@ -1431,6 +1436,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "88c2202f791de24a40999f9f654aff3e7db8d4f9"
+    "crystal-native-ci-r4": "9484af0ff0ef16913067b78d9bb3df6dbd2cfb7f"
   }
 }
