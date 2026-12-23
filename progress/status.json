@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T11:22:18Z",
+  "updated": "2026-12-23T18:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.8.3 — отдельная сборка, ожидает аудита",
+      "date": "2026-12-23",
+      "summary": "Два коммита crystal-native-ci-r4: cb79f7c63ebfc73a631fd71526d54e0385676320 (CI 51403768476, cancelled) и 2c829d84b2430e0494056d355e616eafe2fb89eb (CI 51403888956, success, 18:20:38 UTC). Diff относительно R8.8.2: только .github/workflows/crystal-windows.yml (+13/-5). Названия коммитов заявляют сохранение внешних accent policies, актуальную геометрию поиска и освобождение управления opacity после внешнего изменения. Прочитан workflow: CrystalShellTap_R883.dll, CrystalTaskbarScopeTest, CrystalButtonLayoutTest, CrystalAccentSnapshotTest, новый protocol-tests/policy_test.cpp (PolicyTest.exe), OpenGlass.dll x64, CrystalMaterialTest для двух HLSL через WARP; соответствующие шаги CI успешны. Артефакт 17693516111 Crystal-R883-Activation, 496264 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51403888956. Встроенный ZIP и отчёты артефакта не аудированы, число отдельных проверок неизвестно. Физическая активация, сохранение внешних политик, геометрия поиска, визуал, мерцание, DWM и интеграция R13/R14 не подтверждены. main и R4–R14 без новых ревизий, релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
+    },
+    {
       "revision": "Crystal R8.8.2 — отдельная сборка, ожидает аудита",
       "date": "2026-12-23",
       "summary": "Два новых коммита crystal-native-ci-r4: e6ba5a21f2d1ff737703fd7d190c10c28b68dc25 (CI 51275499387, success, 07:30:56 UTC, артефакт 17638199610 Crystal-R881-Activation, 492676 байт) и 9484af0ff0ef16913067b78d9bb3df6dbd2cfb7f (CI 51286854032, success, 08:35:42 UTC, артефакт 17643801555 Crystal-R882-Activation, 494174 байт). Diff относительно 88c2202f791de24a40999f9f654aff3e7db8d4f9: только .github/workflows/crystal-windows.yml (+5/-51). Актуальный workflow компилирует CrystalShellTap_R882.dll, запускает CrystalTaskbarScopeTest, CrystalButtonLayoutTest, CrystalAccentSnapshotTest, собирает OpenGlass.dll x64 и запускает CrystalMaterialTest для двух HLSL через WARP; все соответствующие шаги CI успешны. https://github.com/lovudzi/TaskbarFix/actions/runs/51286854032. Встроенный ZIP и отчёты артефактов не аудированы, количество отдельных проверок неизвестно. Физическая активация, DWM, визуал, мерцание и интеграция с R13/R14 не подтверждены. main и R4–R14 без новых ревизий; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
@@ -1436,6 +1441,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "9484af0ff0ef16913067b78d9bb3df6dbd2cfb7f"
+    "crystal-native-ci-r4": "2c829d84b2430e0494056d355e616eafe2fb89eb"
   }
 }
