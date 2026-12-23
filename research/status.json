@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T00:35:34Z",
+  "updated": "2026-12-23T01:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -365,6 +365,13 @@
       "state": "code",
       "result": "В 34 отдельных DLL/EXE архива (без трех установочных контейнеров) точные строки HttpListener, AcceptWebSocketAsync, WebSocketServer, HttpListenerContext не обнаружены ни ASCII, ни UTF-16LE. /ws/ и LoadPortFromRegistry обнаружены только в GBT_RGB_Sync_Control.dll. Это ограниченный отрицательный результат поиска, не доказательство отсутствия сервера или его реализации.",
       "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал с archive.sha256; поиск bytes.find в 34 отдельных PE-файлах. GBT_RGB_Sync_Control.dll: /ws/ UTF-16LE file offset 0x88C3, LoadPortFromRegistry ASCII file offset 0x8554. Смещения файла, не IL. dnfile недоступен."
+    },
+    {
+      "id": "F48",
+      "title": "Поиск серверного обработчика в распакованных NSIS потоках",
+      "state": "code",
+      "result": "Все три установочных контейнера RGB Sync Control статически декодированы до конца LZMA потока. Ни в одном не найдены точные ASCII/UTF-16LE строки HttpListener, AcceptWebSocketAsync, WebSocketServer, HttpListenerContext, WebSocketSharp, Kestrel. Только поток 26.10.14.01 содержит /ws/, LoadPortFromRegistry и System.Net.WebSockets. Сервер не локализован; отрицательный поиск не исключает иной реализации или внешней зависимости.",
+      "evidence": "23.12.2026 UTC; SHA-256 djnn.zip совпал. GBT_RGB_Sync_Control_25.04.22.01.exe, 25.08.20.01.exe, 26.10.14.01.exe: LZMA1 raw после properties по file offset 0xE01C, dict 8388608, lc=3 lp=0 pb=2; eof=true, размеры потоков 6555059, 6535063, 6608315. Последний поток: /ws/ UTF-16LE offset 0x1CFD2, LoadPortFromRegistry ASCII 0x1CC63, System.Net.WebSockets ASCII 0x1C83D. Смещения распакованного потока, не IL. Без запуска PE; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -542,6 +549,10 @@
     {
       "date": "2026-12-23",
       "text": "F47: проверены строковые признаки серверного WebSocket обработчика в 34 отдельных DLL/EXE; сервер не локализован. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-23",
+      "text": "F48: проверены три полных распакованных LZMA потока NSIS на признаки WebSocket сервера; сервер не локализован. Физических тестов нет."
     }
   ],
   "next": [
@@ -559,6 +570,7 @@
     "F44: разрешить MethodSpec 2B000005 и тела 06000091/06000092, найти MoveNext и конечный транспорт; не считать callback доказательством RGB.",
     "F45: найти ConnectAsync, URI и серверный обработчик JSON-команд, сопоставить с RGB Sync Pattern и KeyboardDomainLogic2023; не считать WebSocket доказательством прямого HID или volatile записи.",
     "F46: разрешить MemberRef чтения реестра и найти серверный обработчик /ws/ в архивных сборках; не считать локальный URI доказательством поддержки LightBar.",
-    "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию."
+    "F47: исследовать зависимости и серверные компоненты GCC вне 34 отдельных PE архива, включая содержимое установочных контейнеров; отрицательный строковый поиск не исключает иной транспорт или реализацию.",
+    "F48: исследовать AssemblyRef и P/Invoke зависимости RGB Sync, искать внешний процесс GCC, принимающий локальные JSON команды; не считать отсутствие строк доказательством отсутствия сервера."
   ]
 }
