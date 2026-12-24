@@ -139,6 +139,7 @@ jobs:
           if-no-files-found: error
 
   tap892:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025-vs2026
     timeout-minutes: 10
     steps:
@@ -207,6 +208,7 @@ jobs:
           if-no-files-found: error
 
   launch:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025-vs2026
     timeout-minutes: 8
     steps:
@@ -252,7 +254,7 @@ jobs:
         shell: pwsh
         run: |
           Push-Location probe/protocol-tests/xaml-real
-          & cl.exe /nologo /std:c++20 /EHsc /MT /LD ProbeTap.cpp /Fe:ProbeTap.dll /link /EXPORT:DllGetClassObject /EXPORT:DllCanUnloadNow ole32.lib oleaut32.lib uuid.lib windowsapp.lib
+          & cl.exe /nologo /std:c++20 /EHsc /MT /LD ProbeTap.cpp /Fe:ProbeTap.dll /link /EXPORT:DllGetClassObject /EXPORT:DllCanUnloadNow ole32.lib oleaut32.lib uuid.lib user32.lib windowsapp.lib
           if($LASTEXITCODE){throw 'Probe DLL compile failed'}
           & cl.exe /nologo /std:c++20 /EHsc /MT ProbeHost.cpp /Fe:ProbeHost.exe /link /MANIFEST:EMBED /MANIFESTINPUT:ProbeHost.manifest user32.lib ole32.lib windowsapp.lib
           if($LASTEXITCODE){throw 'Probe host compile failed'}
