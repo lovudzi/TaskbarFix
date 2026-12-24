@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T13:35:34Z",
+  "updated": "2026-12-24T17:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -449,6 +449,13 @@
       "state": "candidate",
       "result": "Все 37 совпадений LedLib2 и 15 LedUsbDongle попадают внутрь диапазонов CIL code size (29 и 12 методов соответственно). Отдельные Apply и SaveSetting, а также DStrip0/1_Out_LED локализованы. Это не доказывает границы инструкций, семантику NVM или связь с 7A5B.",
       "evidence": "SHA256 djnn.zip совпал. Прямой разбор PE/CLR MethodDef RVA, tiny/fat headers и поиск 28 + LE token. Смещения от начала CIL без заголовка: LedLib2.dll Apply 060003B6 +0x5B, 06000436 +0x81, 06000473 +0x57; SaveSetting 0600043B и 06000483 +0x44; DStrip0/1_Out_LED 060004A0/060004A1 +0x6B,+0xE6. LedUsbDongle.dll Apply 060000D4 +0x57; SaveSetting 060000DF +0x44; DStrip0/1_Out_LED 060000F6/060000F7 +0x6B,+0xE6. dnfile/dncil недоступны; инструкции не декодированы."
+    },
+    {
+      "id": "F60",
+      "title": "Раздельные команды UsbDongleLed Apply и SaveSetting",
+      "state": "code",
+      "result": "LedUsbDongle.dll: все четыре метода принадлежат TypeDef 0200001E UsbDongleLed. Apply и SaveSetting выделяют 64-байтный буфер, записывают в байт 1 соответственно 0x28 и 0x5E; оба передают m_vid, m_pid, devHandle, буфер и uFeatureLength в 06000103. DStrip0/1_Out_LED используют локальные значения 0x58/0x59 и порции 57 байт; поля times1/iLed1 и times2/iLed2 раздельны. Это маршрут USB dongle, не доказанная привязка к 7A5B; семантика памяти неизвестна.",
+      "evidence": "SHA256 djnn.zip совпал. Прямой разбор PE/CLR MethodDef, TypeDef, Field и выбранных CIL инструкций (смещения от начала кода без 12-байтного заголовка): 060000D4/DF IL 0x26 ldc.i4.s 0x28/0x5E, call 06000103 IL 0x57/0x44; 060000F6/F7 IL 0x42 ldc.i4.s 0x39, call IL 0x6B/0xE6. Field 04000147 m_vid, 04000148 m_pid, 04000156 devHandle, 04000170 uFeatureLength, 04000160–163 times1/iLed1/times2/iLed2. dnfile/dncil недоступны; не полный декодер CIL. 2026-12-24."
     }
   ],
   "commands": [
@@ -674,6 +681,10 @@
     {
       "date": "2026-12-24",
       "text": "F59: сопоставлены все 52 кандидата записи с диапазонами тел 41 MethodDef; выделены Apply, SaveSetting и DStrip0/1. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-24",
+      "text": "F60: разрешены владельцы методов, разные байты команд Apply/SaveSetting и аргументы транспорта UsbDongleLed; физической проверки нет."
     }
   ],
   "next": [
@@ -703,6 +714,7 @@
     "F56: разрешить TypeRef/MemberRef/ImplMap в LedLib2.dll и LedUsbDongle.dll, проверить числовые потребители RgbOperation и маршрут к 7A5B.",
     "F57: найти CIL call к MethodDef 06000423 и 06000103, разрешить аргументы и выбор устройства; декларация импорта не доказывает вызов или volatile запись.",
     "F58: сопоставить файловые смещения кандидатов call с MethodDef RVA и декодированными границами CIL, разрешить поля и аргументы; не считать совпадения байтов доказательством вызова.",
-    "F59: декодировать границы CIL Apply/SaveSetting/DStrip0/1, разрешить аргументы и владельцев TypeDef, проверить PID; не считать названия методов доказательством NVM."
+    "F59: декодировать границы CIL Apply/SaveSetting/DStrip0/1, разрешить аргументы и владельцев TypeDef, проверить PID; не считать названия методов доказательством NVM.",
+    "F60: проследить присваивания m_vid/m_pid и uFeatureLength в UsbDongleLed, установить поддерживаемые PID; не переносить команды dongle на 7A5B."
   ]
 }
