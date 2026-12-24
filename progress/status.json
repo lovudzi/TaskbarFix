@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T14:22:18Z",
+  "updated": "2026-12-24T19:22:19Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.7.6.7 — отдельная сборка Search, ожидает аудита",
+      "date": "2026-12-24",
+      "summary": "12 новых коммитов crystal-native-ci-r4 до f0d6e99a33992aa8baeff0d691ed781b254cb0ba; diff относительно 7e10bcc4c4e4d2977166ea03d3568b667d415ea5: только .github/workflows/crystal-windows.yml (+80/-99). CI 51650926496 success, 19:15:46 UTC: job search успешен, native пропущен. Прочитан актуальный workflow: восстановление Search.zip и WebView2 1.0.2903.40 WinRT metadata, MSVC x64 CrystalSearchTap_R8767.dll и CrystalSearchWorker_R8767.exe, SearchTest.cpp и проверка отказа worker без родителя (exit 1). Артефакт 17794059977 Crystal-R8767-Search, 201943 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51650926496. Другие новые CI: 51610556501, 51610785944, 51612753504, 51615478205, 51616403854, 51637188968, 51648113563, 51650327934, 51650689293 success; 51647707899, 51647887372 failure. Встроенный ZIP и отчёты артефактов не аудированы, число отдельных проверок неизвестно. Физическая прозрачность Search, анимация панели и меню скрытых значков, мерцание, DWM и RGB не подтверждены. main и R4–R14 без новых SHA, релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены; результаты отдельной сборки записаны в history."
+    },
+    {
       "revision": "Crystal R8.7.6.1 — отдельная ремонтная сборка, ожидает аудита",
       "date": "2026-12-24",
       "summary": "12 новых коммитов crystal-native-ci-r4 до 7e10bcc4c4e4d2977166ea03d3568b667d415ea5; diff относительно R8.8.9: только .github/workflows/crystal-windows.yml (+18/-26). CI 51603333873 success, 14:20:54 UTC: job repair успешен, native пропущен. Прочитан workflow: восстановление R8761-XAML-Overlay.zip, компиляция CrystalShellTap_R8761.dll x64, запуск CrystalXamlBindingTest.cpp, CrystalClassTest.cpp, CrystalAccentSnapshotTest.cpp, SHA256; артефакт 17774304444 Crystal-R8761-Repair, 114058 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51603333873. Предыдущие CI 51584105554, 51585770898, 51587480892, 51588738426, 51589104808, 51589791706, 51592396310, 51593280244 success; 51588524624, 51589581615, 51592167988 failure. Встроенный ZIP и отчёты не аудированы, количество проверок неизвестно. Физическая активация, восстановление Explorer, сохранение обоев, DWM, визуал и RGB не подтверждены. main и R4–R14 без новых SHA, релизы прежние, issues 0. Оценки и tests R12 сохранены."
@@ -1461,6 +1466,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "7e10bcc4c4e4d2977166ea03d3568b667d415ea5"
+    "crystal-native-ci-r4": "f0d6e99a33992aa8baeff0d691ed781b254cb0ba"
   }
 }
