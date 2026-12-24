@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T11:22:18Z",
+  "updated": "2026-12-24T12:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.8.9 — отдельная сборка XAML, ожидает аудита",
+      "date": "2026-12-24",
+      "summary": "Ветка crystal-native-ci-r4: три новых коммита, b1893bbf6c0cecd90cda8a51b80c463c0cc6f24a (R8.8.7, CI 51577705802 success, 11:42:38 UTC), 94b17e8b31e53b3c67c2d43090e4a3fd4441f760 (R8.8.8, CI 51579277306 success, 11:58:57 UTC), 761c265a7ed2ced6ba8357107f2b511757897e49 (R8.8.9, CI 51582345303 success, 12:12:38 UTC). Diff относительно R8.8.6: только .github/workflows/crystal-windows.yml (+65/-5). Актуальный workflow и шаги CI: tap889 успешно компилирует CrystalShellTap_R889.dll x64, запускает CrystalXamlBindingTest.cpp, CrystalConnectionPolicyTest.cpp, CrystalButtonLayoutTest.cpp и CrystalAccentSnapshotTest.cpp; артефакт 17766206945 Crystal-R889-XAML, 185401 байт. Важно: job native пропущен, сборка OpenGlass.dll и WARP в данном запуске не выполнялись. https://github.com/lovudzi/TaskbarFix/actions/runs/51582345303. Встроенный ZIP и отчёты артефакта не аудированы; число отдельных проверок неизвестно. Физическая активация XAML, DWM, визуал, мерцание, RGB и интеграция R13/R14 не подтверждены. main и R4–R14 без новых ревизий; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
+    },
+    {
       "revision": "Crystal R8.8.6 — отдельная сборка, ожидает аудита",
       "date": "2026-12-24",
       "summary": "Ветка crystal-native-ci-r4: четыре коммита после R8.8.4; diff изменяет только .github/workflows/crystal-windows.yml. R8.8.5: 5f5af4a14d8be17446bbbed8e5f38fb56ccff7ee (CI 51542510502 failure), 23d572aa39224eb495f5938a330202e6d9fdb048 (CI 51542815331 failure), 3be5e9d62b1555bd56823fe903826b87ffc8828b (CI 51543054984 success, 08:19:22 UTC). R8.8.6: 30975a01ef06a70a7d71d557921f4e3f4f8ab34c, CI 51566623157 success, 10:41:07 UTC. Прочитан актуальный workflow и шаги CI: CrystalShellTap_R886.dll, scope, XamlBindingTest, ButtonLayoutTest, SnapshotTest, PolicyTest, CrystalGlyphSamplerTest.cpp (D3D11 WARP), новый protocol-tests/glyph_math_test.cpp (GlyphMathTest.exe), OpenGlass.dll x64 и CrystalMaterialTest для двух HLSL; все соответствующие шаги успешны. Артефакт 17759534127 Crystal-R886-Activation, 528567 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51566623157. Встроенный ZIP и отчёты артефакта не аудированы; число отдельных проверок неизвестно. Физический адаптивный контраст, визуал, мерцание, DWM и интеграция R13/R14 не подтверждены. main и R4–R14 без новых ревизий относительно предыдущего наблюдения; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
@@ -1451,6 +1456,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "30975a01ef06a70a7d71d557921f4e3f4f8ab34c"
+    "crystal-native-ci-r4": "761c265a7ed2ced6ba8357107f2b511757897e49"
   }
 }
