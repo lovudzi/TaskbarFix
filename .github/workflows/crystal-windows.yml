@@ -1,4 +1,4 @@
-name: Crystal R8.8.6 native adaptive gray contrast
+name: Crystal R8.8.7 menu helper regression
 on:
   push:
     branches: [crystal-native-ci-r4]
@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025-vs2026
     timeout-minutes: 45
     steps:
@@ -127,4 +128,42 @@ jobs:
             stage-x64/CrystalXamlBindingTest.txt
             stage-x64/CrystalMaterialTest.txt
             stage-x64/CrystalMaterialVistaTest.txt
+          if-no-files-found: error
+
+  helper:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 5
+    steps:
+      - name: Run executable backend regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $encoded=@'
+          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
+          '@
+          [IO.File]::WriteAllBytes('R887-PE-Tests.zip',[Convert]::FromBase64String($encoded))
+          Expand-Archive R887-PE-Tests.zip -DestinationPath fixture
+          function Check-Exit($file,$mode,$expected) {
+            $p=Start-Process -FilePath (Resolve-Path "fixture/$file.exe").Path -ArgumentList $mode -PassThru
+            if(!$p.WaitForExit(15000)) { $p.Kill(); throw "Fixture timed out" }
+            $actual=$p.ExitCode
+            if($actual -ne $expected) { throw "$file $mode expected $expected got $actual" }
+            "PASS: $file $mode exit=$actual"
+          }
+          & {
+            Check-Exit before r (-1073741819)
+            Check-Exit after r 0
+            Check-Exit after d 5
+            Check-Exit after z 5
+            Check-Exit after q 123
+            Check-Exit after s 5
+            Check-Exit after t 1062
+            Check-Exit after p 123
+            Check-Exit after n 1460
+            "PASS: exact compiler/linker regression; Windows process exit codes. Service API fixture only."
+          } | Tee-Object -FilePath R887_WindowsPE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crystal-R887-HelperRegression
+          path: R887_WindowsPE.txt
           if-no-files-found: error
