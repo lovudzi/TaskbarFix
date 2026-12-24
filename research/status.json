@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-23T15:35:34Z",
+  "updated": "2026-12-24T01:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -435,6 +435,13 @@
       "state": "code",
       "result": "LedLib2.dll и LedUsbDongle.dll имеют по пять записей ImplMap для GHidApi.dll: ConnectDevice, DisconnectDevice, GetConnectedList, WriteDataToDevice, ReadDataFromDevice. Это реальные декларации импорта, не просто строки. TypeRef с именами RgbOperation и InvkGHid не найден в обеих сборках; это не исключает локальные типы или числовые аргументы. Связь с 7A5B и вызовы не доказаны.",
       "evidence": "LedLib2.dll ImplMap 0x1C000048–0x1C00004C → MethodDef 0x06000420–0x06000424; LedUsbDongle.dll ImplMap 0x1C000023–0x1C000027 → MethodDef 0x06000100–0x06000104. WriteDataToDevice: 0x06000423 и 0x06000103 соответственно. Прямой статический разбор PE/CLR таблиц, SHA256 djnn.zip совпал; dnfile/dncil недоступны. 2026-12-23."
+    },
+    {
+      "id": "F58",
+      "title": "Кандидаты CIL вызовов GHidApi WriteDataToDevice",
+      "state": "candidate",
+      "result": "LedLib2.dll содержит 37 последовательностей 28 23 04 00 06, LedUsbDongle.dll — 15 последовательностей 28 03 01 00 06 (opcode call + MethodDef из F57). Первые совпадения соответственно 0x412B9, 0x4149A, 0x4258A, 0x42603, 0x427D1 и 0x70A3, 0x7117, 0x72CE, 0x738B, 0x74DF. Это файловые смещения, не подтвержденные границы CIL инструкций. Привязка к PID и семантика памяти неизвестны.",
+      "evidence": "24.12.2026: SHA-256 djnn.zip совпал; поиск точных пятибайтных последовательностей в двух DLL, без запуска; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -652,6 +659,10 @@
     {
       "date": "2026-12-23",
       "text": "F57: подтверждены десять записей ImplMap GHidApi в LedLib2 и LedUsbDongle; физической проверки нет."
+    },
+    {
+      "date": "2026-12-24",
+      "text": "F58: локализованы 37 и 15 кандидатов call к импортам записи GHidApi; границы методов и аргументы не подтверждены. Физических тестов нет."
     }
   ],
   "next": [
@@ -679,6 +690,7 @@
     "F54: проследить CLR InvkGHidApi до передачи селектора и длины; установить владельца ApplyButNotSave и привязку к 7A5B, не считать транспорт доказательством volatile записи.",
     "F55: найти потребителей RgbOperation.ApplyButNotSave (enum 2, возможен ldc.i4.2 вместо ссылки на поле), проследить передачу аргументов P/Invoke и связь с 7A5B; не отождествлять enum с native selector.",
     "F56: разрешить TypeRef/MemberRef/ImplMap в LedLib2.dll и LedUsbDongle.dll, проверить числовые потребители RgbOperation и маршрут к 7A5B.",
-    "F57: найти CIL call к MethodDef 06000423 и 06000103, разрешить аргументы и выбор устройства; декларация импорта не доказывает вызов или volatile запись."
+    "F57: найти CIL call к MethodDef 06000423 и 06000103, разрешить аргументы и выбор устройства; декларация импорта не доказывает вызов или volatile запись.",
+    "F58: сопоставить файловые смещения кандидатов call с MethodDef RVA и декодированными границами CIL, разрешить поля и аргументы; не считать совпадения байтов доказательством вызова."
   ]
 }
