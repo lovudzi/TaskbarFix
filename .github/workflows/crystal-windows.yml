@@ -1,4 +1,4 @@
-name: Crystal R8.9.1 native connection repair
+name: Crystal native XAML API laboratory
 on:
   push:
     branches: [crystal-native-ci-r4]
@@ -139,6 +139,7 @@ jobs:
           if-no-files-found: error
 
   tap891:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025-vs2026
     timeout-minutes: 10
     steps:
@@ -207,6 +208,7 @@ jobs:
           if-no-files-found: error
 
   launch:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025-vs2026
     timeout-minutes: 8
     steps:
@@ -231,4 +233,47 @@ jobs:
         with:
           name: Crystal-R891-LaunchSimulation
           path: LaunchFlowResults.txt
+          if-no-files-found: warn
+
+  xaml-api:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 8
+    steps:
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Restore laboratory sources
+        shell: pwsh
+        run: |
+          $encoded=@'
+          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
+          '@
+          [IO.File]::WriteAllBytes('XamlProbe.zip',[Convert]::FromBase64String($encoded))
+          Expand-Archive XamlProbe.zip -DestinationPath probe
+      - name: Build a native XAML island and read-only callback DLL
+        shell: pwsh
+        run: |
+          Push-Location probe/protocol-tests/xaml-real
+          & cl.exe /nologo /std:c++20 /EHsc /MT /LD ProbeTap.cpp /Fe:ProbeTap.dll /link /EXPORT:DllGetClassObject /EXPORT:DllCanUnloadNow ole32.lib oleaut32.lib uuid.lib windowsapp.lib
+          if($LASTEXITCODE){throw 'Probe DLL compile failed'}
+          & cl.exe /nologo /std:c++20 /EHsc /MT ProbeHost.cpp /Fe:ProbeHost.exe /link /MANIFEST:EMBED /MANIFESTINPUT:ProbeHost.manifest user32.lib ole32.lib windowsapp.lib
+          if($LASTEXITCODE){throw 'Probe host compile failed'}
+          Pop-Location
+      - name: Call real XAML Diagnostics API against child process
+        shell: pwsh
+        run: |
+          Push-Location probe/protocol-tests/xaml-real
+          & {
+            foreach($mode in @('token','empty')) {
+              "START $mode"
+              & ./ProbeHost.exe $mode
+              "RESULT $LASTEXITCODE"
+            }
+          } | Tee-Object -FilePath ../../../XamlApiResults.txt
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Crystal-XamlApi-Lab
+          path: XamlApiResults.txt
           if-no-files-found: warn
