@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-25T15:22:18Z",
+  "updated": "2026-12-26T09:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.7.7.2 — отдельная сборка Search, ожидает аудита",
+      "date": "2026-12-26",
+      "summary": "Один новый коммит crystal-native-ci-r4: 6db094086e8c0a6bba352bcf3ecdeaaa1be64834; compare с 260de3488a089dd4cd8b2808c723db458efa06af: только .github/workflows/crystal-windows.yml (+22/-13). Название коммита заявляет проверку владения стилем WebView2 и восстановления. CI 51917140917 success, 26.12.2026 07:45:08 UTC, job search 160515577462; native и tap-final skipped. Прочитаны workflow и журнал: MSVC x64 CrystalSearchTap_R8772.dll и CrystalSearchWorker_R8772.exe; SearchTest PASS (reopen gate, denial isolation, retained intent lifetime; scope, approved origins, class factory; optical geometry publication, interrupted-write recovery); проверка worker без родителя успешна; SearchRootLab PASS (реальная замена XAML brush в лаборатории, восстановление шаблона, отклонение чужого root); SearchDomLab PASS (real WebView2 controller transparency, native CSS lifecycle, result replacement, click, restore and route scope), не SKIP. Добавлен успешный шаг сбора .NET Framework 4.8 reference assemblies для будущей сборки установщика; сам установщик этим шагом не собран. Артефакт 17900570009 Crystal-R8772-Search, 3195123 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51917140917. Встроенный ZIP и содержимое артефакта не аудированы, отдельное доказательство владения стилем по исходникам отсутствует. Штатный Win+S, DWM, панель задач, мерцание, RGB и интеграция не подтверждены. main и R4–R14 без новых SHA относительно известных; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены, новые тесты отдельной ревизии записаны в history."
+    },
+    {
       "revision": "Crystal R8.7.7.1 — отдельная сборка Search, ожидает аудита",
       "date": "2026-12-25",
       "summary": "10 новых коммитов crystal-native-ci-r4 до 260de3488a089dd4cd8b2808c723db458efa06af; compare с f0d6e99a33992aa8baeff0d691ed781b254cb0ba: только .github/workflows/crystal-windows.yml (+108/-30). CI 51771383096 success, 25.12.2026 10:36 UTC, job search 160049320007; native и tap-final skipped. Прочитаны workflow и журнал: MSVC x64 CrystalSearchTap_R8771.dll и CrystalSearchWorker_R8771.exe; SearchTest PASS (reopen gate, denial isolation, retained intent lifetime; scope, approved origins, class factory; optical geometry publication, interrupted-write recovery); проверка worker без родителя успешна; SearchRootLab PASS (реальная замена XAML brush в лаборатории, восстановление шаблона, отклонение чужого root); SearchDomLab PASS в реальном WebView2 лабораторном контроллере (transparency, CSS lifecycle, result replacement, click, restore, route scope), не SKIP. Артефакт 17843031734 Crystal-R8771-Search, 299411 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51771383096. Встроенный ZIP и содержимое артефакта не аудированы; лаборатория не подтверждает штатный Win+S, DWM, панель задач, мерцание или RGB на целевом ПК. main и R4–R14 проверены, R14 совпадает с R13; ранее наблюдавшиеся R8–R13 без изменений; issues 0. Релизы не удалось перепроверить публичным запросом. Промежуточные девять CI отдельно не аудированы. Оценки и tests R12 сохранены, новые тесты отдельной ревизии записаны в history."
@@ -1471,6 +1476,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "260de3488a089dd4cd8b2808c723db458efa06af"
+    "crystal-native-ci-r4": "6db094086e8c0a6bba352bcf3ecdeaaa1be64834"
   }
 }
