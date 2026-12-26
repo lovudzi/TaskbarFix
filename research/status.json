@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-26T04:35:34Z",
+  "updated": "2026-12-26T05:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -519,6 +519,13 @@
       "state": "candidate",
       "result": "В полном файле KeyboardDomainLogic2023.dll нет последовательностей call (28) или callvirt (6F) с MethodDef 0600007E/81/82/84. Точные NUL-терминированные ASCII имена всех четырёх вариантов найдены только в Model и Domain среди отдельных DLL/EXE архива. Это ограничивает поиск прямых локальных вызовов, но не исключает MemberRef, интерфейсный dispatch, reflection, делегаты или внешние сборки. Выбор варианта 7A5B не установлен.",
       "evidence": "26.12.2026 UTC; KeyboardDomainLogic2023.dll, полный байтовый поиск восьми 5-байтных последовательностей opcode+little-endian token, 0 совпадений; имена SetLightbarCustomColor / M16 / M18 / M18a: файловые смещения Domain 0x1C15B/0x19310/0x193BF/0x1987C; Model 0xDF7C/0xB334/0xB4D6/0xC54E. SHA256 djnn.zip совпал. dnfile/dncil недоступны; не полный разбор CIL."
+    },
+    {
+      "id": "F70",
+      "title": "Разрешены сигнатуры четырёх прямых RGB вызовов",
+      "state": "code",
+      "result": "Все четыре MemberRef DomainLogic имеют родителя TypeRef 01000011 IteKeyBoard и совпадают по имени и байтовой сигнатуре с MethodDef Model. Нижние методы instance void(byte,byte,byte) либо instance void(byte,byte,byte,byte); верхние обёртки static bool с теми же аргументами. Нижний вызов не возвращает статус, поэтому bool обёртки не является переданным статусом HID. Выбор варианта для 7A5B не установлен.",
+      "evidence": "26.12.2026 UTC; KeyboardDomainLogic2023.dll MemberRef 0A00008A/8D/8E/90 -> KeyboardModel2023.dll MethodDef 06000098/9B/9C/9E соответственно; MemberRefParent=0x89 (TypeRef row 17). Blob signatures 20 03 01 05 05 05 / 20 04 01 05 05 05 05; Domain MethodDef 0600007E/81/82/84 signatures 00 03 02 05 05 05 / 00 04 02 05 05 05 05. Статический разбор CLR metadata, SHA256 архива совпал; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -784,6 +791,10 @@
     {
       "date": "2026-12-26",
       "text": "F69: отрицательный поиск прямых call/callvirt MethodDef четырёх RGB-обёрток и локализация точных имён; косвенный dispatch не исключён. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-26",
+      "text": "F70: разрешены владельцы MemberRef и совпадающие MethodDef сигнатуры четырёх RGB вызовов; нижние методы void, верхние bool. Физических тестов нет."
     }
   ],
   "next": [
@@ -823,6 +834,7 @@
     "F66: разрешить MethodDef для тела 0x8C8 и проверить вызывающий маршрут; приоритет отдельному 7A5B в KeyboardModel2023/KeyboardDomainLogic2023.",
     "F67: перейти к прямому маршруту 7A5B в KeyboardDomainLogic2023 и KeyboardModel2023; проверить выбор 0x14 и тип LightBar, не переносить маршрут 5702.",
     "F68: найти вызывающие методы 0600007E/81/82/84 DomainLogic и условия выбора варианта для 7A5B; разрешить MemberRef владельцев и сигнатуры, не считать true подтверждением записи.",
-    "F69: разрешить MemberRef и интерфейсные реализации четырёх RGB-обёрток, проверить внешние сборки и косвенный dispatch; не считать отрицательный байтовый поиск отсутствием вызовов."
+    "F69: разрешить MemberRef и интерфейсные реализации четырёх RGB-обёрток, проверить внешние сборки и косвенный dispatch; не считать отрицательный байтовый поиск отсутствием вызовов.",
+    "F70: проверить TypeRef ResolutionScope и AssemblyRef, параметры четырёх Model MethodDef, косвенный выбор типа LightBar; не считать void/bool доказательством записи или совместимости."
   ]
 }
