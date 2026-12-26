@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-26T05:35:35Z",
+  "updated": "2026-12-26T13:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -526,6 +526,13 @@
       "state": "code",
       "result": "Все четыре MemberRef DomainLogic имеют родителя TypeRef 01000011 IteKeyBoard и совпадают по имени и байтовой сигнатуре с MethodDef Model. Нижние методы instance void(byte,byte,byte) либо instance void(byte,byte,byte,byte); верхние обёртки static bool с теми же аргументами. Нижний вызов не возвращает статус, поэтому bool обёртки не является переданным статусом HID. Выбор варианта для 7A5B не установлен.",
       "evidence": "26.12.2026 UTC; KeyboardDomainLogic2023.dll MemberRef 0A00008A/8D/8E/90 -> KeyboardModel2023.dll MethodDef 06000098/9B/9C/9E соответственно; MemberRefParent=0x89 (TypeRef row 17). Blob signatures 20 03 01 05 05 05 / 20 04 01 05 05 05 05; Domain MethodDef 0600007E/81/82/84 signatures 00 03 02 05 05 05 / 00 04 02 05 05 05 05. Статический разбор CLR metadata, SHA256 архива совпал; dnfile/dncil недоступны."
+    },
+    {
+      "id": "F71",
+      "title": "Установлен порядок аргументов прямого RGB",
+      "state": "code",
+      "result": "Обычный вариант принимает R,G,B; M18, M18a и M16 принимают areaIndex первым аргументом, затем R,G,B. Порядок одинаков в DomainLogic и Model. Четвёртый аргумент является синим каналом, а не флагом сохранения. Диапазон areaIndex и выбор варианта для 7A5B неизвестны.",
+      "evidence": "26.12.2026 UTC; CLR Param table, KeyboardModel2023.dll MethodDef 06000098: Param 08000114–116; 0600009B: 0800011F–122; 0600009C: 08000123–126; 0600009E: 0800012B–12E. KeyboardDomainLogic2023.dll 0600007E: 08000086–88; 06000081: 08000091–94; 06000082: 08000095–98; 06000084: 0800009D–A0. Проверены Sequence и Name через #Strings; SHA256 архива совпал. Прямой разбор CLR, dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -795,6 +802,10 @@
     {
       "date": "2026-12-26",
       "text": "F70: разрешены владельцы MemberRef и совпадающие MethodDef сигнатуры четырёх RGB вызовов; нижние методы void, верхние bool. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-26",
+      "text": "F71: разрешены Param токены и порядок аргументов восьми методов RGB; areaIndex первый, B последний. Физических тестов нет."
     }
   ],
   "next": [
@@ -835,6 +846,7 @@
     "F67: перейти к прямому маршруту 7A5B в KeyboardDomainLogic2023 и KeyboardModel2023; проверить выбор 0x14 и тип LightBar, не переносить маршрут 5702.",
     "F68: найти вызывающие методы 0600007E/81/82/84 DomainLogic и условия выбора варианта для 7A5B; разрешить MemberRef владельцев и сигнатуры, не считать true подтверждением записи.",
     "F69: разрешить MemberRef и интерфейсные реализации четырёх RGB-обёрток, проверить внешние сборки и косвенный dispatch; не считать отрицательный байтовый поиск отсутствием вызовов.",
-    "F70: проверить TypeRef ResolutionScope и AssemblyRef, параметры четырёх Model MethodDef, косвенный выбор типа LightBar; не считать void/bool доказательством записи или совместимости."
+    "F70: проверить TypeRef ResolutionScope и AssemblyRef, параметры четырёх Model MethodDef, косвенный выбор типа LightBar; не считать void/bool доказательством записи или совместимости.",
+    "F71: проследить источник areaIndex и выбор варианта для 7A5B, проверить TypeRef ResolutionScope и AssemblyRef; не считать порядок аргументов доказательством числа зон."
   ]
 }
