@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T15:35:34Z",
+  "updated": "2026-12-28T17:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -561,6 +561,13 @@
       "state": "candidate",
       "result": "В KeyboardDomainLogic2023.dll локализованы отдельные пары идентификаторов GetLightbarTypeZoneRgb/myLightbarTypeZoneRgb, GetLightbarType/myLightbarType и GetLightbarType_Peripherals/myLightbarTypePeripherals, а также UpdateLightBarType. Это конкретные точки для разрешения MethodDef/FieldDef и выбора типа; строковое соседство не доказывает вызов, значение enum или привязку к 7A5B.",
       "evidence": "28.12.2026 UTC; SHA256 djnn.zip совпал. Точные NUL-terminated ASCII строки, файловые смещения KeyboardDomainLogic2023.dll соответственно 0x199D7/0x199EE, 0x1A81C/0x1A82C, 0x1C550/0x1C5F4, 0x1A809. dnfile/dncil недоступны; токены и CIL в этом проходе не разрешены."
+    },
+    {
+      "id": "F76",
+      "title": "UpdateLightBarType только сохраняет переданный тип",
+      "state": "code",
+      "result": "UpdateLightBarType записывает аргумент в статическое поле myLightbarType; три getter читают три разных статических поля. В этих четырех телах нет проверки PID, выбора enum или HID вызова. Источник значения следует искать в вызывающем коде и других присваиваниях; привязка к 7A5B не установлена.",
+      "evidence": "28.12.2026 UTC; SHA256 djnn.zip совпал. KeyboardDomainLogic2023.dll: MethodDef 0600003F RVA 0x52AC, IL_0000 ldarg.0, IL_0001 stsfld 0400002A, IL_0006 ret; 06000049 RVA 0x543B, IL_0000 ldsfld 0400002B; 0600004B RVA 0x5449, IL_0000 ldsfld 0400002A; 0600004C RVA 0x5450, IL_0000 ldsfld 04000029; все getter IL_0005 ret. Смещения от начала инструкций, без tiny header. Прямой разбор PE/CLR таблиц и коротких CIL тел; dnfile/dncil недоступны."
     }
   ],
   "commands": [
@@ -850,6 +857,10 @@
     {
       "date": "2026-12-28",
       "text": "F75: локализованы отдельные идентификаторы выбора типа LightBar и точные файловые смещения; физической проверки нет."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "F76: разрешены четыре MethodDef и три FieldDef выбора типа LightBar; UpdateLightBarType только сохраняет аргумент, getter читают отдельные поля. Физических тестов нет."
     }
   ],
   "next": [
@@ -895,6 +906,7 @@
     "F72: проследить источник areaIndex и условия выбора варианта 7A5B; проверить CIL тела и вызывающие сборки, не считать AssemblyRef доказательством runtime dispatch.",
     "F73: найти источник areaIndex выше обёрток и проверить выбор модели; проследить 0600001D и обработку результата, не считать отсутствие проверки допустимостью любого индекса.",
     "F74: установить источник areaIndex и выбор M18/M18a/M16 для 7A5B; отдельно проверять результат HID API и аппаратное состояние, не считать успешный вызов доказательством RAM.",
-    "F75: разрешить MethodDef/FieldDef по найденным строкам выбора типа LightBar, декодировать UpdateLightBarType и проверить числовые PID/enum и источник areaIndex."
+    "F75: разрешить MethodDef/FieldDef по найденным строкам выбора типа LightBar, декодировать UpdateLightBarType и проверить числовые PID/enum и источник areaIndex.",
+    "F76: найти call к 0600003F и stsfld 04000029/2A/2B, подтвердить границы инструкций и источник значений enum/PID; не считать getter аппаратной проверкой."
   ]
 }
