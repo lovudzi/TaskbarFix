@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T18:35:35Z",
+  "updated": "2026-12-28T19:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -575,6 +575,13 @@
       "state": "candidate",
       "result": "Найдены 16 совпадений шаблона stsfld для трех полей, включая известный setter F76. Повторяющийся шаблон перед присваиваниями содержит callvirt MemberRef 0A000075 с предшествующим байтом 19 (кандидат ldc.i4.3); другой шаблон содержит 17 (кандидат ldc.i4.1). Это точки для разрешения источника типа, не доказательство enum/PID.",
       "evidence": "28.12.2026 UTC; KeyboardDomainLogic2023.dll, файловые смещения шаблона 80 + LE FieldDef: 04000029: 0x421E,0x42A6,0x4759,0x7B72,0x80E6; 0400002A: 0x34AE,0x36A5,0x420E,0x4296,0x431E,0x475F,0x7B5D,0x80D1; 0400002B: 0x375F,0x4396,0x4765. Шаблон 19 6F 75 00 00 0A непосредственно перед 0x421E/42A6/420E/4296/431E/4396. Границы CIL не проверены; dnfile/dncil недоступны. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F78",
+      "title": "Разрешен MemberRef источника байта типа LightBar",
+      "state": "code",
+      "result": "MemberRef 0A000075 разрешен как KeyboardModel.IteKeyBoard.GetByteInByteArray. Это подтверждает имя ссылки, но не границы вызовов F77, семантику индекса, enum или привязку к PID 7A5B.",
+      "evidence": "28.12.2026 UTC; KeyboardDomainLogic2023.dll, CLR #~ MemberRef RID 117, MemberRefParent 0x0089 (TypeRef RID 17, 01000011), namespace KeyboardModel, type IteKeyBoard, ResolutionScope 0x000A. Прямой разбор PE/CLR metadata; dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -872,6 +879,10 @@
     {
       "date": "2026-12-28",
       "text": "F77: локализованы 16 кандидатов stsfld трех полей LightBar и повторяющийся шаблон MemberRef; физической проверки нет."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "F78: разрешен MemberRef 0A000075 как GetByteInByteArray; физической проверки нет."
     }
   ],
   "next": [
@@ -919,6 +930,7 @@
     "F74: установить источник areaIndex и выбор M18/M18a/M16 для 7A5B; отдельно проверять результат HID API и аппаратное состояние, не считать успешный вызов доказательством RAM.",
     "F75: разрешить MethodDef/FieldDef по найденным строкам выбора типа LightBar, декодировать UpdateLightBarType и проверить числовые PID/enum и источник areaIndex.",
     "F76: найти call к 0600003F и stsfld 04000029/2A/2B, подтвердить границы инструкций и источник значений enum/PID; не считать getter аппаратной проверкой.",
-    "F77: разрешить MemberRef 0A000075, сопоставить 16 файловых смещений с MethodDef и границами CIL, проверить источник enum и PID."
+    "F77: разрешить MemberRef 0A000075, сопоставить 16 файловых смещений с MethodDef и границами CIL, проверить источник enum и PID.",
+    "F78: разрешить сигнатуру и MethodDef GetByteInByteArray, проверить границы CIL кандидатов F77 и происхождение массива; не считать имя доказательством PID или enum."
   ]
 }
