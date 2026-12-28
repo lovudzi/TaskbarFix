@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T02:35:35Z",
+  "updated": "2026-12-28T15:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -554,6 +554,13 @@
       "state": "code",
       "result": "Все три метода M18/M18a/M16 вызывают HidD_SetFeature (0600001D, RVA=0, PInvokeImpl) с myLightBarHandle (040002A4), byteArray (040002A6) и длиной 9. Следующая инструкция pop отбрасывает результат; затем вызов с аргументом 65 и ret. Нет условной ветки по результату передачи в этом хвосте. Это не подтверждает физическую запись или volatile режим.",
       "evidence": "KeyboardModel2023.dll MethodDef 0600009B/9C/9E, CIL offsets относительно начала инструкций 0xA2 call 0600001D, 0xA7 pop, 0xA8 ldc.i4.s 65, 0xAA call 0A000023, 0xAF ret. Прямой разбор PE/CLR MethodDef, FieldDef и хвоста CIL; SHA256 djnn.zip совпал. 2026-12-28."
+    },
+    {
+      "id": "F75",
+      "title": "Раздельные идентификаторы выбора типа LightBar",
+      "state": "candidate",
+      "result": "В KeyboardDomainLogic2023.dll локализованы отдельные пары идентификаторов GetLightbarTypeZoneRgb/myLightbarTypeZoneRgb, GetLightbarType/myLightbarType и GetLightbarType_Peripherals/myLightbarTypePeripherals, а также UpdateLightBarType. Это конкретные точки для разрешения MethodDef/FieldDef и выбора типа; строковое соседство не доказывает вызов, значение enum или привязку к 7A5B.",
+      "evidence": "28.12.2026 UTC; SHA256 djnn.zip совпал. Точные NUL-terminated ASCII строки, файловые смещения KeyboardDomainLogic2023.dll соответственно 0x199D7/0x199EE, 0x1A81C/0x1A82C, 0x1C550/0x1C5F4, 0x1A809. dnfile/dncil недоступны; токены и CIL в этом проходе не разрешены."
     }
   ],
   "commands": [
@@ -839,6 +846,10 @@
     {
       "date": "2026-12-28",
       "text": "F74: подтверждено отбрасывание результата HidD_SetFeature во всех трех зональных RGB методах; физических тестов нет."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "F75: локализованы отдельные идентификаторы выбора типа LightBar и точные файловые смещения; физической проверки нет."
     }
   ],
   "next": [
@@ -883,6 +894,7 @@
     "F71: проследить источник areaIndex и выбор варианта для 7A5B, проверить TypeRef ResolutionScope и AssemblyRef; не считать порядок аргументов доказательством числа зон.",
     "F72: проследить источник areaIndex и условия выбора варианта 7A5B; проверить CIL тела и вызывающие сборки, не считать AssemblyRef доказательством runtime dispatch.",
     "F73: найти источник areaIndex выше обёрток и проверить выбор модели; проследить 0600001D и обработку результата, не считать отсутствие проверки допустимостью любого индекса.",
-    "F74: установить источник areaIndex и выбор M18/M18a/M16 для 7A5B; отдельно проверять результат HID API и аппаратное состояние, не считать успешный вызов доказательством RAM."
+    "F74: установить источник areaIndex и выбор M18/M18a/M16 для 7A5B; отдельно проверять результат HID API и аппаратное состояние, не считать успешный вызов доказательством RAM.",
+    "F75: разрешить MethodDef/FieldDef по найденным строкам выбора типа LightBar, декодировать UpdateLightBarType и проверить числовые PID/enum и источник areaIndex."
   ]
 }
