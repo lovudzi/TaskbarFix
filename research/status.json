@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T15:35:35Z",
+  "updated": "2026-12-29T17:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -652,6 +652,13 @@
       "state": "candidate",
       "result": "В KeyboardModel2023.dll последовательность инициализации списка перед stsfld 0400043E содержит 37 шаблонов dup/ldc.i4/callvirt, включая 7A5A и 7A5B. Соседний список 0400043F содержит 7A3C, 7A3D, 7A3E. В configKeyboard имеются кандидаты чтения 0400043E с последующим вызовом 0A00001B. Это не доказывает выбор MI_03 или физическую совместимость.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, файловые смещения: 0x6523 dup ldc.i4 0x7A5A callvirt 0A00003E; 0x652E аналогично 0x7A5B; 0x664C stsfld 0400043E; 0x6656/0x6661/0x666C константы 7A3C/7A3D/7A3E; 0x6677 stsfld 0400043F. Кандидаты ldsfld 0400043E в configKeyboard: 0x3CF, 0x3FF. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Статический поиск байтов; dnfile/dncil отсутствуют, границы CIL и MemberRef не разрешены."
+    },
+    {
+      "id": "F89",
+      "title": "Разрешены имена списков PID и MemberRef Add/Contains",
+      "state": "code",
+      "result": "CLR metadata подтверждает FieldDef KB_Vid, KB_Pid, KB_Pid1, KB_iOnePid; все четыре имеют одинаковую сигнатуру поля. MemberRef 0A00003E называется Add, 0A00001B — Contains; одинаковый MemberRefParent 0x000C. Это уточняет кандидаты F88, но не подтверждает границы CIL или выбор MI_03.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, #~ FieldDef 0400043C KB_Vid file 0x8928; 0400043D KB_Pid 0x892E; 0400043E KB_Pid1 0x8934; 0400043F KB_iOnePid 0x893A; blob index 0x78A, signature 06 15 12 80 81 01 07. MemberRef 0A00001B Contains file 0x9AE4 signature 20 01 02 13 00; 0A00003E Add file 0x9BB6 signature 20 01 01 13 00. Прямой разбор таблиц CLR, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -993,6 +1000,10 @@
     {
       "date": "2026-12-29",
       "text": "F88: локализованы кандидаты 7A5A/7A5B в списке 0400043E; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F89: разрешены четыре FieldDef списков PID/VID и MemberRef Add/Contains; физической проверки нет."
     }
   ],
   "next": [
@@ -1051,6 +1062,7 @@
     "F85: разрешить FieldDef 04000108 и границы CIL десяти присваиваний 04000002, проверить PID/MI и происхождение local 10.",
     "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle.",
     "F87: разрешить массивы VID/PID 0400043C–3F и условия переходов к десяти присваиваниям F85, проверить MI и полный CIL control flow.",
-    "F88: разрешить имена FieldDef 0400043C–3F, MemberRef 0A00003E/1B и границы CIL инициализатора, затем проследить ветвь 7A5B до выбора handle LightBar и MI."
+    "F88: разрешить имена FieldDef 0400043C–3F, MemberRef 0A00003E/1B и границы CIL инициализатора, затем проследить ветвь 7A5B до выбора handle LightBar и MI.",
+    "F89: декодировать CIL инициализатора KB_Pid1 и ветви Contains в configKeyboard, проследить 7A5B до handle LightBar и MI_03."
   ]
 }
