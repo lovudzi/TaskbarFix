@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T17:35:35Z",
+  "updated": "2026-12-29T18:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -659,6 +659,13 @@
       "state": "code",
       "result": "CLR metadata подтверждает FieldDef KB_Vid, KB_Pid, KB_Pid1, KB_iOnePid; все четыре имеют одинаковую сигнатуру поля. MemberRef 0A00003E называется Add, 0A00001B — Contains; одинаковый MemberRefParent 0x000C. Это уточняет кандидаты F88, но не подтверждает границы CIL или выбор MI_03.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, #~ FieldDef 0400043C KB_Vid file 0x8928; 0400043D KB_Pid 0x892E; 0400043E KB_Pid1 0x8934; 0400043F KB_iOnePid 0x893A; blob index 0x78A, signature 06 15 12 80 81 01 07. MemberRef 0A00001B Contains file 0x9AE4 signature 20 01 02 13 00; 0A00003E Add file 0x9BB6 signature 20 01 01 13 00. Прямой разбор таблиц CLR, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F90",
+      "title": "Ветви KB_Pid1 сходятся к общему открытию HID",
+      "state": "code",
+      "result": "Локальный разбор CIL configKeyboard показывает два вызова Contains для KB_Pid1 с одинаковым полем аргумента 04000399; оба успешных перехода ведут к одному блоку открытия HID (file 0x448). Это уточняет маршрут списка F88/F89, но не устанавливает отдельный MI_03 или выбор LightBar. После открытия проверяются HID caps и строковые условия; полный граф не декодирован.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL start file 0x278. IL_0157 и IL_0187 ldsfld 0400043E; IL_0163 и IL_0193 callvirt 0A00001B Contains; IL_0168 brtrue.s +0x66 и IL_0198 brtrue.s +0x36, обе цели IL_01D0 (file 0x448); IL_01E4 call 06000029 CreateFile. #US 7000004B=1234, 70000055=0002, 7000005F=1044, 70000069=7a3a, 70000073=0414; используются в последовательностях после HID caps, семантика строковых сравнений ещё не разрешена. Локальный ручной разбор инструкций и относительных переходов; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -1004,6 +1011,10 @@
     {
       "date": "2026-12-29",
       "text": "F89: разрешены четыре FieldDef списков PID/VID и MemberRef Add/Contains; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F90: два успешных Contains KB_Pid1 сходятся к общему CreateFile; MI_03 и физическая совместимость не доказаны."
     }
   ],
   "next": [
@@ -1063,6 +1074,7 @@
     "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle.",
     "F87: разрешить массивы VID/PID 0400043C–3F и условия переходов к десяти присваиваниям F85, проверить MI и полный CIL control flow.",
     "F88: разрешить имена FieldDef 0400043C–3F, MemberRef 0A00003E/1B и границы CIL инициализатора, затем проследить ветвь 7A5B до выбора handle LightBar и MI.",
-    "F89: декодировать CIL инициализатора KB_Pid1 и ветви Contains в configKeyboard, проследить 7A5B до handle LightBar и MI_03."
+    "F89: декодировать CIL инициализатора KB_Pid1 и ветви Contains в configKeyboard, проследить 7A5B до handle LightBar и MI_03.",
+    "F90: разрешить FieldDef 04000398/99/80 и MemberRef 0A00001D, декодировать строковые условия после HID caps и ветви присваивания LightBar; проверить MI_03."
   ]
 }
