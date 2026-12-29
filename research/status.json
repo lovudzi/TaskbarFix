@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T19:35:36Z",
+  "updated": "2026-12-29T20:36:14Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -673,6 +673,13 @@
       "state": "code",
       "result": "FieldDef 04000398 = VendorID, 04000399 = ProductID, 04000380 = DevicePath; MemberRef 0A00001D = IndexOf. Это уточняет операнды F90, но не подтверждает конкретную строку MI_03 или семантику ветвей.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, CLR #~ Field rows file 0x8550, 0x8556, 0x84C0; MemberRef row file 0x9AF0 (name index 0x25CF); #Strings base 0xAE38. Ручной разбор таблиц, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F92",
+      "state": "code",
+      "title": "Строка 7a5b в ветви выбора отдельного LightBar handle",
+      "result": "В configKeyboard найдена локальная последовательность проверки DevicePath на подстроки 1044/0414 и 7a5b, затем проверки FeatureReportByteLength == 9 и присваивания local 10 полю 04000002 (_deviceHandle_2022_bar). Это прямое статическое свидетельство отдельной ветви для 7A5B; MI_03, конкретная коллекция, версия прошивки и физическая совместимость не установлены. Полный CFG и сигнатура IndexOf не проверены.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL start file 0x278. #US 7000013B=7a5b, 7000005F=1044, 70000073=0414. Локальные последовательности callvirt 0A00001D file 0x1024/1037/104A/105D (IL_0DAC/0DBF/0DD2/0DE5); file 0x1096 ldloc.s 12, 0x1098 ldfld 04000108, 0x109D ldc.i4.s 9, 0x109F bne.un; file 0x10A4 ldloc.s 10, 0x10A6 stsfld 04000002. Ручной локальный разбор, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F, не подтверждает 7A5B."
     }
   ],
   "commands": [
@@ -1026,6 +1033,10 @@
     {
       "date": "2026-12-29",
       "text": "F91: разрешены VendorID, ProductID, DevicePath и IndexOf; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F92: разрешена строка 7a5b и локальная последовательность выбора отдельного LightBar handle по длине Feature Report 9; MI и физическая проверка отсутствуют."
     }
   ],
   "next": [
@@ -1087,6 +1098,7 @@
     "F88: разрешить имена FieldDef 0400043C–3F, MemberRef 0A00003E/1B и границы CIL инициализатора, затем проследить ветвь 7A5B до выбора handle LightBar и MI.",
     "F89: декодировать CIL инициализатора KB_Pid1 и ветви Contains в configKeyboard, проследить 7A5B до handle LightBar и MI_03.",
     "F90: разрешить FieldDef 04000398/99/80 и MemberRef 0A00001D, декодировать строковые условия после HID caps и ветви присваивания LightBar; проверить MI_03.",
-    "F91: разрешить владельца и сигнатуру IndexOf, декодировать операнды строковых проверок и переходы до присваивания LightBar; проверить MI_03."
+    "F91: разрешить владельца и сигнатуру IndexOf, декодировать операнды строковых проверок и переходы до присваивания LightBar; проверить MI_03.",
+    "F92: проверить полный CFG ветви 7a5b, сигнатуру IndexOf и идентификацию MI/коллекции; проследить потребителей отдельного handle и семантику памяти."
   ]
 }
