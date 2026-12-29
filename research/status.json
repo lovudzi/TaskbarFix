@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T07:35:34Z",
+  "updated": "2026-12-29T08:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -617,6 +617,13 @@
       "state": "candidate",
       "result": "Три байтовых совпадения stfld 040002A3: два после загрузки статического поля MemberRef 0A000013, третье после вызова MethodDef 06000002. Это кандидаты инициализации/получения handle, не доказательство выбора PID или успешного открытия.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll file 0x274A и 0x27B2: 02 7E 13 00 00 0A 7D A3 02 00 04 (stfld на указанных смещениях); file 0x27C6: 02 02 28 02 00 00 06 7D A3 02 00 04. Статический байтовый поиск, границы CIL не подтверждены; dnfile недоступен. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F84",
+      "title": "Разделены keyboard и LightBar handle в IteKeyBoard",
+      "state": "code",
+      "result": "F83 разрешён: 0A000013 = System.IntPtr.Zero. IteKeyBoard.configKeyboard сначала вызывает GenericKeyBoard.clearHandles, затем сохраняет результат GenericKeyBoard.configKeyboard в myKeyboardHandle (040002A3), отдельно результат GenericKeyBoard.getLightBar в myLightBarHandle (040002A4). getLightBar читает статическое поле _deviceHandle_2022_bar (04000002). Следовательно, GetLightEffect из F82 использует именно поле keyboard handle; перенос этого маршрута на MI_03 не доказан.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll: MethodDef 06000055 RVA 0x45B8 tiny header file 0x27B8, CIL size 36: IL_0001 call 06000004, IL_0008 call 06000002, IL_000D stfld 040002A3, IL_0014 call 06000003, IL_0019 stfld 040002A4; 06000003 RVA 0x39C8 IL_0000 ldsfld 04000002, IL_0005 ret. 06000054 .ctor RVA 0x4538 IL_0001 ldsfld 0A000013, IL_0006 stfld 040002A3. MemberRef 0A000013 parent TypeRef 01000022 System.IntPtr, name Zero. Прямой разбор PE/CLR, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -938,6 +945,10 @@
     {
       "date": "2026-12-29",
       "text": "F83: найдены три кандидата присваивания handle; физические тесты не проводились."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F84: разрешены два отдельных handle, IntPtr.Zero и вызовы configKeyboard/getLightBar; физической проверки нет."
     }
   ],
   "next": [
@@ -991,6 +1002,7 @@
     "F80: разрешить TypeRef 01000028 и методы, передающие byteArray в HID чтение/запись; проверить, какой вызов предшествует GetByteInByteArray в DomainLogic и не смешиваются ли запрос и ответ.",
     "F81: разрешить MethodDef владельца диапазона 0x2E43–0x2E83, ImplMap 0600001C/1D и TypeRef 01000028, подтвердить границы CIL и связь с DomainLogic.",
     "F82: разрешить ImplMap и FieldDef 040002A3, найти вызывающие GetLightEffect и GetLightEffectZoneRgb в DomainLogic, установить индексы ответа и выбор PID; не считать буфер доказательством успешного чтения.",
-    "F83: разрешить MemberRef 0A000013 и MethodDef 06000002, владельцев трёх stfld и условия открытия HID, проверить PID и MI."
+    "F83: разрешить MemberRef 0A000013 и MethodDef 06000002, владельцев трёх stfld и условия открытия HID, проверить PID и MI.",
+    "F84: проследить присваивания _deviceHandle_2022_bar 04000002 в GenericKeyBoard.configKeyboard 06000002 и использование myLightBarHandle 040002A4; проверить PID/MI."
   ]
 }
