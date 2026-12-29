@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T10:35:35Z",
+  "updated": "2026-12-29T12:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -638,6 +638,13 @@
       "state": "code",
       "result": "FieldDef 04000108 имеет имя FeatureReportByteLength; соседние поля 04000104–04000107 — Usage, UsagePage, InputReportByteLength, OutputReportByteLength. Это подтверждает назначение поля в метаданных, но не границы десяти кандидатов F85 и не привязку к 7A5B MI_03.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll SHA256 101a16056878bd4da99a40f21f55c7204c9161864de87084cd191c0c20209b05; CLR #~ FieldDef row 264 (0x108), file offset 0x75F0, flags 0x0006, #Blob index 1691. Прямой разбор PE/CLR таблиц, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md — длина 9 подтверждена для другого устройства 7A3F."
+    },
+    {
+      "id": "F87",
+      "title": "Источник handle и HIDP_CAPS в configKeyboard",
+      "state": "code",
+      "result": "Все десять файловых смещений F85 находятся внутри одного MethodDef 06000002 configKeyboard. В начальном последовательном CIL CreateFile возвращает значение в local 10; HidD_GetPreparsedData получает local 10 и адрес local 11, затем HidP_GetCaps получает local 11 и адрес local 12 (HIDP_CAPS). Это устанавливает происхождение локальных переменных; полный контрольный поток десяти ветвей и PID/MI ещё не подтверждены.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, MethodDef 06000002 RVA 0x206C, fat header file 0x26C, CIL start 0x278 size 6480, local signature 11000001. IL_01E4 call 06000029 CreateFile, IL_01E9 stloc.s 10; Последовательности около IL_0211 и IL_021B: ldloca.s 12; initobj 0200001F HIDP_CAPS; ldloc.s 11; ldloca.s 12; call 0600001F HidP_GetCaps; предшествует call 0600001B HidD_GetPreparsedData. F85 offsets relative to CIL start: 0xCCA, 0xD7D, 0xE30, 0xE9E, 0xF0C, 0xFBF, 0x16F2, 0x1773, 0x17F4, 0x1875. Прямой разбор PE/CLR и локальных последовательностей, dnfile/dncil отсутствуют; не полный декодер. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -971,6 +978,10 @@
     {
       "date": "2026-12-29",
       "text": "F86: разрешено имя FieldDef 04000108 FeatureReportByteLength; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F87: установлены границы тела configKeyboard и происхождение local 10/12; PID/MI и физическая совместимость не подтверждены."
     }
   ],
   "next": [
@@ -1027,6 +1038,7 @@
     "F83: разрешить MemberRef 0A000013 и MethodDef 06000002, владельцев трёх stfld и условия открытия HID, проверить PID и MI.",
     "F84: проследить присваивания _deviceHandle_2022_bar 04000002 в GenericKeyBoard.configKeyboard 06000002 и использование myLightBarHandle 040002A4; проверить PID/MI.",
     "F85: разрешить FieldDef 04000108 и границы CIL десяти присваиваний 04000002, проверить PID/MI и происхождение local 10.",
-    "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle."
+    "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle.",
+    "F87: разрешить массивы VID/PID 0400043C–3F и условия переходов к десяти присваиваниям F85, проверить MI и полный CIL control flow."
   ]
 }
