@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T21:35:34Z",
+  "updated": "2026-12-29T22:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -687,6 +687,13 @@
       "title": "Уточнены локальные переходы ветви 7A5B и выбор VID",
       "result": "В configKeyboard проверка 1044 и 7a5b либо 0414 и 7a5b сходится к file 0x1065; затем сохраняется строка PID в 04000017, выбирается строка VID 0414 или 1044 в 04000018. При FeatureReportByteLength != 9 переход на file 0x2A5 минует присваивание LightBar handle; при равенстве сохраняется local 10 и устанавливается 0400000F=1. В этом локальном блоке нет проверки MI_03. Полный CFG, имена дополнительных полей и физическая совместимость не установлены.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL base file 0x278. File offsets: 0x102A blt.s -> 0x103F; 0x103D bge.s -> 0x1065; 0x1050 blt.s -> 0x10CC; 0x1063 blt.s -> 0x10CC; 0x106A stsfld 04000017; 0x1080 blt.s -> 0x108E; 0x1087/0x1093 stsfld 04000018; 0x10A1 bne.un -> 0x2A5; 0x10A8 stsfld 04000002; 0x10AE stsfld 0400000F. Уточнение файловых смещений F92: ldloc.s 12 начинается 0x1098, stsfld handle 0x10A8. Ручной локальный разбор, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md подтверждает иной PID 7A3F, не 7A5B."
+    },
+    {
+      "id": "F94",
+      "state": "code",
+      "title": "Точные FieldDef и сигнатура IndexOf в ветви LightBar",
+      "result": "Подтверждены 04000017=myPid2, 04000018=myVid2, 0400000F=isExistLightBar, 04000002=_deviceHandle_2022_bar. MemberRef 0A00001D имеет сигнатуру instance int32(string), parent TypeRef 01000027; это уточняет строковые проверки F93, не устанавливает MI_03 или физическую совместимость.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, Field rows file 0x704A/0x7050/0x701A/0x6FCC; #Strings base 0xAE38. MemberRef row 0x9AF0: parent coded 313, name 9679, blob 126; #Blob base 0xF3B4, bytes 04 20 01 08 0E (length 4, HASTHIS, one parameter, I4, STRING). Ручной CLR metadata, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1048,6 +1055,10 @@
     {
       "date": "2026-12-29",
       "text": "F93: уточнены локальные переходы ветви 7A5B, выбор VID и условие обхода присваивания handle; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F94: разрешены точные FieldDef и сигнатура IndexOf; физическая совместимость не установлена."
     }
   ],
   "next": [
@@ -1111,6 +1122,7 @@
     "F90: разрешить FieldDef 04000398/99/80 и MemberRef 0A00001D, декодировать строковые условия после HID caps и ветви присваивания LightBar; проверить MI_03.",
     "F91: разрешить владельца и сигнатуру IndexOf, декодировать операнды строковых проверок и переходы до присваивания LightBar; проверить MI_03.",
     "F92: проверить полный CFG ветви 7a5b, сигнатуру IndexOf и идентификацию MI/коллекции; проследить потребителей отдельного handle и семантику памяти.",
-    "F93: разрешить поля 04000017/18/0F, сигнатуру IndexOf и потребителей handle; проверить коллекции MI и семантику памяти."
+    "F93: разрешить поля 04000017/18/0F, сигнатуру IndexOf и потребителей handle; проверить коллекции MI и семантику памяти.",
+    "F94: разрешить TypeRef 01000027 и декодировать потребителей _deviceHandle_2022_bar/isExistLightBar; проверить MI и семантику памяти."
   ]
 }
