@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T12:35:34Z",
+  "updated": "2026-12-29T15:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -645,6 +645,13 @@
       "state": "code",
       "result": "Все десять файловых смещений F85 находятся внутри одного MethodDef 06000002 configKeyboard. В начальном последовательном CIL CreateFile возвращает значение в local 10; HidD_GetPreparsedData получает local 10 и адрес local 11, затем HidP_GetCaps получает local 11 и адрес local 12 (HIDP_CAPS). Это устанавливает происхождение локальных переменных; полный контрольный поток десяти ветвей и PID/MI ещё не подтверждены.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, MethodDef 06000002 RVA 0x206C, fat header file 0x26C, CIL start 0x278 size 6480, local signature 11000001. IL_01E4 call 06000029 CreateFile, IL_01E9 stloc.s 10; Последовательности около IL_0211 и IL_021B: ldloca.s 12; initobj 0200001F HIDP_CAPS; ldloc.s 11; ldloca.s 12; call 0600001F HidP_GetCaps; предшествует call 0600001B HidD_GetPreparsedData. F85 offsets relative to CIL start: 0xCCA, 0xD7D, 0xE30, 0xE9E, 0xF0C, 0xFBF, 0x16F2, 0x1773, 0x17F4, 0x1875. Прямой разбор PE/CLR и локальных последовательностей, dnfile/dncil отсутствуют; не полный декодер. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F88",
+      "title": "Кандидат включения 7A5B в отдельный список PID",
+      "state": "candidate",
+      "result": "В KeyboardModel2023.dll последовательность инициализации списка перед stsfld 0400043E содержит 37 шаблонов dup/ldc.i4/callvirt, включая 7A5A и 7A5B. Соседний список 0400043F содержит 7A3C, 7A3D, 7A3E. В configKeyboard имеются кандидаты чтения 0400043E с последующим вызовом 0A00001B. Это не доказывает выбор MI_03 или физическую совместимость.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, файловые смещения: 0x6523 dup ldc.i4 0x7A5A callvirt 0A00003E; 0x652E аналогично 0x7A5B; 0x664C stsfld 0400043E; 0x6656/0x6661/0x666C константы 7A3C/7A3D/7A3E; 0x6677 stsfld 0400043F. Кандидаты ldsfld 0400043E в configKeyboard: 0x3CF, 0x3FF. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Статический поиск байтов; dnfile/dncil отсутствуют, границы CIL и MemberRef не разрешены."
     }
   ],
   "commands": [
@@ -982,6 +989,10 @@
     {
       "date": "2026-12-29",
       "text": "F87: установлены границы тела configKeyboard и происхождение local 10/12; PID/MI и физическая совместимость не подтверждены."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F88: локализованы кандидаты 7A5A/7A5B в списке 0400043E; физической проверки нет."
     }
   ],
   "next": [
@@ -1039,6 +1050,7 @@
     "F84: проследить присваивания _deviceHandle_2022_bar 04000002 в GenericKeyBoard.configKeyboard 06000002 и использование myLightBarHandle 040002A4; проверить PID/MI.",
     "F85: разрешить FieldDef 04000108 и границы CIL десяти присваиваний 04000002, проверить PID/MI и происхождение local 10.",
     "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle.",
-    "F87: разрешить массивы VID/PID 0400043C–3F и условия переходов к десяти присваиваниям F85, проверить MI и полный CIL control flow."
+    "F87: разрешить массивы VID/PID 0400043C–3F и условия переходов к десяти присваиваниям F85, проверить MI и полный CIL control flow.",
+    "F88: разрешить имена FieldDef 0400043C–3F, MemberRef 0A00003E/1B и границы CIL инициализатора, затем проследить ветвь 7A5B до выбора handle LightBar и MI."
   ]
 }
