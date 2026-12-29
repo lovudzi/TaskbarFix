@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T09:35:35Z",
+  "updated": "2026-12-29T10:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -631,6 +631,13 @@
       "state": "candidate",
       "result": "Десять совпадений шаблона перед stsfld 04000002 содержат ldfld 04000108, ldc.i4.s 9, bne.un и ldloc.s 10. Возможен отбор отдельного handle по длине отчёта; назначение поля, границы CIL, PID и MI ещё не подтверждены. Два других совпадения имеют шаблон сброса через IntPtr.Zero.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, файловые смещения stsfld: 0xF42, 0xFF5, 0x10A8, 0x1116, 0x1184, 0x1237, 0x196A, 0x19EB, 0x1A6C, 0x1AED; общий шаблон 11 0C 7B 08 01 00 04 1F 09 40 [rel32] 11 0A 80 02 00 00 04. Сбросы-кандидаты 0x1BDF, 0x1C5B. Байтовый поиск, не декодированные границы CIL; dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md описывает 9-byte Feature Report для другого физически проверенного устройства 7A3F, не подтверждает 7A5B MI_03."
+    },
+    {
+      "id": "F86",
+      "title": "Разрешено поле длины Feature Report в F85",
+      "state": "code",
+      "result": "FieldDef 04000108 имеет имя FeatureReportByteLength; соседние поля 04000104–04000107 — Usage, UsagePage, InputReportByteLength, OutputReportByteLength. Это подтверждает назначение поля в метаданных, но не границы десяти кандидатов F85 и не привязку к 7A5B MI_03.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll SHA256 101a16056878bd4da99a40f21f55c7204c9161864de87084cd191c0c20209b05; CLR #~ FieldDef row 264 (0x108), file offset 0x75F0, flags 0x0006, #Blob index 1691. Прямой разбор PE/CLR таблиц, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md — длина 9 подтверждена для другого устройства 7A3F."
     }
   ],
   "commands": [
@@ -960,6 +967,10 @@
     {
       "date": "2026-12-29",
       "text": "F85: десять кандидатов отбора LightBar handle по значению 9; два кандидата сброса. Физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F86: разрешено имя FieldDef 04000108 FeatureReportByteLength; физической проверки нет."
     }
   ],
   "next": [
@@ -1015,6 +1026,7 @@
     "F82: разрешить ImplMap и FieldDef 040002A3, найти вызывающие GetLightEffect и GetLightEffectZoneRgb в DomainLogic, установить индексы ответа и выбор PID; не считать буфер доказательством успешного чтения.",
     "F83: разрешить MemberRef 0A000013 и MethodDef 06000002, владельцев трёх stfld и условия открытия HID, проверить PID и MI.",
     "F84: проследить присваивания _deviceHandle_2022_bar 04000002 в GenericKeyBoard.configKeyboard 06000002 и использование myLightBarHandle 040002A4; проверить PID/MI.",
-    "F85: разрешить FieldDef 04000108 и границы CIL десяти присваиваний 04000002, проверить PID/MI и происхождение local 10."
+    "F85: разрешить FieldDef 04000108 и границы CIL десяти присваиваний 04000002, проверить PID/MI и происхождение local 10.",
+    "F86: подтвердить границы CIL десяти кандидатов F85, владельца структуры caps и источник local 10; проследить PID/MI до открытия handle."
   ]
 }
