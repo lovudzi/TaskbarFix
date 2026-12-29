@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28T19:35:35Z",
+  "updated": "2026-12-29T03:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -582,6 +582,13 @@
       "state": "code",
       "result": "MemberRef 0A000075 разрешен как KeyboardModel.IteKeyBoard.GetByteInByteArray. Это подтверждает имя ссылки, но не границы вызовов F77, семантику индекса, enum или привязку к PID 7A5B.",
       "evidence": "28.12.2026 UTC; KeyboardDomainLogic2023.dll, CLR #~ MemberRef RID 117, MemberRefParent 0x0089 (TypeRef RID 17, 01000011), namespace KeyboardModel, type IteKeyBoard, ResolutionScope 0x000A. Прямой разбор PE/CLR metadata; dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
+    },
+    {
+      "id": "F79",
+      "title": "GetByteInByteArray читает общий массив по индексу",
+      "state": "code",
+      "result": "Метод экземпляра возвращает unsigned byte по int32 индексу из статического поля 040002A6; собственных проверок PID, enum или индекса нет (ldelem.u1 выполняет штатную проверку границ CLR). Происхождение массива и связь с HID пока не установлены.",
+      "evidence": "29.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000066 RVA 0x4BC6, signature blob 20 01 05 08; CIL 8 bytes: IL_0000 ldsfld 040002A6; IL_0005 ldarg.1; IL_0006 ldelem.u1; IL_0007 ret. Прямой разбор PE/CLR, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904."
     }
   ],
   "commands": [
@@ -883,6 +890,10 @@
     {
       "date": "2026-12-28",
       "text": "F78: разрешен MemberRef 0A000075 как GetByteInByteArray; физической проверки нет."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "F79: разрешены сигнатура и тело GetByteInByteArray; чтение статического массива по индексу. Физических тестов нет."
     }
   ],
   "next": [
@@ -931,6 +942,7 @@
     "F75: разрешить MethodDef/FieldDef по найденным строкам выбора типа LightBar, декодировать UpdateLightBarType и проверить числовые PID/enum и источник areaIndex.",
     "F76: найти call к 0600003F и stsfld 04000029/2A/2B, подтвердить границы инструкций и источник значений enum/PID; не считать getter аппаратной проверкой.",
     "F77: разрешить MemberRef 0A000075, сопоставить 16 файловых смещений с MethodDef и границами CIL, проверить источник enum и PID.",
-    "F78: разрешить сигнатуру и MethodDef GetByteInByteArray, проверить границы CIL кандидатов F77 и происхождение массива; не считать имя доказательством PID или enum."
+    "F78: разрешить сигнатуру и MethodDef GetByteInByteArray, проверить границы CIL кандидатов F77 и происхождение массива; не считать имя доказательством PID или enum.",
+    "F79: разрешить FieldDef 040002A6 и его присваивания, проследить происхождение массива до HID чтения и проверить границы вызовов F77; не считать индекс доказательством PID или enum."
   ]
 }
