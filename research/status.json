@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T22:35:34Z",
+  "updated": "2026-12-30T00:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -694,6 +694,13 @@
       "title": "Точные FieldDef и сигнатура IndexOf в ветви LightBar",
       "result": "Подтверждены 04000017=myPid2, 04000018=myVid2, 0400000F=isExistLightBar, 04000002=_deviceHandle_2022_bar. MemberRef 0A00001D имеет сигнатуру instance int32(string), parent TypeRef 01000027; это уточняет строковые проверки F93, не устанавливает MI_03 или физическую совместимость.",
       "evidence": "29.12.2026 UTC; KeyboardModel2023.dll, Field rows file 0x704A/0x7050/0x701A/0x6FCC; #Strings base 0xAE38. MemberRef row 0x9AF0: parent coded 313, name 9679, blob 126; #Blob base 0xF3B4, bytes 04 20 01 08 0E (length 4, HASTHIS, one parameter, I4, STRING). Ручной CLR metadata, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 29.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F95",
+      "state": "code",
+      "title": "Разрешён System.String и полностью декодирован getter LightBar",
+      "result": "TypeRef 01000027 = System.String; getLightBar (06000003) состоит исключительно из ldsfld 04000002 и ret. Getter не выполняет дополнительной фильтрации MI, проверки дескриптора или обращения к HID. Уточняет F94 и F84; физическая совместимость не установлена.",
+      "evidence": "30.12.2026 UTC; KeyboardModel2023.dll, TypeRef row file 0x69A2: 06 00 8E 27 EF 2A, #Strings base 0xAE38, name String, namespace System. MethodDef row 0x8986 RVA 0x39C8; tiny header file 0x1BC8=1A (6 bytes CIL), IL_0000 ldsfld 04000002, IL_0005 ret. Ручной разбор CLR/CIL, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1059,6 +1066,10 @@
     {
       "date": "2026-12-29",
       "text": "F94: разрешены точные FieldDef и сигнатура IndexOf; физическая совместимость не установлена."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F95: разрешён System.String и полностью декодирован getter LightBar; MI не проверяется в getter."
     }
   ],
   "next": [
@@ -1123,6 +1134,7 @@
     "F91: разрешить владельца и сигнатуру IndexOf, декодировать операнды строковых проверок и переходы до присваивания LightBar; проверить MI_03.",
     "F92: проверить полный CFG ветви 7a5b, сигнатуру IndexOf и идентификацию MI/коллекции; проследить потребителей отдельного handle и семантику памяти.",
     "F93: разрешить поля 04000017/18/0F, сигнатуру IndexOf и потребителей handle; проверить коллекции MI и семантику памяти.",
-    "F94: разрешить TypeRef 01000027 и декодировать потребителей _deviceHandle_2022_bar/isExistLightBar; проверить MI и семантику памяти."
+    "F94: разрешить TypeRef 01000027 и декодировать потребителей _deviceHandle_2022_bar/isExistLightBar; проверить MI и семантику памяти.",
+    "F95: декодировать потребителей myLightBarHandle 040002A4 до HID API и проверить семантику памяти; getter не фильтрует MI."
   ]
 }
