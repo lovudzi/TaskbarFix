@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T04:36:07Z",
+  "updated": "2026-12-30T05:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -722,6 +722,13 @@
       "title": "Подтверждён внешний вызов checkLightBar из ExistLightBar",
       "result": "KeyboardDomainLogic2023.dll: ExistLightBar возвращает false при null объекта, иначе возвращает результат IteKeyBoard.checkLightBar. В теле нет повторного открытия HID или проверки MI; это не подтверждает физическую доступность.",
       "evidence": "30.12.2026 UTC; djnn.zip SHA256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; KeyboardDomainLogic2023.dll SHA256 6377afd02ddb10ded0f0cf01580996b96eec0de2242a113000c6862183fae62d. MemberRef 0A00001A, TypeRef 01000011 KeyboardModel.IteKeyBoard, signature blob 0x22: 03 20 00 02 (instance bool()). MethodDef 06000003 ExistLightBar RVA 0x21AE, CIL start file 0x3AF, length 20. IL_0000 ldsfld 04000001; IL_0005 brfalse.s IL_0012; IL_0007 ldsfld 04000001; IL_000C callvirt 0A00001A (file 0x3BB); IL_0011 ret; IL_0012 ldc.i4.0; IL_0013 ret. Ручной разбор CLR/CIL, dnfile/dncil недоступны. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F, не 7A5B."
+    },
+    {
+      "id": "F99",
+      "state": "candidate",
+      "title": "Кандидаты жизненного цикла объекта IteKeyBoard",
+      "result": "В .text найдены четыре совпадения stsfld 04000001: перед первым newobj 0A000013, перед вторым и четвертым ldnull, перед третьим ldsfld 04000021. Это кандидаты создания, сброса и замены объекта, не доказательство повторного открытия HID. Прямых байтовых шаблонов call/callvirt 06000003 в сборке нет.",
+      "evidence": "30.12.2026 UTC; KeyboardDomainLogic2023.dll, файловые смещения 0x26A, 0x303, 0x375, 0x29C1; предшествующие последовательности 73 13 00 00 0A; 14; 7E 21 00 00 04; 14 соответственно. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904 совпал. Байтовый поиск, границы CIL и владельцы MethodDef не подтверждены; dnfile/dncil отсутствуют. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md описывает повторное обнаружение 7A3F, не 7A5B."
     }
   ],
   "commands": [
@@ -1103,6 +1110,10 @@
     {
       "date": "2026-12-30",
       "text": "F98: разрешён внешний MemberRef checkLightBar и полностью декодирован ExistLightBar; повторное открытие HID в этом методе отсутствует. Физических тестов нет."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F99: четыре кандидата присваивания статического объекта; повторное открытие HID не доказано."
     }
   ],
   "next": [
@@ -1171,6 +1182,7 @@
     "F95: декодировать потребителей myLightBarHandle 040002A4 до HID API и проверить семантику памяти; getter не фильтрует MI.",
     "F96: проследить потребителей checkLightBar и обработку отключения/повторного подключения; проверить семантику памяти и MI, не считать ненулевой handle доказательством доступности.",
     "F97: разрешить MemberRef checkLightBar в KeyboardDomainLogic2023.dll, найти вызывающие MethodDef и ветви повторного подключения; проверить MI и семантику памяти.",
-    "F98: найти потребителей ExistLightBar 06000003 и присваивания статического поля 04000001; проверить жизненный цикл объекта, повторное открытие HID, MI и семантику памяти."
+    "F98: найти потребителей ExistLightBar 06000003 и присваивания статического поля 04000001; проверить жизненный цикл объекта, повторное открытие HID, MI и семантику памяти.",
+    "F99: сопоставить четыре смещения с MethodDef RVA и границами CIL, разрешить 0A000013/14 и 04000021, проверить закрытие и повторное открытие HID."
   ]
 }
