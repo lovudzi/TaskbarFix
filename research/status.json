@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T10:35:35Z",
+  "updated": "2026-12-30T12:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -757,6 +757,13 @@
       "title": "Локализованы CLR имена освобождения ресурсов",
       "result": "В обеих сборках найдены CloseHandle, Dispose и HidD_FreePreparsedData в куче #Strings. Это кандидаты для разрешения MethodDef/MemberRef/ImplMap, не доказательство вызова, закрытия LightBar или порядка освобождения.",
       "evidence": "30.12.2026 UTC; KeyboardModel2023.dll #Strings base 0xAE38: CloseHandle file 0xCCCC heap 0x1E94; Dispose 0xD021/0x21E9; HidD_FreePreparsedData 0xC588/0x1750. KeyboardDomainLogic2023.dll #Strings base 0x18ECC: CloseHandle 0x1A4D2/0x1606; Dispose 0x1A987/0x1ABB; HidD_FreePreparsedData 0x198AC/0x9E0. Проверены заголовки потоков CLR и границы #Strings, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F104",
+      "state": "code",
+      "title": "Разрешены MethodDef и MemberRef освобождения ресурсов",
+      "result": "В обеих сборках CloseHandle и HidD_FreePreparsedData имеют MethodDef с RVA=0; Dispose представлен внешними MemberRef, а в DomainLogic также двумя MethodDef с ненулевыми RVA. Это подтверждает декларации, но не вызовы или порядок закрытия LightBar.",
+      "evidence": "30.12.2026 UTC, статический разбор таблиц #~ и #Strings. KeyboardModel2023.dll: CloseHandle 0600002A/3D/41, HidD_FreePreparsedData 06000039 (RVA=0); Dispose MemberRef 0A000020/2E. KeyboardDomainLogic2023.dll: CloseHandle 0600013B/14E/153, HidD_FreePreparsedData 0600014A (RVA=0); Dispose 060000F7 RVA 0xF1F9, 060000F8 RVA 0xF226, MemberRef 0A00004B. dnfile/dncil недоступны; ручной разбор метаданных. Внешняя сверка https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F, не 7A5B."
     }
   ],
   "commands": [
@@ -1158,6 +1165,10 @@
     {
       "date": "2026-12-30",
       "text": "F103: локализованы шесть имен освобождения ресурсов в #Strings двух сборок; вызовы и физическая проверка отсутствуют."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F104: разрешены MethodDef/MemberRef освобождения ресурсов; вызовы и физическая проверка не установлены."
     }
   ],
   "next": [
@@ -1231,6 +1242,7 @@
     "F100: разрешить MemberRef 0A000013/14/15 и проверить тела конструктора и инициализации в Model, закрытие старого HID и привязку MI_03.",
     "F101: исследовать тела IteKeyBoard::.ctor, isExistKeyBoard и GenericKeyBoard::configKeyboard до открытия/закрытия HID; проверить MI_03 и семантику памяти.",
     "F102: найти CloseHandle/Dispose и вызывающие методы перед clearHandles, проверить жизненный цикл HID и MI_03; не считать обнуление закрытием.",
-    "F103: разрешить MethodDef/MemberRef/ImplMap по индексам #Strings CloseHandle/Dispose/HidD_FreePreparsedData, проверить вызовы и порядок относительно clearHandles; не считать освобождение preparsed data закрытием HID."
+    "F103: разрешить MethodDef/MemberRef/ImplMap по индексам #Strings CloseHandle/Dispose/HidD_FreePreparsedData, проверить вызовы и порядок относительно clearHandles; не считать освобождение preparsed data закрытием HID.",
+    "F104: разрешить ImplMap для CloseHandle и HidD_FreePreparsedData, декодировать Dispose и вызывающие CIL, проверить порядок относительно clearHandles и отдельного LightBar handle."
   ]
 }
