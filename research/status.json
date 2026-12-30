@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T00:35:35Z",
+  "updated": "2026-12-30T01:36:25.680Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -701,6 +701,13 @@
       "title": "Разрешён System.String и полностью декодирован getter LightBar",
       "result": "TypeRef 01000027 = System.String; getLightBar (06000003) состоит исключительно из ldsfld 04000002 и ret. Getter не выполняет дополнительной фильтрации MI, проверки дескриптора или обращения к HID. Уточняет F94 и F84; физическая совместимость не установлена.",
       "evidence": "30.12.2026 UTC; KeyboardModel2023.dll, TypeRef row file 0x69A2: 06 00 8E 27 EF 2A, #Strings base 0xAE38, name String, namespace System. MethodDef row 0x8986 RVA 0x39C8; tiny header file 0x1BC8=1A (6 bytes CIL), IL_0000 ldsfld 04000002, IL_0005 ret. Ручной разбор CLR/CIL, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F96",
+      "state": "code",
+      "title": "checkLightBar проверяет только ненулевой handle",
+      "result": "IteKeyBoard.checkLightBar (06000057) сравнивает myLightBarHandle (040002A4) с System.IntPtr.Zero через op_Equality; возвращает false при равенстве, true иначе. Не выполняет HID API, проверку MI, повторное перечисление или проверку ответа устройства. Ненулевой handle не доказывает актуальность подключения или физическую совместимость.",
+      "evidence": "30.12.2026 UTC; KeyboardModel2023.dll MethodDef row file 0x8E1E, RVA 0x45FD, tiny header 0x27FD=5A, CIL 22 bytes: IL_0000 ldarg.0, 0001 ldfld 040002A4, 0006 ldsfld 0A000013, 000B call 0A000022, 0010 brfalse.s 0014, 0012 ldc.i4.0, 0013 ret, 0014 ldc.i4.1, 0015 ret. MemberRef row 0x9B0E parent 273 (TypeRef 01000022 System.IntPtr), op_Equality, signature 00 02 02 18 18. Ручной CLR/CIL, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1070,6 +1077,10 @@
     {
       "date": "2026-12-30",
       "text": "F95: разрешён System.String и полностью декодирован getter LightBar; MI не проверяется в getter."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F96: checkLightBar проверяет только ненулевой handle, не состояние устройства."
     }
   ],
   "next": [
@@ -1135,6 +1146,7 @@
     "F92: проверить полный CFG ветви 7a5b, сигнатуру IndexOf и идентификацию MI/коллекции; проследить потребителей отдельного handle и семантику памяти.",
     "F93: разрешить поля 04000017/18/0F, сигнатуру IndexOf и потребителей handle; проверить коллекции MI и семантику памяти.",
     "F94: разрешить TypeRef 01000027 и декодировать потребителей _deviceHandle_2022_bar/isExistLightBar; проверить MI и семантику памяти.",
-    "F95: декодировать потребителей myLightBarHandle 040002A4 до HID API и проверить семантику памяти; getter не фильтрует MI."
+    "F95: декодировать потребителей myLightBarHandle 040002A4 до HID API и проверить семантику памяти; getter не фильтрует MI.",
+    "F96: проследить потребителей checkLightBar и обработку отключения/повторного подключения; проверить семантику памяти и MI, не считать ненулевой handle доказательством доступности."
   ]
 }
