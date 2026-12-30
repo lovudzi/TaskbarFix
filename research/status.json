@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T03:35:34Z",
+  "updated": "2026-12-30T04:36:07Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -715,6 +715,13 @@
       "title": "Внешний кандидат потребителя checkLightBar",
       "result": "В KeyboardDomainLogic2023.dll обнаружено точное имя checkLightBar; в KeyboardModel2023.dll отсутствуют байтовые последовательности call/callvirt с локальным MethodDef 06000057. Это ориентир для разрешения внешнего MemberRef, не доказательство вызова или обработки отключения.",
       "evidence": "30.12.2026 UTC; djnn.zip SHA256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. KeyboardDomainLogic2023.dll file 0x1BD45 и KeyboardModel2023.dll file 0xDDA8: ASCII checkLightBar с нулевым терминатором. Поиск 28 57 00 00 06 и 6F 57 00 00 06 во всём KeyboardModel2023.dll: 0 совпадений. Границы CIL и внешний MemberRef не разрешены; dnfile/dncil недоступны. Внешняя сверка https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md 30.12.2026 относится к 7A3F."
+    },
+    {
+      "id": "F98",
+      "state": "code",
+      "title": "Подтверждён внешний вызов checkLightBar из ExistLightBar",
+      "result": "KeyboardDomainLogic2023.dll: ExistLightBar возвращает false при null объекта, иначе возвращает результат IteKeyBoard.checkLightBar. В теле нет повторного открытия HID или проверки MI; это не подтверждает физическую доступность.",
+      "evidence": "30.12.2026 UTC; djnn.zip SHA256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; KeyboardDomainLogic2023.dll SHA256 6377afd02ddb10ded0f0cf01580996b96eec0de2242a113000c6862183fae62d. MemberRef 0A00001A, TypeRef 01000011 KeyboardModel.IteKeyBoard, signature blob 0x22: 03 20 00 02 (instance bool()). MethodDef 06000003 ExistLightBar RVA 0x21AE, CIL start file 0x3AF, length 20. IL_0000 ldsfld 04000001; IL_0005 brfalse.s IL_0012; IL_0007 ldsfld 04000001; IL_000C callvirt 0A00001A (file 0x3BB); IL_0011 ret; IL_0012 ldc.i4.0; IL_0013 ret. Ручной разбор CLR/CIL, dnfile/dncil недоступны. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F, не 7A5B."
     }
   ],
   "commands": [
@@ -1092,6 +1099,10 @@
     {
       "date": "2026-12-30",
       "text": "F97: найден внешний строковый кандидат checkLightBar и отрицательный поиск локальных прямых вызовов; физической проверки нет."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F98: разрешён внешний MemberRef checkLightBar и полностью декодирован ExistLightBar; повторное открытие HID в этом методе отсутствует. Физических тестов нет."
     }
   ],
   "next": [
@@ -1159,6 +1170,7 @@
     "F94: разрешить TypeRef 01000027 и декодировать потребителей _deviceHandle_2022_bar/isExistLightBar; проверить MI и семантику памяти.",
     "F95: декодировать потребителей myLightBarHandle 040002A4 до HID API и проверить семантику памяти; getter не фильтрует MI.",
     "F96: проследить потребителей checkLightBar и обработку отключения/повторного подключения; проверить семантику памяти и MI, не считать ненулевой handle доказательством доступности.",
-    "F97: разрешить MemberRef checkLightBar в KeyboardDomainLogic2023.dll, найти вызывающие MethodDef и ветви повторного подключения; проверить MI и семантику памяти."
+    "F97: разрешить MemberRef checkLightBar в KeyboardDomainLogic2023.dll, найти вызывающие MethodDef и ветви повторного подключения; проверить MI и семантику памяти.",
+    "F98: найти потребителей ExistLightBar 06000003 и присваивания статического поля 04000001; проверить жизненный цикл объекта, повторное открытие HID, MI и семантику памяти."
   ]
 }
