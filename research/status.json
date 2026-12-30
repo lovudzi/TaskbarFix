@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T09:35:34Z",
+  "updated": "2026-12-30T10:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -750,6 +750,13 @@
       "title": "clearHandles обнуляет поля без закрытия HID",
       "result": "GenericKeyBoard.clearHandles только присваивает IntPtr.Zero двум статическим полям 04000001 и 04000002; вызовов закрытия дескрипторов в теле нет. IteKeyBoard.isExistKeyBoard возвращает true только при ненулевом myKeyboardHandle и установленном isExistIte. Это не проверка LightBar. Утечка дескрипторов не доказана: закрытие может происходить в другом методе.",
       "evidence": "30.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000004 RVA 0x39CF tiny CIL 21 bytes: IL_0000 ldsfld 0A000013, IL_0005 stsfld 04000001, IL_000A ldsfld 0A000013, IL_000F stsfld 04000002, IL_0014 ret. MethodDef 06000056 RVA 0x45DD CIL 31 bytes: IL_0001 ldfld 040002A3, IL_0006 ldsfld 0A000013, IL_000B call 0A000022, IL_0010 brfalse.s, IL_0014 ldsfld 0400000D (isExistIte), IL_0019 brtrue.s. Ручной разбор PE/CLR, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026: https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F103",
+      "state": "candidate",
+      "title": "Локализованы CLR имена освобождения ресурсов",
+      "result": "В обеих сборках найдены CloseHandle, Dispose и HidD_FreePreparsedData в куче #Strings. Это кандидаты для разрешения MethodDef/MemberRef/ImplMap, не доказательство вызова, закрытия LightBar или порядка освобождения.",
+      "evidence": "30.12.2026 UTC; KeyboardModel2023.dll #Strings base 0xAE38: CloseHandle file 0xCCCC heap 0x1E94; Dispose 0xD021/0x21E9; HidD_FreePreparsedData 0xC588/0x1750. KeyboardDomainLogic2023.dll #Strings base 0x18ECC: CloseHandle 0x1A4D2/0x1606; Dispose 0x1A987/0x1ABB; HidD_FreePreparsedData 0x198AC/0x9E0. Проверены заголовки потоков CLR и границы #Strings, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 30.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1147,6 +1154,10 @@
     {
       "date": "2026-12-30",
       "text": "F102: clearHandles обнуляет два статических поля без вызова закрытия; isExistKeyBoard проверяет keyboard handle и isExistIte."
+    },
+    {
+      "date": "2026-12-30",
+      "text": "F103: локализованы шесть имен освобождения ресурсов в #Strings двух сборок; вызовы и физическая проверка отсутствуют."
     }
   ],
   "next": [
@@ -1219,6 +1230,7 @@
     "F99: сопоставить четыре смещения с MethodDef RVA и границами CIL, разрешить 0A000013/14 и 04000021, проверить закрытие и повторное открытие HID.",
     "F100: разрешить MemberRef 0A000013/14/15 и проверить тела конструктора и инициализации в Model, закрытие старого HID и привязку MI_03.",
     "F101: исследовать тела IteKeyBoard::.ctor, isExistKeyBoard и GenericKeyBoard::configKeyboard до открытия/закрытия HID; проверить MI_03 и семантику памяти.",
-    "F102: найти CloseHandle/Dispose и вызывающие методы перед clearHandles, проверить жизненный цикл HID и MI_03; не считать обнуление закрытием."
+    "F102: найти CloseHandle/Dispose и вызывающие методы перед clearHandles, проверить жизненный цикл HID и MI_03; не считать обнуление закрытием.",
+    "F103: разрешить MethodDef/MemberRef/ImplMap по индексам #Strings CloseHandle/Dispose/HidD_FreePreparsedData, проверить вызовы и порядок относительно clearHandles; не считать освобождение preparsed data закрытием HID."
   ]
 }
