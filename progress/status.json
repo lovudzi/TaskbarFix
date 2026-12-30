@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-26T09:22:18Z",
+  "updated": "2026-12-30T11:22:18Z",
   "revision": "2.2.0 R12",
   "commit": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
   "branch": "taskbarfix-r12-strip-effects",
@@ -1334,6 +1334,11 @@
   },
   "history": [
     {
+      "revision": "Crystal R8.7.7.4 — отдельная сборка XAML, ожидает аудита",
+      "date": "2026-12-30",
+      "summary": "Три новых коммита crystal-native-ci-r4 после 6db094086e8c0a6bba352bcf3ecdeaaa1be64834: 78101465e2fa90633226fe7989025dabbd900dd1 (CI 52717230756 failure), e65892820a0b8e466ea99f86f27fd1729b1076c4 (CI 52717490559 success), 60160427827f47e0cd21780f0b45f2d405fe0be4 (CI 52718855821 success, 09:14:41 UTC). Compare: только .github/workflows/crystal-windows.yml (+29/-9). Название последнего коммита заявляет исправление predecessor lease и delayed native subscription handshake. Прочитан workflow и шаги CI: tap-final успешно компилирует CrystalShellTap_R8774.dll x64 и выполняет CrystalXamlBindingTest, CrystalClassTest, CrystalIntentLeaseTest, CrystalVisibilityTest, CrystalTapAttachTest и CrystalDispatcherLab; native и search skipped. Артефакт 18228030601 Crystal-R8774-TapFinal, 3076319 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/52718855821. Встроенный ZIP и отчёты артефакта не аудированы, количество отдельных проверок неизвестно. Физическая активация, DWM, визуал, мерцание, RGB и интеграция не подтверждены. main и R4–R14 без новых SHA относительно известных; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены."
+    },
+    {
       "revision": "Crystal R8.7.7.2 — отдельная сборка Search, ожидает аудита",
       "date": "2026-12-26",
       "summary": "Один новый коммит crystal-native-ci-r4: 6db094086e8c0a6bba352bcf3ecdeaaa1be64834; compare с 260de3488a089dd4cd8b2808c723db458efa06af: только .github/workflows/crystal-windows.yml (+22/-13). Название коммита заявляет проверку владения стилем WebView2 и восстановления. CI 51917140917 success, 26.12.2026 07:45:08 UTC, job search 160515577462; native и tap-final skipped. Прочитаны workflow и журнал: MSVC x64 CrystalSearchTap_R8772.dll и CrystalSearchWorker_R8772.exe; SearchTest PASS (reopen gate, denial isolation, retained intent lifetime; scope, approved origins, class factory; optical geometry publication, interrupted-write recovery); проверка worker без родителя успешна; SearchRootLab PASS (реальная замена XAML brush в лаборатории, восстановление шаблона, отклонение чужого root); SearchDomLab PASS (real WebView2 controller transparency, native CSS lifecycle, result replacement, click, restore and route scope), не SKIP. Добавлен успешный шаг сбора .NET Framework 4.8 reference assemblies для будущей сборки установщика; сам установщик этим шагом не собран. Артефакт 17900570009 Crystal-R8772-Search, 3195123 байт. https://github.com/lovudzi/TaskbarFix/actions/runs/51917140917. Встроенный ZIP и содержимое артефакта не аудированы, отдельное доказательство владения стилем по исходникам отсутствует. Штатный Win+S, DWM, панель задач, мерцание, RGB и интеграция не подтверждены. main и R4–R14 без новых SHA относительно известных; релизы v2.2.0/v2.1.0, issues 0. Оценки и tests R12 сохранены, новые тесты отдельной ревизии записаны в history."
@@ -1476,6 +1481,6 @@
     "taskbarfix-r11-strip-protocol": "248b396d91d96d5de059b4e6498f3b5f2dc29a83",
     "taskbarfix-r12-strip-effects": "ac3e4a3e31b2f8cfeac40c978430de8c62eb11fb",
     "taskbarfix-r13-rgb-interface": "f92cdb49dbd8497af38802a2c70e41a5153e8aa7",
-    "crystal-native-ci-r4": "6db094086e8c0a6bba352bcf3ecdeaaa1be64834"
+    "crystal-native-ci-r4": "60160427827f47e0cd21780f0b45f2d405fe0be4"
   }
 }
