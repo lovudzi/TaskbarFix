@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30T13:35:35Z",
+  "updated": "2026-12-31T03:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -771,6 +771,13 @@
       "title": "Декодированы две перегрузки Dispose",
       "result": "Dispose без аргументов вызывает Dispose(true), затем внешний MemberRef. Dispose(bool) проверяет поле 0400006C, при true вызывает 060000ED и внешний 0A0000DC с двумя полями; затем устанавливает флаг. Прямых вызовов известных CloseHandle в этих двух телах нет; принадлежность ресурсов LightBar не установлена.",
       "evidence": "30.12.2026 UTC; KeyboardDomainLogic2023.dll, SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. 060000F7 RVA F1F9 file D3F9 tiny header B2, 44 bytes CIL: IL_0001 ldfld 0400006C; IL_0006 brfalse.s IL_0009; IL_0009 ldarg.1; IL_000A brfalse.s IL_0024; IL_000E call 060000ED; IL_0014 ldfld 04000067; IL_001A ldfld 04000066; IL_001F callvirt 0A0000DC; IL_0026 stfld 0400006C; IL_002B ret. 060000F8 RVA F226 file D426 tiny header 3A, 14 bytes: IL_0002 call 060000F7; IL_0008 call 0A0000DD; IL_000D ret. Ручной разбор CIL, dnfile/dncil отсутствуют. Внешняя сверка 30.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F106",
+      "state": "code",
+      "title": "Dispose F105 принадлежит менеджеру горячих клавиш WPF, а не LightBar",
+      "result": "Обе перегрузки принадлежат KeyboardDomainLogic.HotKeyManagerWpf. Поля hook, hwndSource, disposed и вызовы HwndSource.RemoveHook, GC.SuppressFinalize показывают очистку WPF hook; этот маршрут не является доказательством закрытия HID LightBar. Метод 060000ED называется set_SuppressException.",
+      "evidence": "31.12.2026 UTC; KeyboardDomainLogic2023.dll, архив SHA256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Ручной разбор #~/#Strings: TypeDef 02000008 MethodList 234..250 (включает 060000F7/F8); FieldDef 04000066 hook, 04000067 hwndSource, 0400006C disposed; MethodDef 060000ED RVA EDD3 set_SuppressException; MemberRef 0A0000DC System.Windows.Interop.HwndSource.RemoveHook, 0A0000DD System.GC.SuppressFinalize. Связь с IL_001F F7 и IL_0008 F8 из F105. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md по 7A3F не подтверждает 7A5B."
     }
   ],
   "commands": [
@@ -1180,6 +1187,10 @@
     {
       "date": "2026-12-30",
       "text": "F105: декодированы два тела Dispose; прямое закрытие LightBar не установлено."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F106: исключён маршрут Dispose HotKeyManagerWpf из доказательств закрытия HID."
     }
   ],
   "next": [
@@ -1255,6 +1266,7 @@
     "F102: найти CloseHandle/Dispose и вызывающие методы перед clearHandles, проверить жизненный цикл HID и MI_03; не считать обнуление закрытием.",
     "F103: разрешить MethodDef/MemberRef/ImplMap по индексам #Strings CloseHandle/Dispose/HidD_FreePreparsedData, проверить вызовы и порядок относительно clearHandles; не считать освобождение preparsed data закрытием HID.",
     "F104: разрешить ImplMap для CloseHandle и HidD_FreePreparsedData, декодировать Dispose и вызывающие CIL, проверить порядок относительно clearHandles и отдельного LightBar handle.",
-    "F105: разрешить владельца Dispose, поля 04000066/67/6C, MethodDef 060000ED и MemberRef 0A0000DC/DD; отдельно проверить ImplMap CloseHandle и связь с LightBar."
+    "F105: разрешить владельца Dispose, поля 04000066/67/6C, MethodDef 060000ED и MemberRef 0A0000DC/DD; отдельно проверить ImplMap CloseHandle и связь с LightBar.",
+    "F106: искать реальные CIL call к CloseHandle в KeyboardModel2023 и сопоставить с _deviceHandle_2022_bar; не продолжать ветку HotKeyManagerWpf."
   ]
 }
