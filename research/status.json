@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T05:35:34Z",
+  "updated": "2026-12-31T06:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -785,6 +785,13 @@
       "title": "Четыре кандидата вызова CloseHandle в Model",
       "result": "Байтовый поиск call 0600002A обнаружил четыре места с предшествующим ldloc.s 10 и последующим pop. Для 0600003D/41 точных последовательностей call нет. Это кандидаты, пока не проверены границы CIL и принадлежность local 10; закрытие сохранённого LightBar handle не доказано.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll file offsets 0x171A, 0x1B33, 0x1B53, 0x1B73: 11 0A 28 2A 00 00 06 26. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; dnfile/dncil недоступны. Внешняя сверка https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F108",
+      "state": "code",
+      "title": "Локальные ветви CloseHandle возвращаются к перечислению HID",
+      "result": "Четыре локально декодированные последовательности F107 находятся в configKeyboard и передают local 10 (результат CreateFile по F87), отбрасывают результат CloseHandle и переходят к одной цели IL_002D. В трех последних блоках перед вызовом имеется условный ble.un.s +13, пропускающий закрытие и переход. Это не доказывает закрытие ранее сохраненного LightBar handle при повторной инициализации; полный CFG не проверен.",
+      "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL start file 0x278; call 0600002A IL_14A2, IL_18BB, IL_18DB, IL_18FB; каждый ldloc.s 10, call, pop, br IL_002D (file 0x2A5), относительные смещения br -5248/-6297/-6329/-6361 соответственно (проверять по байтам 80 EB FF FF / 67 E7 FF FF / 47 E7 FF FF / 27 E7 FF FF). Ручной локальный разбор, не полный декодер; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1202,6 +1209,10 @@
     {
       "date": "2026-12-31",
       "text": "F107: четыре кандидата call CloseHandle в Model, без подтверждения закрытия LightBar."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F108: локально декодированы четыре ветви CloseHandle с общей целью и аргументом local 10; закрытие сохраненного LightBar не доказано."
     }
   ],
   "next": [
@@ -1279,6 +1290,7 @@
     "F104: разрешить ImplMap для CloseHandle и HidD_FreePreparsedData, декодировать Dispose и вызывающие CIL, проверить порядок относительно clearHandles и отдельного LightBar handle.",
     "F105: разрешить владельца Dispose, поля 04000066/67/6C, MethodDef 060000ED и MemberRef 0A0000DC/DD; отдельно проверить ImplMap CloseHandle и связь с LightBar.",
     "F106: искать реальные CIL call к CloseHandle в KeyboardModel2023 и сопоставить с _deviceHandle_2022_bar; не продолжать ветку HotKeyManagerWpf.",
-    "F107: подтвердить границы CIL четырёх кандидатов CloseHandle, проверить CFG и источник local 10 относительно сохранённого _deviceHandle_2022_bar."
+    "F107: подтвердить границы CIL четырёх кандидатов CloseHandle, проверить CFG и источник local 10 относительно сохранённого _deviceHandle_2022_bar.",
+    "F108: проверить цель IL_002D и достижимость ветвей CloseHandle, разрешить строки 70000181/195/19F и проверить, закрывается ли ранее сохраненный LightBar handle перед clearHandles."
   ]
 }
