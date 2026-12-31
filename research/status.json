@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T18:35:35Z",
+  "updated": "2026-12-31T23:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -841,6 +841,13 @@
       "title": "Подтверждены границы внутренних вызовов clearHandles и getLightBar",
       "result": "IteKeyBoard.configKeyboard (06000055), tiny CIL 36 байт: IL_0001 вызывает clearHandles, IL_0008 вызывает GenericKeyBoard.configKeyboard, IL_000D сохраняет keyboard handle, IL_0014 вызывает getLightBar, IL_0019 сохраняет LightBar handle. Уточнение F84: точные границы и отсутствие проверки/закрытия в самой обёртке до обнуления; закрытие в других методах не исключено.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000055 RVA 0x45B8, file 0x27B8, tiny header 0x92; call 06000004 file 0x27BA, call 06000003 file 0x27CD. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Ручной CIL, dnfile/dncil недоступны. Внешняя сверка 31.12.2026: https://download.gigabyte.com/FileList/Manual/VE_ControlCenter_QSG_Manual_v1.1.pdf — синхронизация AORUS, не семантика памяти 7A5B."
+    },
+    {
+      "id": "F116",
+      "state": "code",
+      "title": "IteKeyBoard.configKeyboard возвращает IntPtr.Zero независимо от сохраненных handle",
+      "result": "Уточнение F115: после сохранения myLightBarHandle метод безусловно загружает System.IntPtr.Zero и возвращает его. Возвращаемое значение обертки не отражает успешность открытия клавиатуры или LightBar. Прямых байтовых кандидатов call/callvirt 06000055 внутри DLL не найдено; интерфейсный или внешний dispatch не исключен.",
+      "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000055 RVA 0x45B8, file 0x27B8 tiny header 0x92, IL_001E ldsfld 0A000013 (file 0x27D7), IL_0023 ret (file 0x27DC); bytes 7E 13 00 00 0A 2A. Поиск 28/6F 55 00 00 06 по DLL. Ручной CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://www.gigabyte.com/mb/rgb — сведения о других устройствах, не доказательство для 7A5B."
     }
   ],
   "commands": [
@@ -1290,6 +1297,10 @@
     {
       "date": "2026-12-31",
       "text": "F115: подтверждены границы CIL внутренних вызовов clearHandles/getLightBar; закрытие старого LightBar handle не доказано."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F116: безусловный возврат IntPtr.Zero из configKeyboard; прямой внутренний вызов не найден."
     }
   ],
   "next": [
@@ -1375,6 +1386,7 @@
     "F112: сопоставить getter 0x1BC9 с MethodDef и внешними потребителями, проверить границы CIL и косвенное освобождение LightBar.",
     "F113: найти MemberRef getLightBar во внешних сборках и проследить потребителей возвращаемого IntPtr; отдельно проверить clearHandles.",
     "F114: проверить внутренние CIL call к 06000003/06000004, сопоставить с MethodDef и проверить вложенные сборки; не считать отрицательный поиск имен отсутствием вызовов.",
-    "F115: проверить вложенные сборки и вызывающих IteKeyBoard.configKeyboard 06000055; приоритет семантике памяти и маршруту 7A5B."
+    "F115: проверить вложенные сборки и вызывающих IteKeyBoard.configKeyboard 06000055; приоритет семантике памяти и маршруту 7A5B.",
+    "F116: разрешить интерфейсный dispatch configKeyboard и потребителей сохраненных полей; проверить вложенные сборки и семантику памяти 7A5B."
   ]
 }
