@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T12:35:35Z",
+  "updated": "2026-12-31T14:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -820,6 +820,13 @@
       "title": "MemberRef проверки LightBar handle разрешены как IntPtr.Zero и op_Inequality",
       "result": "Токен 0A000013 является полем System.IntPtr.Zero, а 0A00001E — статическим сравнением двух native int с результатом bool. Следовательно последовательность кандидатов F111 соответствует проверке ненулевого дескриптора, а не вызову закрытия. Это не доказывает границы всех CIL инструкций, действительность handle или отсутствие косвенного освобождения.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll SHA256 101a16056878bd4da99a40f21f55c7204c9161864de87084cd191c0c20209b05; MemberRef 0A000013 file 0x9AB4, 0A00001E file 0x9AF6, parent coded index 0x111 = TypeRef 01000022 System.IntPtr; #Blob 0x1A = 02 06 18, #Blob 0x83 = 05 00 02 02 18 18. Ручной разбор CLR metadata; dnfile/dncil отсутствуют. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F113",
+      "state": "code",
+      "title": "getLightBar возвращает сохраненный дескриптор без проверки",
+      "result": "MethodDef 06000003 getLightBar имеет tiny header 0x1A (6 байт CIL), тело состоит из ldsfld 04000002 и ret. Это подтверждает границы последнего кандидата F111. Следующий MethodDef 06000004 clearHandles начинается отдельно. В getter нет закрытия или проверки дескриптора; внешние потребители и косвенное закрытие еще не установлены.",
+      "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef table file 0x896A, row 3 RVA 0x39C8, file 0x1BC8, IL_0000 ldsfld 04000002, IL_0005 ret; bytes 1A 7E 02 00 00 04 2A; row 4 RVA 0x39CF. Ручной разбор CLR metadata и tiny CIL; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1257,6 +1264,10 @@
     {
       "date": "2026-12-31",
       "text": "F112: разрешены MemberRef проверки IntPtr.Zero/op_Inequality; косвенное закрытие не исключено."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F113: подтверждено тело getLightBar, косвенное закрытие не исключено."
     }
   ],
   "next": [
@@ -1339,6 +1350,7 @@
     "F109: проверить CIL ldstr этих трех токенов, условия сравнения и достижимость CloseHandle; отдельно искать закрытие сохраненного handle 7A5B.",
     "F110: проверить отдельную ветвь 7a5b и все прямые загрузки 04000002 перед CloseHandle, установить возможный косвенный путь освобождения.",
     "F111: подтвердить границы CIL загрузок 04000002, разрешить 0A00001E и проверить потребителей getter 0x1BC9 на косвенное закрытие.",
-    "F112: сопоставить getter 0x1BC9 с MethodDef и внешними потребителями, проверить границы CIL и косвенное освобождение LightBar."
+    "F112: сопоставить getter 0x1BC9 с MethodDef и внешними потребителями, проверить границы CIL и косвенное освобождение LightBar.",
+    "F113: найти MemberRef getLightBar во внешних сборках и проследить потребителей возвращаемого IntPtr; отдельно проверить clearHandles."
   ]
 }
