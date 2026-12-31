@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T14:35:34Z",
+  "updated": "2026-12-31T17:35:36Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -827,6 +827,13 @@
       "title": "getLightBar возвращает сохраненный дескриптор без проверки",
       "result": "MethodDef 06000003 getLightBar имеет tiny header 0x1A (6 байт CIL), тело состоит из ldsfld 04000002 и ret. Это подтверждает границы последнего кандидата F111. Следующий MethodDef 06000004 clearHandles начинается отдельно. В getter нет закрытия или проверки дескриптора; внешние потребители и косвенное закрытие еще не установлены.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef table file 0x896A, row 3 RVA 0x39C8, file 0x1BC8, IL_0000 ldsfld 04000002, IL_0005 ret; bytes 1A 7E 02 00 00 04 2A; row 4 RVA 0x39CF. Ручной разбор CLR metadata и tiny CIL; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F114",
+      "state": "code",
+      "title": "Имена getLightBar и clearHandles найдены только в KeyboardModel2023 среди отдельных PE архива",
+      "result": "Точный поиск ASCII с завершающим NUL по отдельным DLL/EXE архива обнаружил оба имени только в KeyboardModel2023.dll. Это ограниченный отрицательный результат: не исключены вложенные контейнеры, косвенный dispatch, reflection или внешние сборки. Тело clearHandles повторно сверено с F102; новых доказательств закрытия handle нет.",
+      "evidence": "31.12.2026 UTC; djnn.zip SHA256 a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904; KeyboardModel2023.dll ASCII getLightBar NUL file 0xDDE9, clearHandles NUL file 0xE2D8; Python zipfile, bytes.find по всем отдельным .dll/.exe. dnfile/dncil недоступны. Внешняя сверка https://github.com/leotrax3d/freeRGB/blob/main/docs/OPENRGB_COMPATIBILITY.md 31.12.2026: перечисленные AORUS backlight 0414:7A44 и 0414:7A42 отмечены not-implemented; это другие PID, не доказательство для 7A5B."
     }
   ],
   "commands": [
@@ -1268,6 +1275,10 @@
     {
       "date": "2026-12-31",
       "text": "F113: подтверждено тело getLightBar, косвенное закрытие не исключено."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F114: ограниченный поиск имен getter/clearHandles в отдельных PE; внешние потребители не установлены."
     }
   ],
   "next": [
@@ -1351,6 +1362,7 @@
     "F110: проверить отдельную ветвь 7a5b и все прямые загрузки 04000002 перед CloseHandle, установить возможный косвенный путь освобождения.",
     "F111: подтвердить границы CIL загрузок 04000002, разрешить 0A00001E и проверить потребителей getter 0x1BC9 на косвенное закрытие.",
     "F112: сопоставить getter 0x1BC9 с MethodDef и внешними потребителями, проверить границы CIL и косвенное освобождение LightBar.",
-    "F113: найти MemberRef getLightBar во внешних сборках и проследить потребителей возвращаемого IntPtr; отдельно проверить clearHandles."
+    "F113: найти MemberRef getLightBar во внешних сборках и проследить потребителей возвращаемого IntPtr; отдельно проверить clearHandles.",
+    "F114: проверить внутренние CIL call к 06000003/06000004, сопоставить с MethodDef и проверить вложенные сборки; не считать отрицательный поиск имен отсутствием вызовов."
   ]
 }
