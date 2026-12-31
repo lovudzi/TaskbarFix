@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T06:35:34Z",
+  "updated": "2026-12-31T07:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -792,6 +792,13 @@
       "title": "Локальные ветви CloseHandle возвращаются к перечислению HID",
       "result": "Четыре локально декодированные последовательности F107 находятся в configKeyboard и передают local 10 (результат CreateFile по F87), отбрасывают результат CloseHandle и переходят к одной цели IL_002D. В трех последних блоках перед вызовом имеется условный ble.un.s +13, пропускающий закрытие и переход. Это не доказывает закрытие ранее сохраненного LightBar handle при повторной инициализации; полный CFG не проверен.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL start file 0x278; call 0600002A IL_14A2, IL_18BB, IL_18DB, IL_18FB; каждый ldloc.s 10, call, pop, br IL_002D (file 0x2A5), относительные смещения br -5248/-6297/-6329/-6361 соответственно (проверять по байтам 80 EB FF FF / 67 E7 FF FF / 47 E7 FF FF / 27 E7 FF FF). Ручной локальный разбор, не полный декодер; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
+    },
+    {
+      "id": "F109",
+      "state": "code",
+      "title": "Разрешены три строковых токена соседних ветвей",
+      "result": "Токены 70000181, 70000195 и 7000019F содержат соответственно 7a3f, 7a3b и 7a38, а не 7a5b. Это разрешение строк, не доказательство достижимости ветвей или закрытия сохраненного LightBar handle.",
+      "evidence": "31.12.2026 UTC; KeyboardModel2023.dll, CLR #US offsets 0x181/0x195/0x19F, каждый length prefix 09, четыре UTF-16LE символа и служебный байт. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904 совпал. Ручной разбор metadata; dnfile отсутствует. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md подтверждает аппаратные тесты другого PID 7A3F."
     }
   ],
   "commands": [
@@ -1213,6 +1220,10 @@
     {
       "date": "2026-12-31",
       "text": "F108: локально декодированы четыре ветви CloseHandle с общей целью и аргументом local 10; закрытие сохраненного LightBar не доказано."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F109: разрешены три #US токена, все относятся к другим PID; CFG не доказан."
     }
   ],
   "next": [
@@ -1291,6 +1302,7 @@
     "F105: разрешить владельца Dispose, поля 04000066/67/6C, MethodDef 060000ED и MemberRef 0A0000DC/DD; отдельно проверить ImplMap CloseHandle и связь с LightBar.",
     "F106: искать реальные CIL call к CloseHandle в KeyboardModel2023 и сопоставить с _deviceHandle_2022_bar; не продолжать ветку HotKeyManagerWpf.",
     "F107: подтвердить границы CIL четырёх кандидатов CloseHandle, проверить CFG и источник local 10 относительно сохранённого _deviceHandle_2022_bar.",
-    "F108: проверить цель IL_002D и достижимость ветвей CloseHandle, разрешить строки 70000181/195/19F и проверить, закрывается ли ранее сохраненный LightBar handle перед clearHandles."
+    "F108: проверить цель IL_002D и достижимость ветвей CloseHandle, разрешить строки 70000181/195/19F и проверить, закрывается ли ранее сохраненный LightBar handle перед clearHandles.",
+    "F109: проверить CIL ldstr этих трех токенов, условия сравнения и достижимость CloseHandle; отдельно искать закрытие сохраненного handle 7A5B."
   ]
 }
