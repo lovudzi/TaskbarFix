@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T07:35:34Z",
+  "updated": "2026-12-31T08:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -799,6 +799,13 @@
       "title": "Разрешены три строковых токена соседних ветвей",
       "result": "Токены 70000181, 70000195 и 7000019F содержат соответственно 7a3f, 7a3b и 7a38, а не 7a5b. Это разрешение строк, не доказательство достижимости ветвей или закрытия сохраненного LightBar handle.",
       "evidence": "31.12.2026 UTC; KeyboardModel2023.dll, CLR #US offsets 0x181/0x195/0x19F, каждый length prefix 09, четыре UTF-16LE символа и служебный байт. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904 совпал. Ручной разбор metadata; dnfile отсутствует. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md подтверждает аппаратные тесты другого PID 7A3F."
+    },
+    {
+      "id": "F110",
+      "state": "code",
+      "title": "Условия трех соседних ветвей CloseHandle используют IndexOf",
+      "result": "В трех локальных блоках configKeyboard проверяется поле DevicePath (04000380) через IndexOf для 7a3f/7a3b/7a38. После сравнения с нулем ble.un.s +13 пропускает закрытие; при fall-through передается local 10, не статическое поле LightBar. Это уточняет условия F108/F109, но не доказывает достижимость полного CFG или отсутствие другого пути закрытия 7A5B.",
+      "evidence": "31.12.2026 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL start file 0x278. ldstr IL_18AC/18CC/18EC; callvirt 0A00001D IL_18B1/18D1/18F1; ldc.i4.0 IL_18B6/18D6/18F6; ble.un.s IL_18B7/18D7/18F7, operand 0D; ldloc.s 10 IL_18B9/18D9/18F9; call 0600002A IL_18BB/18DB/18FB. Ручной локальный разбор; dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 31.12.2026 https://github.com/pete-roman/gcc-rgb-fusion-warden/blob/main/docs/HOW-IT-WORKS.md относится к 7A3F."
     }
   ],
   "commands": [
@@ -1224,6 +1231,10 @@
     {
       "date": "2026-12-31",
       "text": "F109: разрешены три #US токена, все относятся к другим PID; CFG не доказан."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "F110: декодированы локальные условия трех соседних ветвей CloseHandle; закрытие сохраненного 7A5B не доказано."
     }
   ],
   "next": [
@@ -1303,6 +1314,7 @@
     "F106: искать реальные CIL call к CloseHandle в KeyboardModel2023 и сопоставить с _deviceHandle_2022_bar; не продолжать ветку HotKeyManagerWpf.",
     "F107: подтвердить границы CIL четырёх кандидатов CloseHandle, проверить CFG и источник local 10 относительно сохранённого _deviceHandle_2022_bar.",
     "F108: проверить цель IL_002D и достижимость ветвей CloseHandle, разрешить строки 70000181/195/19F и проверить, закрывается ли ранее сохраненный LightBar handle перед clearHandles.",
-    "F109: проверить CIL ldstr этих трех токенов, условия сравнения и достижимость CloseHandle; отдельно искать закрытие сохраненного handle 7A5B."
+    "F109: проверить CIL ldstr этих трех токенов, условия сравнения и достижимость CloseHandle; отдельно искать закрытие сохраненного handle 7A5B.",
+    "F110: проверить отдельную ветвь 7a5b и все прямые загрузки 04000002 перед CloseHandle, установить возможный косвенный путь освобождения."
   ]
 }
