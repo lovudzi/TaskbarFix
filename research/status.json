@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T07:36:40.730Z",
+  "updated": "2027-01-01T08:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -869,6 +869,13 @@
       "title": "Чтение матрицы LightBar игнорирует длину фактически прочитанного отчёта",
       "result": "LoadLightBarPictureMatrixValue 06000080 обнуляет 65-байтный буфер, вызывает ReadFile с out local 1, проверяет только bool и при true копирует 64 байта начиная с индекса 1, не проверяя фактическое число прочитанных байтов. Результаты предварительных SetFeature/GetFeature также отбрасываются. Поэтому короткое успешное чтение может выглядеть как полноценная матрица с нулями; это не подтверждает физическую поддержку 7A5B. F118: второй 65-байтный кандидат подтверждён как WriteFile в 06000084 (ранее F33).",
       "evidence": "01.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000080 RVA 0x63A4, fat header file 0x45A4, CIL start 0x45B0, size 383; SetFeature IL_0092, GetFeature IL_00F7, ReadFile IL_013E, loop bound 64 IL_016E; MethodDef 06000084 RVA 0x691C, CIL start 0x4B28, WriteFile IL_00F1. MethodDef 0600001C=HidD_GetFeature, 0600001D=HidD_SetFeature, 0600002C=ReadFile, 0600002D=WriteFile, names resolved from #Strings. Ручной анализ тела CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 01.01.2027 https://www.gigabyte.com/mb/aorus/lighting не раскрывает протокол ноутбука."
+    },
+    {
+      "id": "F120",
+      "state": "code",
+      "title": "Неудачное чтение матрицы LightBar оставляет прежнее содержимое",
+      "result": "LoadLightBarPictureMatrixValue 06000080 после ReadFile при false переходит непосредственно к возврату false, минуя копирование в PictureMatrixLightBar (040002A8). При true копирует 64 байта, затем возвращает true. Обнуляется входной буфер 040002AB, а не целевая матрица. Поэтому после неудачного чтения потребитель, игнорирующий bool, может использовать прежние цвета; наличие такого потребителя и физическая совместимость 7A5B не установлены.",
+      "evidence": "01.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000080 RVA 0x63A4, CIL start file 0x45B0, size 383. IL_0143 brfalse.s +0x2F -> IL_0174 ldc.i4.0, IL_0175 ret; IL_0154 ldsfld 040002A8, IL_0165 stelem.i1, IL_0170 blt.s -> IL_0154; IL_0172 br.s -> IL_0176; IL_017D ldc.i4.1, IL_017E ret. Ручной CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 01.01.2027: https://github.com/Nesh108/MyAorusKeyboardSDK относится к иной серии, не подтверждает 7A5B."
     }
   ],
   "commands": [
@@ -1334,6 +1341,10 @@
     {
       "date": "2027-01-01",
       "text": "F119: подтверждены владельцы 65-байтных вызовов F118 и отсутствие проверки фактической длины ReadFile."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "F120: подтверждены ветви возврата bool и сохранение прежней целевой матрицы при неудачном ReadFile."
     }
   ],
   "next": [
@@ -1423,6 +1434,7 @@
     "F116: разрешить интерфейсный dispatch configKeyboard и потребителей сохраненных полей; проверить вложенные сборки и семантику памяти 7A5B.",
     "F117: проверить потребителей myLightBarHandle и выбор режима 7A5B; приоритет семантике volatile/persistent, не считать виртуальный dispatch доказательством физической записи.",
     "F118: сопоставить кандидаты 0x46DB/0x4C06 и остальные с MethodDef и границами CIL; проверить поля буферов и семантику volatile/persistent.",
-    "F119: проверить вызывающие LoadLightBarPictureMatrixValue и обработку bool/короткого чтения; установить привязку 65-байтных input/output caps к 7A5B MI_03 и семантику памяти."
+    "F119: проверить вызывающие LoadLightBarPictureMatrixValue и обработку bool/короткого чтения; установить привязку 65-байтных input/output caps к 7A5B MI_03 и семантику памяти.",
+    "F120: найти внешние MemberRef LoadLightBarPictureMatrixValue и проверить использование bool и прежней матрицы; отдельно установить caps MI_03 и семантику памяти."
   ]
 }
