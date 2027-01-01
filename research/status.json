@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T08:35:34Z",
+  "updated": "2027-01-01T09:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -876,6 +876,13 @@
       "title": "Неудачное чтение матрицы LightBar оставляет прежнее содержимое",
       "result": "LoadLightBarPictureMatrixValue 06000080 после ReadFile при false переходит непосредственно к возврату false, минуя копирование в PictureMatrixLightBar (040002A8). При true копирует 64 байта, затем возвращает true. Обнуляется входной буфер 040002AB, а не целевая матрица. Поэтому после неудачного чтения потребитель, игнорирующий bool, может использовать прежние цвета; наличие такого потребителя и физическая совместимость 7A5B не установлены.",
       "evidence": "01.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000080 RVA 0x63A4, CIL start file 0x45B0, size 383. IL_0143 brfalse.s +0x2F -> IL_0174 ldc.i4.0, IL_0175 ret; IL_0154 ldsfld 040002A8, IL_0165 stelem.i1, IL_0170 blt.s -> IL_0154; IL_0172 br.s -> IL_0176; IL_017D ldc.i4.1, IL_017E ret. Ручной CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 01.01.2027: https://github.com/Nesh108/MyAorusKeyboardSDK относится к иной серии, не подтверждает 7A5B."
+    },
+    {
+      "id": "F121",
+      "state": "code",
+      "title": "DomainLogic отбрасывает результат чтения матрицы LightBar",
+      "result": "KeyboardDomainLogic2023.dll LoadLightBarPictureMatrixValue (0600006E) проверяет статическое поле 04000005; при нуле вызывает KeyboardModel.IteKeyBoard.LoadLightBarPictureMatrixValue через MemberRef 0A00007D, отбрасывает bool (pop) и возвращает true. При ненулевом поле вызов пропускается, также возвращается true. Это подтверждает потребителя, игнорирующего ошибку F120; не доказывает физическую совместимость или использование прежней матрицы последующим UI.",
+      "evidence": "01.01.2027 UTC; KeyboardDomainLogic2023.dll MethodDef 0600006E RVA 0x620E, tiny header 0x440E (0x56, 21 bytes), CIL start 0x440F. IL_0000 ldsfld 04000005; IL_0005 brtrue.s +12 -> IL_0013; IL_0007 ldsfld 04000001; IL_000C ldarg.0; IL_000D callvirt 0A00007D; IL_0012 pop; IL_0013 ldc.i4.1; IL_0014 ret. MemberRef parent 0x89 = TypeRef 01000011 KeyboardModel.IteKeyBoard; signature blob 0x1D1 = 20 01 02 11 80 91 (instance, one parameter, bool return). Ручной CLR/CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 01.01.2027 https://www.gigabyte.com/mb/aorus/lighting относится к материнским платам, не протоколу 7A5B."
     }
   ],
   "commands": [
@@ -1345,6 +1352,10 @@
     {
       "date": "2027-01-01",
       "text": "F120: подтверждены ветви возврата bool и сохранение прежней целевой матрицы при неудачном ReadFile."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "F121: подтверждено игнорирование bool чтения LightBar в DomainLogic."
     }
   ],
   "next": [
@@ -1435,6 +1446,7 @@
     "F117: проверить потребителей myLightBarHandle и выбор режима 7A5B; приоритет семантике volatile/persistent, не считать виртуальный dispatch доказательством физической записи.",
     "F118: сопоставить кандидаты 0x46DB/0x4C06 и остальные с MethodDef и границами CIL; проверить поля буферов и семантику volatile/persistent.",
     "F119: проверить вызывающие LoadLightBarPictureMatrixValue и обработку bool/короткого чтения; установить привязку 65-байтных input/output caps к 7A5B MI_03 и семантику памяти.",
-    "F120: найти внешние MemberRef LoadLightBarPictureMatrixValue и проверить использование bool и прежней матрицы; отдельно установить caps MI_03 и семантику памяти."
+    "F120: найти внешние MemberRef LoadLightBarPictureMatrixValue и проверить использование bool и прежней матрицы; отдельно установить caps MI_03 и семантику памяти.",
+    "F121: разрешить FieldDef 04000005 и внешних потребителей 0600006E, проверить использование матрицы после ошибки; приоритет caps MI_03 и семантике памяти."
   ]
 }
