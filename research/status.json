@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T05:35:35Z",
+  "updated": "2027-01-01T06:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -855,6 +855,13 @@
       "title": "Подтверждено виртуальное переопределение configKeyboard",
       "result": "IteKeyBoard (TypeDef 02000037) наследует GenericKeyBoard (02000002, Extends 0x0008). GenericKeyBoard.configKeyboard 06000002 имеет flags 0x01C6 (public virtual hidebysig newslot), IteKeyBoard.configKeyboard 06000055 — 0x00C6 (public virtual hidebysig reuse slot), одинаковая сигнатура instance native int(). Поэтому callvirt базового метода на экземпляре IteKeyBoard в InitKeyboard/InitKeyboardResume направляется в обёртку F115–F116; это не подтверждает физическое открытие HID.",
       "evidence": "01.01.2027 UTC; KeyboardModel2023.dll #~ TypeDef rows file 0x6A16/0x6CFC, MethodDef rows 0x8978/0x8E02, #Blob index 0x7AC bytes 03 20 00 18. KeyboardDomainLogic2023.dll callvirt 0A000014 IL_0018/IL_0024 (F101). Ручной CLR/CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 01.01.2027 https://www.gigabyte.com/mb/aorus/lighting — материнские платы, не протокол 7A5B."
+    },
+    {
+      "id": "F118",
+      "state": "candidate",
+      "title": "Инвентаризация потребителей myLightBarHandle: два размера транспорта",
+      "result": "Байтовый поиск ldfld 040002A4 в KeyboardModel2023.dll дал 30 кандидатов: 26 последовательностей с вызовами 0600001C/1D и длиной 9, две с 0600002C/2D и длиной 65, одна проверка handle и один getter. Это карта для проверки границ CIL и владельцев методов, не новый формат команды и не доказательство volatile записи. Два stfld обнаружены по 0x2755 и 0x27D2.",
+      "evidence": "01.01.2027 UTC; KeyboardModel2023.dll файловые смещения кандидатов 65 байт: 0x46DB (поле буфера 040002AB, call 0600002C), 0x4C06 (040002A6, call 0600002D); getter 0x590A; проверка 0x27FF. 9-байтные кандидаты: 0x2B65, 0x2C26, 0x2DA6, 0x306E, 0x309C, 0x3126, 0x3154, 0x31DE, 0x320C, 0x3296, 0x32C4, 0x3412, 0x3447, 0x371A, 0x37D2, 0x388D, 0x4630, 0x4695, 0x4BA7, 0x55BF, 0x5B0F, 0x5D44, 0x5E00, 0x5F78, 0x60DB, 0x6110. Ручной байтовый поиск, dnfile/dncil отсутствуют; SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Внешняя сверка 01.01.2027 https://www.gigabyte.com/mb/aorus/lighting — не протокол 7A5B."
     }
   ],
   "commands": [
@@ -1312,6 +1319,10 @@
     {
       "date": "2027-01-01",
       "text": "F117: подтверждено виртуальное переопределение configKeyboard по TypeDef/MethodDef flags и сигнатуре."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "F118: инвентаризация 30 кандидатов загрузки myLightBarHandle и разделение транспортных размеров."
     }
   ],
   "next": [
@@ -1399,6 +1410,7 @@
     "F114: проверить внутренние CIL call к 06000003/06000004, сопоставить с MethodDef и проверить вложенные сборки; не считать отрицательный поиск имен отсутствием вызовов.",
     "F115: проверить вложенные сборки и вызывающих IteKeyBoard.configKeyboard 06000055; приоритет семантике памяти и маршруту 7A5B.",
     "F116: разрешить интерфейсный dispatch configKeyboard и потребителей сохраненных полей; проверить вложенные сборки и семантику памяти 7A5B.",
-    "F117: проверить потребителей myLightBarHandle и выбор режима 7A5B; приоритет семантике volatile/persistent, не считать виртуальный dispatch доказательством физической записи."
+    "F117: проверить потребителей myLightBarHandle и выбор режима 7A5B; приоритет семантике volatile/persistent, не считать виртуальный dispatch доказательством физической записи.",
+    "F118: сопоставить кандидаты 0x46DB/0x4C06 и остальные с MethodDef и границами CIL; проверить поля буферов и семантику volatile/persistent."
   ]
 }
