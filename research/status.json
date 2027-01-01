@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-01T17:35:34Z",
+  "updated": "2027-01-01T18:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -897,6 +897,13 @@
       "title": "Значения ChipSet: Ite=0, Ione=1",
       "result": "KeyboardDomainLogic2023.dll TypeDef 02000012 ChipSet содержит Ite=0 и Ione=1. В сочетании с F121/F122 это означает, что ветвь чтения матрицы выполняется для Ite, а Ione пропускает вызов и возвращает true. Привязка enum к конкретному PID 7A5B и физическая совместимость не установлены.",
       "evidence": "01.01.2027 UTC; ручной статический разбор CLR #~/#Strings/#Blob: TypeDef row 18 FieldList=141, следующий TypeDef FieldList=144; FieldDef 0400008D value__ flags 0x0606; 0400008E Ite и 0400008F Ione flags 0x8056. Constant table parent Field rows 142/143, type 0x08 (I4), blobs 04 00 00 00 00 и 04 01 00 00 00. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. dnfile/dncil отсутствуют. Публичная сверка 01.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp и https://www.aorus.com/us/laptops/AORUS-16--2023/key-features: RGB Light Bar указан отдельно от трехзонной клавиатуры; 240 Гц относится к дисплею, не к LightBar."
+    },
+    {
+      "id": "F124",
+      "state": "code",
+      "title": "Выбор Ione после неудачной проверки Ite; сброс myChipSet только в статическом инициализаторе среди найденных записей",
+      "result": "InitKeyboard и InitKeyboardResume сначала проверяют IteKeyBoard.isExistKeyBoard; при false переходят к объекту IoneKeyBoard, вызывают configKeyboard и затем IoneKeyBoard.isExistKeyBoard. При true присваивают myChipSet=1. Успешная ветвь Ite возвращает true без явного присваивания myChipSet=0. Статический инициализатор задаёт 0. Возможное сохранение Ione при последующей успешной инициализации Ite — кандидат, не проверено физически. Прямой выбор по PID 7A5B в этих обёртках не установлен.",
+      "evidence": "01.01.2027 UTC; KeyboardDomainLogic2023.dll MethodDef 06000001 InitKeyboard RVA 0x2050, CIL start file 0x25C: callvirt file 0x2E3 (IL_0087), brfalse.s file 0x2E8 (IL_008C), ldc.i4.1 file 0x2EA (IL_008E), stsfld 04000005 file 0x2EB (IL_008F). MethodDef 06000002 InitKeyboardResume RVA 0x20F4, CIL start 0x300: stsfld file 0x3A5 (IL_00A5), непосредственно после ldc.i4.1. MemberRef 0A000018 IoneKeyBoard::.ctor, 0A000019 IoneKeyBoard::isExistKeyBoard, parent TypeRef 01000012 KeyboardModel.IoneKeyBoard. .cctor 0600003C RVA 0x47B4 CIL start 0x29C0: ldc.i4.0 IL_0018, stsfld 04000005 IL_0019. Ручной CLR/CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 01.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp?lan=en не раскрывает chipset dispatch."
     }
   ],
   "commands": [
@@ -1378,6 +1385,10 @@
     {
       "date": "2027-01-01",
       "text": "F123: разрешены константы ChipSet Ite=0, Ione=1."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "F124: установлены ветви присваивания myChipSet при проверке Ione и начальное значение."
     }
   ],
   "next": [
@@ -1471,6 +1482,7 @@
     "F120: найти внешние MemberRef LoadLightBarPictureMatrixValue и проверить использование bool и прежней матрицы; отдельно установить caps MI_03 и семантику памяти.",
     "F121: разрешить FieldDef 04000005 и внешних потребителей 0600006E, проверить использование матрицы после ошибки; приоритет caps MI_03 и семантике памяти.",
     "F122: разрешить TypeDef 02000012, значения enum и присваивания myChipSet, сопоставить с 7A5B; не считать программный выбор доказательством физической совместимости.",
-    "F123: найти stsfld 04000005 и декодировать присваивания myChipSet, проверить источник выбора Ite/Ione и связь с 7A5B MI_03; не считать enum доказательством volatile записи."
+    "F123: найти stsfld 04000005 и декодировать присваивания myChipSet, проверить источник выбора Ite/Ione и связь с 7A5B MI_03; не считать enum доказательством volatile записи.",
+    "F124: исследовать Ite/Ione isExistKeyBoard и соответствие PID 7A5B, проверить возможное сохранение myChipSet после повторной инициализации; не считать программный выбор доказательством volatile записи."
   ]
 }
