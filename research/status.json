@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T05:35:34Z",
+  "updated": "2027-01-02T06:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -932,6 +932,13 @@
       "title": "Ветвь 7A5B после выбора LightBar проверяет отдельный handle клавиатуры",
       "result": "После сохранения LightBar handle и isExistLightBar=true блок загружает отдельное поле handle клавиатуры 04000001 и Zero, вызывает 0A00001E и условно переходит к file 0x2A5 либо 0x1B9D. В этом локальном хвосте нет присваивания isExistIte или isExistIone. Это уточняет F93: обнаружение полосы само по себе не устанавливает флаг ITE; MI_03 и физическая совместимость не доказаны.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL base file 0x278. IL_0E30 stsfld 04000002; IL_0E35 ldc.i4.1; IL_0E36 stsfld 0400000F; IL_0E3B ldsfld 04000001; IL_0E40 ldsfld 0A000013 (Zero); IL_0E45 call 0A00001E; IL_0E4A brfalse -> file 0x2A5 (IL_002D); IL_0E4F br -> file 0x1B9D (IL_1925). Семантика 0A00001E требует отдельного разрешения; доказан условный переход, не полярность сравнения. Ручной локальный CIL, dnfile недоступен. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp не раскрывает протокол."
+    },
+    {
+      "id": "F129",
+      "state": "code",
+      "title": "Разрешена полярность проверки handle 7A5B и условие fallback клавиатуры",
+      "result": "0A00001E есть System.IntPtr.op_Inequality(IntPtr,IntPtr): bool. После выбора LightBar нулевой handle клавиатуры ведет к IL_002D, ненулевой — к IL_1925. В IL_1925–193C при обоих false isExistIte/isExistIone выполняется копирование _deviceHandle_2016_tmp в _deviceHandle_2016; при любом true копирование пропускается. Это программный fallback, не доказательство выбора ITE для 7A5B или физической совместимости.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000002 RVA 0x206C, CIL base file 0x278. MemberRef 0A00001E row parent 0x0111 (TypeRef 01000022 System.IntPtr), signature blob 0x83: 05 00 02 02 18 18 (length 5, static default, 2 args, bool, native int, native int). IL_0E45 call; IL_0E4A brfalse IL_002D; IL_0E4F br IL_1925. IL_1925 ldsfld 0400000D; IL_192A brtrue.s IL_193D; IL_192C ldsfld 0400000E; IL_1931 brtrue.s IL_193D; IL_1933 ldsfld 0400000C; IL_1938 stsfld 04000001. Ручной CLR/CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://github.com/Nesh108/MyAorusKeyboardSDK относится к другой серии, не подтверждает 7A5B."
     }
   ],
   "commands": [
@@ -1433,6 +1440,10 @@
     {
       "date": "2027-01-02",
       "text": "F128: декодирован хвост ветви 7A5B после сохранения LightBar handle; отдельная проверка handle клавиатуры, без присваивания флагов ITE/IONE."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F129: разрешена полярность IntPtr.op_Inequality и fallback handle при обоих false флагах контроллеров."
     }
   ],
   "next": [
@@ -1531,6 +1542,7 @@
     "F125: проследить присваивания isExistIte/isExistIone (0400000D/0E) до VID/PID и MI; отдельно проверить LightBar handle и семантику памяти.",
     "F126: декодировать ветви configKeyboard с stsfld 0400000D/0E, особенно диапазон file 0x12AF–0x141E для IONE и ветвь 7A5B; проверить PID/MI и caps.",
     "F127: декодировать отдельную ветвь 7a5b и проверить присваивание isExistIte, caps и выбор MI; не переносить IONE на 7A5B.",
-    "F128: разрешить 0A00001E и цель IL_1925, проверить отдельную ветвь клавиатуры 7A5B и присваивание isExistIte; не считать выбор handle доказательством volatile записи."
+    "F128: разрешить 0A00001E и цель IL_1925, проверить отдельную ветвь клавиатуры 7A5B и присваивание isExistIte; не считать выбор handle доказательством volatile записи.",
+    "F129: проследить присваивания _deviceHandle_2016_tmp (0400000C) и вызов 06000033 после fallback, проверить связь с 7A5B MI_03 и caps; не считать fallback доказательством volatile записи."
   ]
 }
