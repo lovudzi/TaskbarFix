@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T12:35:34Z",
+  "updated": "2027-01-02T13:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -960,6 +960,13 @@
       "title": "Источник local 1: перечисление присутствующих HID-интерфейсов без предварительного фильтра PID",
       "result": "configKeyboard получает GUID через HidD_GetHidGuid, вызывает SetupDiGetClassDevs с двумя нулевыми указателями и flags 0x12, сохраняет результат в local 1. Это DIGCF_PRESENT | DIGCF_DEVICEINTERFACE; выбор конкретного PID/MI происходит позже. Уточнен токен CreateFile для local 10 (06000029, ранее общий маршрут F87). Не доказывает физическую доступность MI_03.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL base file 0x278. IL_000F ldloca.s 0; IL_0011 call 06000035 (HidD_GetHidGuid, MethodDef row file 0x8C42); IL_0016 ldloca.s 0; IL_0018 и IL_001D ldsfld 0A000013; IL_0022 ldc.i4.s 0x12; IL_0024 call 0600002F (SetupDiGetClassDevs, row file 0x8BEE); IL_0029 stloc.1. IL_01E4 call 06000029 (CreateFile, row file 0x8B9A); IL_01E9 stloc.s 10. Ручной CLR/CIL, dnfile недоступен. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Microsoft https://learn.microsoft.com/windows-hardware/drivers/install/enumerating-installed-device-interface-classes и https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdigetclassdevsw проверены 02.01.2027."
+    },
+    {
+      "id": "F133",
+      "state": "code",
+      "title": "CreateFile открывает DevicePath с двусторонним доступом и проверяет -1 через IntPtr.ToInt32",
+      "result": "Общий путь configKeyboard открывает DevicePath с GENERIC_READ|GENERIC_WRITE, совместным чтением и записью, OPEN_EXISTING, нулевыми flags и template. При ToInt32()==-1 переходит назад к IL_002D; иначе сохраняет handle и запрашивает preparsed data/caps. Это общий маршрут, не доказательство конкретных caps MI_03 или RAM.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll 06000002, CIL base file 0x278: IL_01D1 ldfld 04000380 (DevicePath, FieldDef file 0x84C0); IL_01D6 ldc.i4 0xC0000000; IL_01DB ldc.i4.3; IL_01DC ldsfld 0A000013 (System.IntPtr.Zero, MemberRef file 0x9AB4); IL_01E1 ldc.i4.3; IL_01E2/01E3 ldc.i4.0; IL_01E4 call 06000029; IL_01E9 stloc.s 10; IL_01EB ldloca.s 10; IL_01ED call 0A00001C (System.IntPtr.ToInt32, MemberRef file 0x9AEA); IL_01F2 ldc.i4.m1; IL_01F3 beq IL_002D; IL_01F8 ldloc.s 10; IL_01FA stsfld 04000003. TypeRef 01000022 System.IntPtr. Ручной CLR/CIL, dnfile недоступен. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Microsoft https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew и https://learn.microsoft.com/en-us/dotnet/api/system.intptr.toint32 проверены 02.01.2027."
     }
   ],
   "commands": [
@@ -1477,6 +1484,10 @@
     {
       "date": "2027-01-02",
       "text": "F132: установлен источник local 1 и flags 0x12; уточнен токен CreateFile для local 10."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F133: разрешены DevicePath, IntPtr.Zero и ToInt32; уточнены параметры CreateFile и проверка INVALID_HANDLE_VALUE."
     }
   ],
   "next": [
@@ -1579,6 +1590,7 @@
     "F129: проследить присваивания _deviceHandle_2016_tmp (0400000C) и вызов 06000033 после fallback, проверить связь с 7A5B MI_03 и caps; не считать fallback доказательством volatile записи.",
     "F130: разрешить имя и сигнатуру 06000033, источник local 1 и local 10, условия ветви IL_1906; не считать fallback подтверждением MI_03 или RAM.",
     "F131: проследить источник local 1 до SetupDiGetClassDevs и local 10 до CreateFile; проверить MI_03 и caps, не считать освобождение списка закрытием HID.",
-    "F132: разрешить MemberRef 0A000013 и 0A00001C, проверить путь 04000380 и условие отказа CreateFile; установить конкретные caps MI_03 и семантику памяти."
+    "F132: разрешить MemberRef 0A000013 и 0A00001C, проверить путь 04000380 и условие отказа CreateFile; установить конкретные caps MI_03 и семантику памяти.",
+    "F133: проверить результаты HidD_GetPreparsedData и HidP_GetCaps, FieldDef 04000108 и конкретные caps 7A5B MI_03; не считать открытие handle доказательством volatile записи."
   ]
 }
