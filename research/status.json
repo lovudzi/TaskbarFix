@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T13:35:34Z",
+  "updated": "2027-01-02T14:35:35Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -967,6 +967,13 @@
       "title": "CreateFile открывает DevicePath с двусторонним доступом и проверяет -1 через IntPtr.ToInt32",
       "result": "Общий путь configKeyboard открывает DevicePath с GENERIC_READ|GENERIC_WRITE, совместным чтением и записью, OPEN_EXISTING, нулевыми flags и template. При ToInt32()==-1 переходит назад к IL_002D; иначе сохраняет handle и запрашивает preparsed data/caps. Это общий маршрут, не доказательство конкретных caps MI_03 или RAM.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll 06000002, CIL base file 0x278: IL_01D1 ldfld 04000380 (DevicePath, FieldDef file 0x84C0); IL_01D6 ldc.i4 0xC0000000; IL_01DB ldc.i4.3; IL_01DC ldsfld 0A000013 (System.IntPtr.Zero, MemberRef file 0x9AB4); IL_01E1 ldc.i4.3; IL_01E2/01E3 ldc.i4.0; IL_01E4 call 06000029; IL_01E9 stloc.s 10; IL_01EB ldloca.s 10; IL_01ED call 0A00001C (System.IntPtr.ToInt32, MemberRef file 0x9AEA); IL_01F2 ldc.i4.m1; IL_01F3 beq IL_002D; IL_01F8 ldloc.s 10; IL_01FA stsfld 04000003. TypeRef 01000022 System.IntPtr. Ручной CLR/CIL, dnfile недоступен. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Microsoft https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew и https://learn.microsoft.com/en-us/dotnet/api/system.intptr.toint32 проверены 02.01.2027."
+    },
+    {
+      "id": "F134",
+      "state": "code",
+      "title": "Результаты обоих API получения HID caps игнорируются перед фильтрацией",
+      "result": "configKeyboard обнуляет local 11, вызывает HidD_GetPreparsedData и отбрасывает результат, обнуляет структуру local 12, вызывает HidP_GetCaps и также отбрасывает статус. Затем проверяет FeatureReportByteLength > 0. Отдельной проверки успешности обоих API в этом блоке нет. Ненулевая длина не заменяет проверку статуса; физические caps MI_03 не получены.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll 06000002, CIL base file 0x278: IL_020B call 0600001B HidD_GetPreparsedData (MethodDef file 0x8AD6), IL_0210 pop; IL_0211 ldloca.s 12, IL_0213 initobj 0200001F; IL_0219 ldloc.s 11, IL_021B ldloca.s 12, IL_021D call 0600001F HidP_GetCaps (MethodDef file 0x8B0E), IL_0222 pop; IL_0223 ldloc.s 12, IL_0225 ldfld 04000108 FeatureReportByteLength (FieldDef file 0x75F0), IL_022A ldc.i4.0, IL_022B ble IL_002D. Ручной CLR/CIL, dnfile/dncil недоступны. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Microsoft https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidpi/nf-hidpi-hidp_getcaps и https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidpi/ns-hidpi-_hidp_caps проверены 02.01.2027."
     }
   ],
   "commands": [
@@ -1488,6 +1495,10 @@
     {
       "date": "2027-01-02",
       "text": "F133: разрешены DevicePath, IntPtr.Zero и ToInt32; уточнены параметры CreateFile и проверка INVALID_HANDLE_VALUE."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F134: подтверждено игнорирование результатов HidD_GetPreparsedData и HidP_GetCaps перед проверкой длины Feature Report."
     }
   ],
   "next": [
@@ -1591,6 +1602,7 @@
     "F130: разрешить имя и сигнатуру 06000033, источник local 1 и local 10, условия ветви IL_1906; не считать fallback подтверждением MI_03 или RAM.",
     "F131: проследить источник local 1 до SetupDiGetClassDevs и local 10 до CreateFile; проверить MI_03 и caps, не считать освобождение списка закрытием HID.",
     "F132: разрешить MemberRef 0A000013 и 0A00001C, проверить путь 04000380 и условие отказа CreateFile; установить конкретные caps MI_03 и семантику памяти.",
-    "F133: проверить результаты HidD_GetPreparsedData и HidP_GetCaps, FieldDef 04000108 и конкретные caps 7A5B MI_03; не считать открытие handle доказательством volatile записи."
+    "F133: проверить результаты HidD_GetPreparsedData и HidP_GetCaps, FieldDef 04000108 и конкретные caps 7A5B MI_03; не считать открытие handle доказательством volatile записи.",
+    "F134: проверить освобождение preparsed data на путях отказа и успеха; получить физические caps MI_03, не разрешать streaming до доказательства семантики памяти."
   ]
 }
