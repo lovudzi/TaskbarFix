@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T10:35:35Z",
+  "updated": "2027-01-02T12:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -953,6 +953,13 @@
       "title": "Вызов 06000033 освобождает список SetupAPI, а не записывает RGB",
       "result": "MethodDef 06000033 разрешен как SetupDiDestroyDeviceInfoList(IntPtr): bool. В общем хвосте configKeyboard передается local 1, результат отбрасывается. Согласно Microsoft API освобождает набор сведений об устройствах и связанную память; это не CloseHandle открытого HID и не команда RGB. Источник local 1 еще требует трассировки.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll, CLR metadata BSJB file 0x67DC, MethodDef row 51 file 0x8C26, RVA 0, signature blob bytes 04 00 01 02 18 (static, 1 arg, bool, native int). configKeyboard 06000002 IL_193D ldloc.1, IL_193E call 06000033, IL_1943 pop (F130). Ручной разбор metadata, dnfile недоступен. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Документация проверена 02.01.2027 https://learn.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist . Не подтверждает MI_03 или volatile запись."
+    },
+    {
+      "id": "F132",
+      "state": "code",
+      "title": "Источник local 1: перечисление присутствующих HID-интерфейсов без предварительного фильтра PID",
+      "result": "configKeyboard получает GUID через HidD_GetHidGuid, вызывает SetupDiGetClassDevs с двумя нулевыми указателями и flags 0x12, сохраняет результат в local 1. Это DIGCF_PRESENT | DIGCF_DEVICEINTERFACE; выбор конкретного PID/MI происходит позже. Уточнен токен CreateFile для local 10 (06000029, ранее общий маршрут F87). Не доказывает физическую доступность MI_03.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000002, CIL base file 0x278. IL_000F ldloca.s 0; IL_0011 call 06000035 (HidD_GetHidGuid, MethodDef row file 0x8C42); IL_0016 ldloca.s 0; IL_0018 и IL_001D ldsfld 0A000013; IL_0022 ldc.i4.s 0x12; IL_0024 call 0600002F (SetupDiGetClassDevs, row file 0x8BEE); IL_0029 stloc.1. IL_01E4 call 06000029 (CreateFile, row file 0x8B9A); IL_01E9 stloc.s 10. Ручной CLR/CIL, dnfile недоступен. SHA256 архива a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Microsoft https://learn.microsoft.com/windows-hardware/drivers/install/enumerating-installed-device-interface-classes и https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdigetclassdevsw проверены 02.01.2027."
     }
   ],
   "commands": [
@@ -1466,6 +1473,10 @@
     {
       "date": "2027-01-02",
       "text": "F131: разрешен 06000033 как SetupDiDestroyDeviceInfoList; отделено освобождение списка SetupAPI от закрытия HID."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F132: установлен источник local 1 и flags 0x12; уточнен токен CreateFile для local 10."
     }
   ],
   "next": [
@@ -1567,6 +1578,7 @@
     "F128: разрешить 0A00001E и цель IL_1925, проверить отдельную ветвь клавиатуры 7A5B и присваивание isExistIte; не считать выбор handle доказательством volatile записи.",
     "F129: проследить присваивания _deviceHandle_2016_tmp (0400000C) и вызов 06000033 после fallback, проверить связь с 7A5B MI_03 и caps; не считать fallback доказательством volatile записи.",
     "F130: разрешить имя и сигнатуру 06000033, источник local 1 и local 10, условия ветви IL_1906; не считать fallback подтверждением MI_03 или RAM.",
-    "F131: проследить источник local 1 до SetupDiGetClassDevs и local 10 до CreateFile; проверить MI_03 и caps, не считать освобождение списка закрытием HID."
+    "F131: проследить источник local 1 до SetupDiGetClassDevs и local 10 до CreateFile; проверить MI_03 и caps, не считать освобождение списка закрытием HID.",
+    "F132: разрешить MemberRef 0A000013 и 0A00001C, проверить путь 04000380 и условие отказа CreateFile; установить конкретные caps MI_03 и семантику памяти."
   ]
 }
