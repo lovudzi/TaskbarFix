@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T01:35:34Z",
+  "updated": "2027-01-02T03:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -911,6 +911,13 @@
       "title": "Выбор ITE/IONE проверяет handle клавиатуры и флаг, а не LightBar",
       "result": "Обе реализации isExistKeyBoard возвращают true только при ненулевом myKeyboardHandle и истинном статическом флаге isExistIte/isExistIone соответственно. Проверки отдельного LightBar handle, PID или MI непосредственно в этих методах нет. Следовательно выбор ChipSet в F124 не является самостоятельной проверкой доступности LightBar.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll IoneKeyBoard 0600004A RVA 0x3B31 CIL file 0x1D32; IteKeyBoard 06000056 RVA 0x45DD CIL file 0x27DE. Одинаковая структура: IL_0000 ldarg.0; IL_0001 ldfld 04000299 (Ione) / 040002A3 (Ite), оба myKeyboardHandle; IL_0006 ldsfld 0A000013 Zero; IL_000B call 0A000022 op_Equality; IL_0010 brfalse.s -> IL_0014; IL_0012 ldc.i4.0; IL_0013 ret; IL_0014 ldsfld 0400000E isExistIone / 0400000D isExistIte; IL_0019 brtrue.s -> IL_001D; IL_001B ldc.i4.0; IL_001C ret; IL_001D ldc.i4.1; IL_001E ret. Ручной разбор CLR/CIL, dnfile/dncil отсутствуют. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp не раскрывает выбор контроллера."
+    },
+    {
+      "id": "F126",
+      "state": "code",
+      "title": "Инициализатор GenericKeyBoard сбрасывает оба флага выбора контроллера",
+      "result": "В отличие от clearHandles (F102), отдельное тело MethodDef 0600000E обнуляет isExistIte и isExistIone вместе с другими статическими полями. Это подтверждает начальное состояние обоих флагов, но не повторный сброс при переподключении. Поиск байтов stsfld в configKeyboard дал 26 кандидатов для ITE и 3 для IONE, исключая инициализатор; их CFG и привязка к PID пока candidate, не доказательство выбора 7A5B.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef table file 0x896A, row 14 RVA 0x3A40, file 0x1C40, fat header 12 bytes, CIL size 147. IL_002E ldc.i4.0, IL_002F stsfld 0400000D (file 0x1C7B); IL_0034 ldc.i4.0, IL_0035 stsfld 0400000E (file 0x1C81). Ручной разбор CLR/CIL, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp не раскрывает протокол."
     }
   ],
   "commands": [
@@ -1400,6 +1407,10 @@
     {
       "date": "2027-01-02",
       "text": "F125: проверены тела Ite/Ione isExistKeyBoard и разрешены поля handle и флагов."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F126: подтвержден начальный сброс обоих флагов контроллера; найдены кандидаты присваиваний в configKeyboard."
     }
   ],
   "next": [
@@ -1495,6 +1506,7 @@
     "F122: разрешить TypeDef 02000012, значения enum и присваивания myChipSet, сопоставить с 7A5B; не считать программный выбор доказательством физической совместимости.",
     "F123: найти stsfld 04000005 и декодировать присваивания myChipSet, проверить источник выбора Ite/Ione и связь с 7A5B MI_03; не считать enum доказательством volatile записи.",
     "F124: исследовать Ite/Ione isExistKeyBoard и соответствие PID 7A5B, проверить возможное сохранение myChipSet после повторной инициализации; не считать программный выбор доказательством volatile записи.",
-    "F125: проследить присваивания isExistIte/isExistIone (0400000D/0E) до VID/PID и MI; отдельно проверить LightBar handle и семантику памяти."
+    "F125: проследить присваивания isExistIte/isExistIone (0400000D/0E) до VID/PID и MI; отдельно проверить LightBar handle и семантику памяти.",
+    "F126: декодировать ветви configKeyboard с stsfld 0400000D/0E, особенно диапазон file 0x12AF–0x141E для IONE и ветвь 7A5B; проверить PID/MI и caps."
   ]
 }
