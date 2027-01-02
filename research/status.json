@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T03:35:34Z",
+  "updated": "2027-01-02T04:35:34Z",
   "title": "RGB Research — AORUS 16 BKF",
   "device": {
     "pid": "7A5B",
@@ -918,6 +918,13 @@
       "title": "Инициализатор GenericKeyBoard сбрасывает оба флага выбора контроллера",
       "result": "В отличие от clearHandles (F102), отдельное тело MethodDef 0600000E обнуляет isExistIte и isExistIone вместе с другими статическими полями. Это подтверждает начальное состояние обоих флагов, но не повторный сброс при переподключении. Поиск байтов stsfld в configKeyboard дал 26 кандидатов для ITE и 3 для IONE, исключая инициализатор; их CFG и привязка к PID пока candidate, не доказательство выбора 7A5B.",
       "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef table file 0x896A, row 14 RVA 0x3A40, file 0x1C40, fat header 12 bytes, CIL size 147. IL_002E ldc.i4.0, IL_002F stsfld 0400000D (file 0x1C7B); IL_0034 ldc.i4.0, IL_0035 stsfld 0400000E (file 0x1C81). Ручной разбор CLR/CIL, dnfile/dncil недоступны. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp не раскрывает протокол."
+    },
+    {
+      "id": "F127",
+      "state": "code",
+      "title": "Ветви IONE для строк 7a3c/7a3d/7a3e отделены от доказательства маршрута 7A5B",
+      "result": "В configKeyboard три присваивания isExistIone=true следуют за проверками строк 7a3c, 7a3d, 7a3e соответственно и сохранением local 10 в поле 04000001. Это программные условия для других идентификаторов, не доказательство выбора IONE для 7A5B. Проверки строк не являются точным сравнением USB PID.",
+      "evidence": "02.01.2027 UTC; KeyboardModel2023.dll MethodDef 06000002 RVA 0x206C, fat header file 0x26C, CIL start 0x278. ldstr 70000163 (7a3c), callvirt 0A00001D, ldc.i4.0, blt.s file 0x12A4; ldloc.s 10, stsfld 04000001, ldc.i4.1, stsfld 0400000E file 0x12AF (IL_1037). Аналогичные проверки 7000016D (7a3d) file 0x1335 и 70000177 (7a3e) file 0x13D5; stsfld 0400000E file 0x1374 (IL_10FC) и 0x141E (IL_11A6). #US file 0xEC88. Ручной CLR/CIL; dnfile отсутствует. SHA256 djnn.zip a6990fd6058bfe8c96a8f6133a890d09b98373851df81b1241379d77c13d0904. Публичная сверка 02.01.2027 https://www.gigabyte.com/Laptop/AORUS-16--2023/sp?lan=en не раскрывает dispatch."
     }
   ],
   "commands": [
@@ -1411,6 +1418,10 @@
     {
       "date": "2027-01-02",
       "text": "F126: подтвержден начальный сброс обоих флагов контроллера; найдены кандидаты присваиваний в configKeyboard."
+    },
+    {
+      "date": "2027-01-02",
+      "text": "F127: разрешены три ветви присваивания IONE для строк 7a3c/7a3d/7a3e; не переносить на 7A5B."
     }
   ],
   "next": [
@@ -1507,6 +1518,7 @@
     "F123: найти stsfld 04000005 и декодировать присваивания myChipSet, проверить источник выбора Ite/Ione и связь с 7A5B MI_03; не считать enum доказательством volatile записи.",
     "F124: исследовать Ite/Ione isExistKeyBoard и соответствие PID 7A5B, проверить возможное сохранение myChipSet после повторной инициализации; не считать программный выбор доказательством volatile записи.",
     "F125: проследить присваивания isExistIte/isExistIone (0400000D/0E) до VID/PID и MI; отдельно проверить LightBar handle и семантику памяти.",
-    "F126: декодировать ветви configKeyboard с stsfld 0400000D/0E, особенно диапазон file 0x12AF–0x141E для IONE и ветвь 7A5B; проверить PID/MI и caps."
+    "F126: декодировать ветви configKeyboard с stsfld 0400000D/0E, особенно диапазон file 0x12AF–0x141E для IONE и ветвь 7A5B; проверить PID/MI и caps.",
+    "F127: декодировать отдельную ветвь 7a5b и проверить присваивание isExistIte, caps и выбор MI; не переносить IONE на 7A5B."
   ]
 }
